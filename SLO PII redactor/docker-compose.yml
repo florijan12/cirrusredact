@@ -1,0 +1,12 @@
+﻿services:
+  pii-redactor:
+    build: .
+    container_name: slovenian-pii-redactor
+    ports:
+      - "8000:8000"
+    volumes:
+      - hf_cache:/root/.cache/huggingface
+    restart: unless-stopped
+
+volumes:
+  hf_cache:
