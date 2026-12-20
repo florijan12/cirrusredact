@@ -272,6 +272,27 @@
   }
   .pii-item span { display: block; font-weight: 400; font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; line-height: 1.45; }
 
+  .req-strip { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.75rem 0 1.25rem; }
+  .req-item {
+    font-size: 0.8rem;
+    color: var(--muted);
+    background: rgba(241, 245, 249, 0.85);
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    padding: 0.35rem 0.8rem;
+  }
+  .install-notes { margin: 1.25rem 0 0; padding-left: 1.2rem; color: var(--muted); font-size: 0.86rem; line-height: 1.7; }
+  .install-notes li + li { margin-top: 0.4rem; }
+  .install-notes strong { color: var(--ink); }
+
+  code {
+    background: rgba(241, 245, 249, 0.9);
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    padding: 0.05rem 0.35rem;
+    font-size: 0.85em;
+  }
+
   footer {
     max-width: 980px;
     margin: 0 auto 2.5rem;
@@ -307,6 +328,7 @@
       <div class="brand">Cirrus Redact</div>
       <div class="nav-links">
         <a href="#prenos">Prenos</a>
+        <a href="#namestitev">Namestitev</a>
         <a href="#podatki">Kaj zazna</a>
         <a href="#posnetki">Posnetki</a>
         <a href="#novice">Novice</a>
@@ -422,6 +444,55 @@
           Po prenosu: razpakirajte in zaženite <strong>CirrusRedact.exe</strong>.
         </div>
       </div>
+    </section>
+
+    <section class="card" id="namestitev" aria-labelledby="namestitevTitle">
+      <h2 id="namestitevTitle">Namestitev (Windows)</h2>
+      <p>Aplikacija je prenosna — namestitveni program ni potreben. Celotno mapo razpakirajte in zaženite exe.</p>
+      <div class="req-strip" aria-label="Sistemske zahteve">
+        <span class="req-item">Windows 10/11 (x64)</span>
+        <span class="req-item">~2,5 GB prostega prostora na disku</span>
+        <span class="req-item">8 GB RAM priporočeno</span>
+        <span class="req-item">Internet potreben samo za prenos</span>
+      </div>
+      <div class="steps">
+        <div class="step cloud-surface">
+          <span class="num" aria-hidden="true">1</span>
+          <h3>Prenesite ZIP</h3>
+          <p>Prenesite <strong>CirrusRedact-windows.zip</strong> (~2,2 GB) in ga shranite na disk.</p>
+        </div>
+        <div class="step cloud-surface">
+          <span class="num" aria-hidden="true">2</span>
+          <h3>Razpakirajte</h3>
+          <p>Razpakirajte <strong>celotno vsebino</strong> v poljubno mapo (npr. Dokumenti\CirrusRedact).
+             Datotek iz mape ne premikajte — exe potrebuje mapo <code>_internal</code>.</p>
+        </div>
+        <div class="step cloud-surface">
+          <span class="num" aria-hidden="true">3</span>
+          <h3>Zaženite exe</h3>
+          <p>Zaženite <strong>CirrusRedact.exe</strong>. Ker aplikacija ni digitalno podpisana, lahko
+             Windows SmartScreen prikaže opozorilo: kliknite <strong>»Več informacij« → »Vseeno zaženi«</strong>.</p>
+        </div>
+        <div class="step cloud-surface">
+          <span class="num" aria-hidden="true">4</span>
+          <h3>Počakajte na zagon</h3>
+          <p>Ob prvem zagonu se model nalaga 1–3 minute. Nato se v privzetem brskalniku odpre
+             <strong>http://127.0.0.1:8000/</strong>.</p>
+        </div>
+        <div class="step cloud-surface">
+          <span class="num" aria-hidden="true">5</span>
+          <h3>Uporaba in konec</h3>
+          <p>Aplikacijo uporabljate v brskalniku. Za konec zaprite konzolsko okno (Ctrl+C) —
+             lokalni strežnik se ustavi.</p>
+        </div>
+      </div>
+      <ul class="install-notes">
+        <li><strong>Če se brskalnik ne odpre sam:</strong> ročno odprite <code>http://127.0.0.1:8000/</code>.
+            Če je vrat 8000 zaseden, aplikacija samodejno izbere drugega — točen naslov piše v konzolskem oknu.</li>
+        <li><strong>Po zagonu internet ni potreben</strong> — model, OCR in vse obdelave potekajo lokalno na vaši napravi.</li>
+        <li><strong>Odstranitev:</strong> preprosto izbrišite mapo aplikacije. Namestitev ne pušča sledi v sistemu;
+            rezultate (obdelane PDF-je), ki ste jih prenesli, brišete sami.</li>
+      </ul>
     </section>
 
     <section class="card" id="novice" aria-labelledby="noviceTitle">
