@@ -399,13 +399,13 @@
       <div class="steps">
         <div class="step cloud-surface">
           <h3>Hibridno zaznavanje</h3>
-          <p>Slovenski model GLiNER2 (<code>rudar-gliner2-sl-pii</code>) dopolnjujejo pravila za slovenske
-             identifikatorje (EMŠO, davčna številka, IBAN, registrska tablica, telefon, naslov) ter spaCy
-             in Presidio. <strong>Prag zaupanja</strong> nastavljate sami (0,30–0,90).</p>
+          <p>Kombinacija slovenskega jezikovnega modela in pravil za slovenske identifikatorje
+             (EMŠO, davčna številka, IBAN, registrska tablica, telefon, naslov) zazna osebne podatke
+             v besedilu. <strong>Občutljivost zaznavanja</strong> lahko prilagodite sami.</p>
         </div>
         <div class="step cloud-surface">
           <h3>OCR za skenirane dokumente</h3>
-          <p>Če stran PDF-ja nima tekstovnega sloja (sken), se samodejno vklopi <strong>Tesseract OCR
+          <p>Če stran PDF-ja nima tekstovnega sloja (sken), se samodejno vklopi <strong>OCR
              s slovenskim jezikom</strong>, da se podatki zaznajo tudi na slikah strani.</p>
         </div>
         <div class="step cloud-surface">
@@ -421,18 +421,11 @@
              celoten dokument, vključno z metapodatki in priponkami.</p>
         </div>
       </div>
-      <div class="req-strip" role="group" style="margin-top:1.25rem;" aria-label="Uporabljene tehnologije">
-        <span class="req-item">GLiNER2 · slovenski model (Apache-2.0)</span>
-        <span class="req-item">spaCy + Presidio</span>
-        <span class="req-item">Tesseract OCR (slv)</span>
-        <span class="req-item">PyMuPDF (AGPLv3)</span>
-        <span class="req-item">FastAPI · lokalni strežnik 127.0.0.1</span>
-      </div>
     </section>
 
     <section class="card" id="podatki" aria-labelledby="podatkiTitle">
       <h2 id="podatkiTitle">Katere osebne podatke zazna Cirrus Redact?</h2>
-      <p>Kombinacija slovenskega modela (GLiNER2), pravil za slovenske identifikatorje in OCR za skenirane dokumente.
+      <p>Kombinacija slovenskega jezikovnega modela, pravil za slovenske identifikatorje in OCR za skenirane dokumente.
          Zaznane podatke pred obdelavo vedno ročno pregledaš — dodati je mogoče tudi lastne besede.</p>
       <div class="pii-grid">
         <div class="pii-item">Ime in priimek<span>osebe v dokumentu (tudi delna imena)</span></div>
@@ -619,8 +612,9 @@
 
       <details>
         <summary>Katere licence uporablja aplikacija?</summary>
-        <p>PyMuPDF pod licenco AGPLv3; modela GLiNER2 pod licenco Apache-2.0.
-           Podrobnosti so v dokumentih THIRD_PARTY_NOTICES.md in DEPENDENCY_LICENSES.md v paketu aplikacije.</p>
+        <p>Aplikacija uporablja več odprtokodnih komponent z različnimi licencami.
+           Celoten seznam licenc in avtorskih obvestil je priložen v paketu aplikacije
+           (dokumenta THIRD_PARTY_NOTICES.md in DEPENDENCY_LICENSES.md).</p>
       </details>
 
       <details>
