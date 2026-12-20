@@ -25,6 +25,19 @@ davčna številka, IBAN, psevdonimizacija, redakcija PDF, GDPR orodje, lokalna o
 offline, PII removal, local PDF redaction. Konkurenca v SI (Dataofficer, NIO, anonym.legal) cilja
 splošno »anonimizacijo« — naša razlika je **povsem lokalna obdelava + slovenski identifikatorji**.
 
+## UI audit (axe-core, WCAG 2.2 AA + best-practice, Chromium desktop + mobile)
+
+Rezultat po popravkih: **0 kršitev** (45 uspešnih pravil). Implementirano:
+- hero kot landmark (`aria-labelledby="heroTitle"`)
+- `role="group"` na vseh treh značkah z `aria-label`
+- skip-link »Preskoči na vsebino« + `id="main-content"` na `<main>`
+- `aria-describedby="formStatus"` na e-pošti in soglasju
+- galerija v `<picture>`: **WebP (~158 KB skupaj) s PNG fallbackom** — prej ~2,2 MB PNG
+  (PNG ostane za polno velikost in og:image, ker nekatera omrežja WebP ne podpirajo)
+- opomba v kodi: strežnik mora sam validirati obrazec (JS validacija ni zanesljiva)
+
+Kontrast ročno preverjen (axe čez gradient ne more): 10,35:1 / 6,38:1 / 17,74:1 / ~4,8:1 — vse nad AA.
+
 ## Kaj je treba urediti pred objavo (TODO v kodi)
 
 1. **Prenos**: v to mapo postavite `CirrusRedact-windows.zip` (stisnjena mapa

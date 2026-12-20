@@ -77,6 +77,21 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    background: var(--obsidian);
+    color: #ffffff;
+    padding: 0.7rem 1.2rem;
+    border-radius: 0 0 12px 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .skip-link:focus { left: 0; }
+
   .nav-wrap { max-width: 980px; margin: 1.5rem auto 0; padding: 0 1.25rem; }
 
   nav {
@@ -244,6 +259,7 @@
   .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 1rem; }
   .gallery figure { margin: 0; }
   .gallery a { display: block; border-radius: 16px; overflow: hidden; border: 1px solid var(--hairline); background: var(--surface-solid); }
+  .gallery picture { display: block; }
   .gallery img { display: block; width: 100%; height: auto; transition: transform 0.2s ease; }
   .gallery a:hover img { transform: scale(1.02); }
   .gallery figcaption { margin-top: 0.5rem; font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
@@ -323,6 +339,8 @@
 </head>
 <body>
 
+  <a class="skip-link" href="#main-content">Preskoči na vsebino</a>
+
   <div class="nav-wrap">
     <nav aria-label="Glavna navigacija">
       <div class="brand">Cirrus Redact</div>
@@ -337,8 +355,8 @@
     </nav>
   </div>
 
-  <section class="hero">
-    <h1>Trajna anonimizacija osebnih podatkov v slovenskih PDF dokumentih — lokalno, na vaši napravi.</h1>
+  <section class="hero" aria-labelledby="heroTitle">
+    <h1 id="heroTitle">Trajna anonimizacija osebnih podatkov v slovenskih PDF dokumentih — lokalno, na vaši napravi.</h1>
     <p>Cirrus Redact zazna in trajno odstrani ali psevdonimizira osebne podatke — EMŠO, davčno številko, IBAN,
        telefonske številke, e-pošto, imena, naslove in druge — v PDF dokumentih in besedilu.
        Vse se obdela lokalno: brez oblaka in brez prenosa datotek.</p>
@@ -346,7 +364,7 @@
       <a class="btn-obsidian" href="#prenos">Prenesi za Windows &darr;</a>
       <a class="btn-ghost" href="#novice">Prijavi se na novice</a>
     </div>
-    <div class="trust-strip" aria-label="Ključne prednosti">
+    <div class="trust-strip" role="group" aria-label="Ključne prednosti">
       <span class="trust-item"><span class="tick" aria-hidden="true">&#10003;</span>100 % lokalno — brez oblaka</span>
       <span class="trust-item"><span class="tick" aria-hidden="true">&#10003;</span>Dokumenti ne zapustijo računalnika</span>
       <span class="trust-item"><span class="tick" aria-hidden="true">&#10003;</span>Deluje brez interneta</span>
@@ -354,7 +372,7 @@
     </div>
   </section>
 
-  <main>
+  <main id="main-content">
     <section class="card" aria-labelledby="kakoTitle">
       <h2 id="kakoTitle">Kako deluje</h2>
       <div class="steps">
@@ -403,7 +421,7 @@
              celoten dokument, vključno z metapodatki in priponkami.</p>
         </div>
       </div>
-      <div class="req-strip" style="margin-top:1.25rem;" aria-label="Uporabljene tehnologije">
+      <div class="req-strip" role="group" style="margin-top:1.25rem;" aria-label="Uporabljene tehnologije">
         <span class="req-item">GLiNER2 · slovenski model (Apache-2.0)</span>
         <span class="req-item">spaCy + Presidio</span>
         <span class="req-item">Tesseract OCR (slv)</span>
@@ -440,25 +458,37 @@
       <div class="gallery">
         <figure>
           <a href="screenshots/1-izbira-datotek.png" target="_blank" rel="noopener">
-            <img src="screenshots/1-izbira-datotek.png" alt="Izbira dveh PDF datotek: povzetek velikosti, statusni znački in gumb Analiziraj PDF-je" loading="lazy">
+            <picture>
+              <source srcset="screenshots/1-izbira-datotek.webp" type="image/webp">
+              <img src="screenshots/1-izbira-datotek.png" alt="Izbira dveh PDF datotek: povzetek velikosti, statusni znački in gumb Analiziraj PDF-je" loading="lazy">
+            </picture>
           </a>
           <figcaption>1. Izbira ene ali več PDF datotek — povzetek velikosti in status vsake datoteke.</figcaption>
         </figure>
         <figure>
           <a href="screenshots/2-analiza-entitete.png" target="_blank" rel="noopener">
-            <img src="screenshots/2-analiza-entitete.png" alt="Seznam zaznanih osebnih podatkov po analizi: telefon, IBAN, naslov, e-pošta, EMŠO, datum rojstva, osebe — z možnostjo ročnega izbora" loading="lazy">
+            <picture>
+              <source srcset="screenshots/2-analiza-entitete.webp" type="image/webp">
+              <img src="screenshots/2-analiza-entitete.png" alt="Seznam zaznanih osebnih podatkov po analizi: telefon, IBAN, naslov, e-pošta, EMŠO, datum rojstva, osebe — z možnostjo ročnega izbora" loading="lazy">
+            </picture>
           </a>
           <figcaption>2. Analiza: seznam zaznanih osebnih podatkov z ročnim izborom pred obdelavo.</figcaption>
         </figure>
         <figure>
           <a href="screenshots/3-rezultat-predogled.png" target="_blank" rel="noopener">
-            <img src="screenshots/3-rezultat-predogled.png" alt="Rezultat obdelave: predogled anonimiziranega PDF-ja, gumb za prenos in opomba o ročnem pregledu" loading="lazy">
+            <picture>
+              <source srcset="screenshots/3-rezultat-predogled.webp" type="image/webp">
+              <img src="screenshots/3-rezultat-predogled.png" alt="Rezultat obdelave: predogled anonimiziranega PDF-ja, gumb za prenos in opomba o ročnem pregledu" loading="lazy">
+            </picture>
           </a>
           <figcaption>3. Rezultat: predogled obdelanega PDF-ja, prenos in opomba o ročnem pregledu.</figcaption>
         </figure>
         <figure>
           <a href="screenshots/4-besedilo-rezultat.png" target="_blank" rel="noopener">
-            <img src="screenshots/4-besedilo-rezultat.png" alt="Zavihek Besedilo: anonimiziran izhod z oznakami in seznam zaznanih entitet" loading="lazy">
+            <picture>
+              <source srcset="screenshots/4-besedilo-rezultat.webp" type="image/webp">
+              <img src="screenshots/4-besedilo-rezultat.png" alt="Zavihek Besedilo: anonimiziran izhod z oznakami in seznam zaznanih entitet" loading="lazy">
+            </picture>
           </a>
           <figcaption>4. Obdelava besedila: anonimiziran izhod in seznam zaznanih entitet.</figcaption>
         </figure>
@@ -485,7 +515,7 @@
     <section class="card" id="namestitev" aria-labelledby="namestitevTitle">
       <h2 id="namestitevTitle">Namestitev (Windows)</h2>
       <p>Aplikacija je prenosna — namestitveni program ni potreben. Celotno mapo razpakirajte in zaženite exe.</p>
-      <div class="req-strip" aria-label="Sistemske zahteve">
+      <div class="req-strip" role="group" aria-label="Sistemske zahteve">
         <span class="req-item">Windows 10/11 (x64)</span>
         <span class="req-item">~2,5 GB prostega prostora na disku</span>
         <span class="req-item">8 GB RAM priporočeno</span>
@@ -537,16 +567,17 @@
          Brez vsiljevanja: odjava z enim klikom v vsakem sporočilu.</p>
 
       <!-- TODO: obrazec kaže na /api/subscribe — to pot je treba implementirati na strežniku
-           (shranjevanje e-pošte + privolitve, double opt-in). Glej WEBSITE_PROPOSAL.md. -->
+           (shranjevanje e-pošte + privolitve, double opt-in). STREŽNIK MORA SAM VALIDIRATI
+           e-pošto in soglasje (odjemalska JS validacija ni zanesljiva). Glej WEBSITE_PROPOSAL.md. -->
       <form id="signupForm" action="/api/subscribe" method="post" novalidate>
         <div class="field">
           <label for="email">E-pošta *</label>
-          <input type="email" id="email" name="email" required autocomplete="email" placeholder="ime@primer.si">
+          <input type="email" id="email" name="email" required autocomplete="email" placeholder="ime@primer.si" aria-describedby="formStatus">
         </div>
 
         <div class="field">
           <label class="consent" for="consent">
-            <input type="checkbox" id="consent" name="consent" value="yes" required>
+            <input type="checkbox" id="consent" name="consent" value="yes" required aria-describedby="formStatus">
             <span>Strinjam se, da mi na ta naslov pošiljate obvestila o novostih aplikacije Cirrus Redact,
               tudi o morebitni prihodnji komercialni različici. Privolitev lahko kadar koli prekličem.
               Več v <a href="politika-zasebnosti.html">politiki zasebnosti</a>. *</span>
