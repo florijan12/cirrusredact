@@ -33,3 +33,6 @@ models/
 # Operacijski sistem
 .DS_Store
 Thumbs.db
+
+# Prenos builda (prevelik za git, ob objavi ga dodaj ročno)
+website/CirrusRedact-windows.zip

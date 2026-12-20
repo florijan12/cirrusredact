@@ -8,7 +8,9 @@ Statična pristajalna stran v enakem vizualnem slogu kot aplikacija. Namen: pren
 - `index.html` — celotna stran (hero, kako deluje, posnetki delovanja, prenos, obrazec za e-novice, FAQ, noga)
 - `sky-bg.png` — ozadje v enakem slogu kot aplikacija
 - `screenshots/` — 4 dejanski posnetki delujoče aplikacije (zajeti s Playwright ob resnični obdelavi
-  testnih PDF-jev; vsi osebni podatki na posnetkih so izmišljeni)
+  testnih PDF-jev; vsi osebni podatki na posnetkih so izmišljeni) + 5 posnetkov postopka namestitve
+  (`namestitev-*`: prenos, razpakiranje, zagon exe, brskalnik, konzola). Vse slike imajo WebP
+  različice (`<picture>` s PNG fallbackom).
 
 ## SEO (vgrajeno v index.html)
 

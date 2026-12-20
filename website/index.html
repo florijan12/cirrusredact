@@ -301,6 +301,13 @@
   .install-notes li + li { margin-top: 0.4rem; }
   .install-notes strong { color: var(--ink); }
 
+  .step .shot { display: block; margin: 0.55rem 0 0.6rem; border-radius: 12px; overflow: hidden; border: 1px solid var(--hairline); }
+  .step .shot img { display: block; width: 100%; height: auto; }
+  .console-figure { margin: 1.25rem 0 0; }
+  .console-figure a { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--hairline); background: #0d1117; }
+  .console-figure img { display: block; width: 100%; height: auto; }
+  .console-figure figcaption { margin-top: 0.5rem; font-size: 0.82rem; color: var(--muted); }
+
   code {
     background: rgba(241, 245, 249, 0.9);
     border: 1px solid var(--hairline);
@@ -517,23 +524,35 @@
       <div class="steps">
         <div class="step cloud-surface">
           <span class="num" aria-hidden="true">1</span>
+                    <a class="shot" href="screenshots/namestitev-1-prenos.png" target="_blank" rel="noopener">
+            <picture><source srcset="screenshots/namestitev-1-prenos.webp" type="image/webp"><img src="screenshots/namestitev-1-prenos.png" alt="Razdelek Prenos na spletni strani z gumbom za prenos ZIP datoteke" loading="lazy"></picture>
+          </a>
           <h3>Prenesite ZIP</h3>
           <p>Prenesite <strong>CirrusRedact-windows.zip</strong> (~2,2 GB) in ga shranite na disk.</p>
         </div>
         <div class="step cloud-surface">
           <span class="num" aria-hidden="true">2</span>
+                    <a class="shot" href="screenshots/namestitev-2-razpakiraj.png" target="_blank" rel="noopener">
+            <picture><source srcset="screenshots/namestitev-2-razpakiraj.webp" type="image/webp"><img src="screenshots/namestitev-2-razpakiraj.png" alt="Raziskovalec z mapo CirrusRedact in datoteko CirrusRedact-windows.zip" loading="lazy"></picture>
+          </a>
           <h3>Razpakirajte</h3>
           <p>Razpakirajte <strong>celotno vsebino</strong> v poljubno mapo (npr. Dokumenti\CirrusRedact).
              Datotek iz mape ne premikajte — exe potrebuje mapo <code>_internal</code>.</p>
         </div>
         <div class="step cloud-surface">
           <span class="num" aria-hidden="true">3</span>
+                    <a class="shot" href="screenshots/namestitev-3-zagon.png" target="_blank" rel="noopener">
+            <picture><source srcset="screenshots/namestitev-3-zagon.webp" type="image/webp"><img src="screenshots/namestitev-3-zagon.png" alt="Mapa CirrusRedact z datoteko CirrusRedact.exe in mapo _internal" loading="lazy"></picture>
+          </a>
           <h3>Zaženite exe</h3>
           <p>Zaženite <strong>CirrusRedact.exe</strong>. Ker aplikacija ni digitalno podpisana, lahko
              Windows SmartScreen prikaže opozorilo: kliknite <strong>»Več informacij« → »Vseeno zaženi«</strong>.</p>
         </div>
         <div class="step cloud-surface">
           <span class="num" aria-hidden="true">4</span>
+                    <a class="shot" href="screenshots/namestitev-4-brskalnik.png" target="_blank" rel="noopener">
+            <picture><source srcset="screenshots/namestitev-4-brskalnik.webp" type="image/webp"><img src="screenshots/namestitev-4-brskalnik.png" alt="Aplikacija Cirrus Redact odprta v brskalniku na lokalnem naslovu" loading="lazy"></picture>
+          </a>
           <h3>Počakajte na zagon</h3>
           <p>Ob prvem zagonu se model nalaga 1–3 minute. Nato se v privzetem brskalniku odpre
              <strong>http://127.0.0.1:8000/</strong>.</p>
@@ -545,6 +564,10 @@
              lokalni strežnik se ustavi.</p>
         </div>
       </div>
+      <figure class="console-figure">
+        <a href="screenshots/namestitev-konzola.png" target="_blank" rel="noopener"><picture><source srcset="screenshots/namestitev-konzola.webp" type="image/webp"><img src="screenshots/namestitev-konzola.png" alt="Konzola ob zagonu: Cirrus Redact – lokalna različica. Model se nalaga; prvi zagon lahko traja 1–3 minute." loading="lazy"></picture></a>
+        <figcaption>Ob zagonu se v konzoli izpiše potrdilo, da se model nalaga.</figcaption>
+      </figure>
       <ul class="install-notes">
         <li><strong>Če se brskalnik ne odpre sam:</strong> ročno odprite <code>http://127.0.0.1:8000/</code>.
             Če je vrat 8000 zaseden, aplikacija samodejno izbere drugega — točen naslov piše v konzolskem oknu.</li>
