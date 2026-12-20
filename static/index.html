@@ -312,7 +312,7 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Mode Switcher (Črnjenje vs Psevdonimizacija) */
+  /* Mode Switcher (Anonimizacija vs Psevdonimizacija) */
   .mode-switch {
     display: inline-flex;
     background: rgba(241, 245, 249, 0.95);
@@ -839,7 +839,7 @@
 
   <section class="hero">
     <h1>Varnost osebnih podatkov brez kompromisov.</h1>
-    <p>Hibridni slovenski model za trajno črnjenje ali psevdonimizacijo osebnih podatkov — zasnovan za lokalno obdelavo in ročni pregled pred končno uporabo.</p>
+    <p>Hibridni slovenski model za trajno anonimizacijo ali psevdonimizacijo osebnih podatkov — zasnovan za lokalno obdelavo in ročni pregled pred končno uporabo.</p>
   </section>
 
   <main>
@@ -867,7 +867,7 @@
             </div>
 
             <div class="mode-switch">
-              <button type="button" class="mode-btn active" id="pdf-mode-redact" aria-pressed="true" onclick="setPdfMode('redact')">Trajno črnjenje</button>
+              <button type="button" class="mode-btn active" id="pdf-mode-redact" aria-pressed="true" onclick="setPdfMode('redact')">Trajna anonimizacija</button>
               <button type="button" class="mode-btn" id="pdf-mode-pseudo" aria-pressed="false" onclick="setPdfMode('pseudonymize')">Psevdonimizacija [OSEBA_1]</button>
             </div>
           </div>
@@ -963,7 +963,7 @@
       <div id="panel-about" class="panel" role="tabpanel" aria-labelledby="tab-about" aria-hidden="true">
         <section class="about-panel" aria-labelledby="aboutTitle">
           <h2 id="aboutTitle">O aplikaciji Cirrus Redact</h2>
-          <p class="about-intro">Cirrus Redact je aplikacija za trajno črnjenje ali psevdonimizacijo osebnih podatkov v slovenskih PDF dokumentih in besedilu, namenjena osebni/lokalni uporabi.</p>
+          <p class="about-intro">Cirrus Redact je aplikacija za trajno anonimizacijo ali psevdonimizacijo osebnih podatkov v slovenskih PDF dokumentih in besedilu, namenjena osebni/lokalni uporabi.</p>
           <p class="about-warning"><strong>Strogo opozorilo:</strong> Aplikacija ni namenjena komercialni uporabi ali prodaji. Distribuira se lahko za osebno uporabo.</p>
           <div class="about-document">
             <section class="about-section">
@@ -972,7 +972,7 @@
             </section>
             <section class="about-section">
               <h3>2. Dva načina obdelave</h3>
-              <p>Trajno črnjenje odstrani zaznane podatke, psevdonimizacija pa jih nadomesti z oznakami.</p>
+              <p>Trajna anonimizacija odstrani zaznane podatke, psevdonimizacija pa jih nadomesti z oznakami.</p>
             </section>
             <section class="about-section">
               <h3>3. Odgovornost</h3>
@@ -997,7 +997,7 @@
               </ul>
             </section>
             <section class="about-section">
-              <h3>6. Ročni pregled in črnjenje</h3>
+              <h3>6. Ročni pregled in anonimizacija</h3>
               <ul>
                 <li>Model in OCR lahko izpustita osebne podatke; pred končno uporabo ročno preverite celoten dokument.</li>
                 <li>Preverite tudi metapodatke, priponke, anotacije, skriti tekst in prejšnje različice.</li>
@@ -1015,7 +1015,7 @@
               <h3>8. Dostopnost</h3>
               <p>Kot splošni cilj uporabite <strong>WCAG 2.2 AA</strong>: tipkovniško navigacijo, opisne oznake, zadosten kontrast in dovolj velike klikalne površine.</p>
             </section>
-            <p class="about-note"><strong>Pomembno:</strong> Ta stran vsebuje splošne smernice, ne pravno mnenje. Pred distribucijo ali trditvami o skladnosti se posvetujte s kvalificiranim pravnikom.</p>
+            <p class="about-note"><strong>Pomembno:</strong> Ta stran vsebuje splošne smernice, ne pravnega mnenja. Pred distribucijo ali trditvami o skladnosti se posvetujte s kvalificiranim pravnikom.</p>
           </div>
           <p class="about-version">Verzija 0.1.0</p>
         </section>

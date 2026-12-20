@@ -1,6 +1,6 @@
 # Najpreprostejša zakonita različica — osebna/lokalna uporaba
 
-Splošna smernica, ne pravno mnenje.
+Splošna smernica, ne pravnega mnenja.
 
 > **Strogo opozorilo:** Aplikacija ni namenjena komercialni uporabi ali prodaji. Distribuira se lahko za osebno uporabo.
 

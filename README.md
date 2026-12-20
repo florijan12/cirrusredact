@@ -1,11 +1,11 @@
 # Cirrus Redact
 
-Lokalna aplikacija za trajno črnjenje ali psevdonimizacijo osebnih podatkov (PII) v slovenskih PDF dokumentih in besedilu. Namenjena **osebni/lokalni uporabi** — ni namenjena komercialni uporabi, distribuciji ali prodaji.
+Lokalna aplikacija za trajno anonimizacijo ali psevdonimizacijo osebnih podatkov (PII) v slovenskih PDF dokumentih in besedilu. Namenjena **osebni/lokalni uporabi** — ni namenjena komercialni uporabi, distribuciji ali prodaji.
 
 ## Struktura projekta
 
 ```
-├── app.py                        # FastAPI backend (analiza + črnjenje/psevdonimizacija)
+├── app.py                        # FastAPI backend (analiza + anonimizacija/psevdonimizacija)
 ├── static/
 │   ├── index.html                # uporabniški vmesnik (PDF / Besedilo / O aplikaciji)
 │   └── sky-bg.png
