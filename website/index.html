@@ -374,6 +374,42 @@
           <p>Ročno preverite zaznane podatke, potrdite in prenesite obdelan PDF (ali ZIP za več datotek).</p>
         </div>
       </div>
+
+      <h3 style="margin:1.75rem 0 0.35rem; font-size:1.05rem;">Kako poteka obdelava pod pokrovom</h3>
+      <p>Aplikacija združuje več metod zaznavanja, da ujame čim več osebnih podatkov — odločitev o obdelavi
+         pa vedno ostane pri vas.</p>
+      <div class="steps">
+        <div class="step cloud-surface">
+          <h3>Hibridno zaznavanje</h3>
+          <p>Slovenski model GLiNER2 (<code>rudar-gliner2-sl-pii</code>) dopolnjujejo pravila za slovenske
+             identifikatorje (EMŠO, davčna številka, IBAN, registrska tablica, telefon, naslov) ter spaCy
+             in Presidio. <strong>Prag zaupanja</strong> nastavljate sami (0,30–0,90).</p>
+        </div>
+        <div class="step cloud-surface">
+          <h3>OCR za skenirane dokumente</h3>
+          <p>Če stran PDF-ja nima tekstovnega sloja (sken), se samodejno vklopi <strong>Tesseract OCR
+             s slovenskim jezikom</strong>, da se podatki zaznajo tudi na slikah strani.</p>
+        </div>
+        <div class="step cloud-surface">
+          <h3>Dva načina obdelave</h3>
+          <p><strong>Trajna anonimizacija</strong> podatke fizično odstrani iz strukture PDF-ja.
+             <strong>Psevdonimizacija</strong> jih nadomesti z oznakami (npr. <code>[OSEBA_1]</code>)
+             in ustvari GDPR ključ za morebitno obnovitev — shranite ga ločeno in varno.</p>
+        </div>
+        <div class="step cloud-surface">
+          <h3>Ročni pregled odloča</h3>
+          <p>Pred obdelavo pregledate seznam zaznanih podatkov in odkljukate lažne pozitivne.
+             Model in OCR lahko kaj <strong>izpustita</strong> — zato po obdelavi vedno ročno preverite
+             celoten dokument, vključno z metapodatki in priponkami.</p>
+        </div>
+      </div>
+      <div class="req-strip" style="margin-top:1.25rem;" aria-label="Uporabljene tehnologije">
+        <span class="req-item">GLiNER2 · slovenski model (Apache-2.0)</span>
+        <span class="req-item">spaCy + Presidio</span>
+        <span class="req-item">Tesseract OCR (slv)</span>
+        <span class="req-item">PyMuPDF (AGPLv3)</span>
+        <span class="req-item">FastAPI · lokalni strežnik 127.0.0.1</span>
+      </div>
     </section>
 
     <section class="card" id="podatki" aria-labelledby="podatkiTitle">
