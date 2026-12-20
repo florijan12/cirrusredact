@@ -497,6 +497,26 @@
     white-space: nowrap;
   }
 
+  .meta-option {
+    display: flex;
+    gap: 0.55rem;
+    align-items: flex-start;
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.5;
+    cursor: pointer;
+  }
+  .meta-option input {
+    margin-top: 0.2rem;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--obsidian);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .meta-option strong { color: var(--ink); }
+
   .add-custom-row {
     display: flex;
     gap: 0.5rem;
@@ -901,6 +921,11 @@
 
           <div class="entity-grid" id="entityGrid" aria-label="Zaznani osebni podatki"></div>
 
+          <label class="meta-option" for="cleanMetadata">
+            <input type="checkbox" id="cleanMetadata" checked>
+            <span>Odstrani tudi <strong>metapodatke PDF</strong> (avtor, naslov, datumi nastanka, XMP) — priporočeno za deljenje dokumenta.</span>
+          </label>
+
           <div class="add-custom-row">
             <input type="text" id="customWordInput" aria-label="Dodaj dodatno besedo ali šifro" placeholder="Dodaj dodatno besedo ali šifro (npr. ime podjetja)..."
               onkeydown="if(event.key==='Enter'){ event.preventDefault(); addCustomEntity(); }">
@@ -1000,7 +1025,7 @@
               <h3>6. Ročni pregled in anonimizacija</h3>
               <ul>
                 <li>Model in OCR lahko izpustita osebne podatke; pred končno uporabo ročno preverite celoten dokument.</li>
-                <li>Preverite tudi metapodatke, priponke, anotacije, skriti tekst in prejšnje različice.</li>
+                <li>Možnost »Odstrani metapodatke PDF« samodejno izbriše avtorja, naslov, datume in XMP metapodatke; priponke, anotacije in skriti tekst še vedno preglejte ročno.</li>
                 <li>Če najdete izpuščene podatke, dodajte besedo na seznam in ponovno obdelajte dokument.</li>
               </ul>
             </section>
@@ -1505,6 +1530,7 @@
       formData.append('file', state.file);
       formData.append('items_json', JSON.stringify(chosenItems));
       formData.append('mode', pdfMode);
+      formData.append('clean_metadata', String(document.getElementById('cleanMetadata').checked));
 
       const response = await fetch('/redact/pdf/custom', {
         method: 'POST',
@@ -1571,6 +1597,7 @@
       pdfStates.forEach(state => formData.append('files', state.file));
       formData.append('items_json', JSON.stringify(batchItems));
       formData.append('mode', pdfMode);
+      formData.append('clean_metadata', String(document.getElementById('cleanMetadata').checked));
 
       const response = await fetch('/redact/pdf/custom/batch', {
         method: 'POST',

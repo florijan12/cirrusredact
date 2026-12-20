@@ -574,7 +574,7 @@ def rects_overlap(r1: fitz.Rect, r2: fitz.Rect) -> bool:
     return min_area > 0 and (inter.get_area() / min_area) > 0.25
 
 
-def apply_redactions_to_pdf(pdf_bytes: bytes, items: list[dict], mode: str = "redact") -> io.BytesIO:
+def apply_redactions_to_pdf(pdf_bytes: bytes, items: list[dict], mode: str = "redact", clean_metadata: bool = False) -> io.BytesIO:
     doc = fitz.open(stream=pdf_bytes, filetype="pdf")
     clean_items = [i for i in items if i.get("text") and len(i["text"].strip()) >= 2]
     # Najdaljše nize obdelamo najprej, da se podnizi nikoli ne prekrivajo čez njih
@@ -633,6 +633,19 @@ def apply_redactions_to_pdf(pdf_bytes: bytes, items: list[dict], mode: str = "re
                     page.add_redact_annot(rect, fill=(0, 0, 0))
         page.apply_redactions()
 
+    if clean_metadata:
+        # Izbriši dokumentne metapodatke (Info slovar: avtor, naslov, datumi …)
+        # in XMP metapodatke, da v izhodnem PDF-ju ne ostanejo sledi o izvoru.
+        empty_meta = {k: "" for k in (
+            "title", "author", "subject", "keywords", "creator",
+            "producer", "creationDate", "modDate", "trapped",
+        )}
+        doc.set_metadata(empty_meta)
+        try:
+            doc.del_xml_metadata()
+        except Exception:
+            pass  # dokument nima XMP metapodatkov
+
     out_stream = io.BytesIO()
     doc.save(out_stream, garbage=4, deflate=True)
     doc.close()
@@ -645,6 +658,7 @@ async def redact_pdf_custom(
     file: UploadFile = File(...),
     items_json: str = Form(...),
     mode: str = Form("redact"),
+    clean_metadata: bool = Form(False),
 ):
     if not file.filename.lower().endswith(".pdf"):
         raise HTTPException(status_code=400, detail="Podprte so samo datoteke PDF.")
@@ -656,7 +670,7 @@ async def redact_pdf_custom(
         raise HTTPException(status_code=400, detail="Neveljaven seznam entitet.")
 
     pdf_bytes = await file.read()
-    out_stream = apply_redactions_to_pdf(pdf_bytes, items, mode=mode)
+    out_stream = apply_redactions_to_pdf(pdf_bytes, items, mode=mode, clean_metadata=clean_metadata)
     suffix = "_psevdonimizirano.pdf" if mode == "pseudonymize" else "_anonimizirano.pdf"
     out_filename = file.filename.rsplit(".", 1)[0] + suffix
     return StreamingResponse(
@@ -697,6 +711,7 @@ async def redact_pdf_custom_batch(
     files: list[UploadFile] = File(...),
     items_json: str = Form(...),
     mode: str = Form("redact"),
+    clean_metadata: bool = Form(False),
 ):
     validate_batch_files(files)
     if mode not in {"redact", "pseudonymize"}:
@@ -718,7 +733,7 @@ async def redact_pdf_custom_batch(
         for file, items in zip(files, batch_items):
             pdf_bytes, total_bytes = await read_batch_pdf(file, total_bytes)
             try:
-                out_stream = apply_redactions_to_pdf(pdf_bytes, items, mode=mode)
+                out_stream = apply_redactions_to_pdf(pdf_bytes, items, mode=mode, clean_metadata=clean_metadata)
             except Exception as exc:
                 raise HTTPException(
                     status_code=400,
