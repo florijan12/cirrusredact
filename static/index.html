@@ -832,7 +832,7 @@
 
       <div class="status-pill" role="status" aria-live="polite">
         <span class="dot" aria-hidden="true"></span>
-        <span>100% Lokalno</span>
+        <span>100 % lokalno</span>
       </div>
     </nav>
   </div>
@@ -999,9 +999,9 @@
             <section class="about-section">
               <h3>6. Ročni pregled in črnjenje</h3>
               <ul>
-                <li>Model in OCR lahko zamudita osebne podatke; pred končno uporabo ročno preverite celoten dokument.</li>
+                <li>Model in OCR lahko izpustita osebne podatke; pred končno uporabo ročno preverite celoten dokument.</li>
                 <li>Preverite tudi metapodatke, priponke, anotacije, skriti tekst in prejšnje različice.</li>
-                <li>Če najdete zamujene podatke, dodajte besedo na seznam in ponovno obdelajte dokument.</li>
+                <li>Če najdete izpuščene podatke, dodajte besedo na seznam in ponovno obdelajte dokument.</li>
               </ul>
             </section>
             <section class="about-section">
@@ -1013,7 +1013,7 @@
             </section>
             <section class="about-section">
               <h3>8. Dostopnost</h3>
-              <p>Kot splošni cilj uporabite <strong>WCAG 2.2 AA</strong>: tipkovniško navigacijo, opisne oznake, dovoljšen kontrast in uporabne ciljne površine.</p>
+              <p>Kot splošni cilj uporabite <strong>WCAG 2.2 AA</strong>: tipkovniško navigacijo, opisne oznake, zadosten kontrast in dovolj velike klikalne površine.</p>
             </section>
             <p class="about-note"><strong>Pomembno:</strong> Ta stran vsebuje splošne smernice, ne pravno mnenje. Pred distribucijo ali trditvami o skladnosti se posvetujte s kvalificiranim pravnikom.</p>
           </div>
@@ -1045,8 +1045,16 @@
 
   function formatBytes(bytes) {
     if (bytes < 1024) return `${bytes} B`;
-    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-    return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1).replace('.', ',')} KB`;
+    return `${(bytes / 1024 / 1024).toFixed(1).replace('.', ',')} MB`;
+  }
+
+  // Slovenska sklanjatev števnikov: 1 → ednina, 2 → dvojina, 3–4 → množina, 5+ → rodilnik množine.
+  function sloPlural(n, one, two, few, many) {
+    if (n === 1) return one;
+    if (n === 2) return two;
+    if (n >= 3 && n <= 4) return few;
+    return many;
   }
 
   function setBtnBusy(btn, label) {
@@ -1094,7 +1102,7 @@
     if (selectedFiles.length > MAX_BATCH_FILES) problems.push(`preveč datotek (${selectedFiles.length}/${MAX_BATCH_FILES})`);
     if (biggest > MAX_FILE_BYTES) problems.push(`datoteka presega ${formatBytes(MAX_FILE_BYTES)}`);
     if (total > MAX_TOTAL_BYTES) problems.push(`skupaj presega ${formatBytes(MAX_TOTAL_BYTES)}`);
-    const noun = selectedFiles.length === 1 ? 'datoteka' : selectedFiles.length < 5 ? 'datoteke' : 'datotek';
+    const noun = sloPlural(selectedFiles.length, 'datoteka', 'datoteki', 'datoteke', 'datotek');
     if (problems.length) {
       el.textContent = `⚠ ${selectedFiles.length} ${noun} · skupaj ${formatBytes(total)} — ${problems.join('; ')}. Strežnik bo zavrnil nalaganje (HTTP 413).`;
       el.classList.add('error');
@@ -1260,7 +1268,7 @@
       ${keyWarning}
       <iframe class="pdf-frame" src="${result.url}" title="Predogled: ${escapeHtml(state.file.name)}"></iframe>
       <div class="manual-review-note">
-        <strong>Ročni pregled:</strong> Model in OCR lahko zamudita osebne podatke. Pred končno uporabo ročno preverite celoten PDF.
+        <strong>Ročni pregled:</strong> Model in OCR lahko izpustita osebne podatke. Pred končno uporabo ročno preverite celoten PDF.
         Če najdete kaj, dodajte besedo na seznam entitete in ponovno obdelajte PDF.
         <br>
         <button type="button" class="btn-ghost" onclick="document.getElementById('reviewBox').scrollIntoView()">Nazaj na seznam entitete</button>
@@ -1372,7 +1380,7 @@
   function updateSelectedCount() {
     const activeCount = detectedEntities.filter(i => i.checked).length;
     document.getElementById('reviewSummary').textContent =
-      `Označenih ${activeCount} od ${detectedEntities.length} zaznanih elementov. Odkljukajte lažne pozitive.`;
+      `Izbrani elementi: ${activeCount} od ${detectedEntities.length}. Odkljukajte lažne pozitive.`;
     document.getElementById('reviewCounter').textContent = `${activeCount} / ${detectedEntities.length} izbranih`;
   }
 
@@ -1438,7 +1446,7 @@
     try {
       const formData = new FormData();
       selectedFiles.forEach(file => formData.append('files', file));
-      startElapsedTimer('pdfStatus', `Analiziram ${selectedFiles.length} PDF datotek`);
+      startElapsedTimer('pdfStatus', `Analiziram ${selectedFiles.length} ${sloPlural(selectedFiles.length, 'PDF datoteko', 'PDF datoteki', 'PDF datoteke', 'PDF datotek')}`);
 
       const response = await fetch(`/analyze/pdf/batch?score_threshold=${threshold}`, {
         method: 'POST',
@@ -1464,7 +1472,7 @@
       renderEntityChecklist();
       document.getElementById('reviewBox').classList.add('visible');
       renderPdfResult(pdfStates[0]);
-      setStatus('pdfStatus', `Analiziranih ${selectedFiles.length} PDF datotek. Izberite datoteko za pregled.`, 'success');
+      setStatus('pdfStatus', `Analiza končana: ${selectedFiles.length} ${sloPlural(selectedFiles.length, 'PDF datoteka', 'PDF datoteki', 'PDF datoteke', 'PDF datotek')}. Izberite datoteko za pregled.`, 'success');
     } catch (err) {
       pdfStates.forEach(state => { state.status = 'error'; });
       renderFileChips();
@@ -1531,7 +1539,7 @@
       state.status = 'done';
       renderFileChips();
       renderPdfResult(state);
-      setStatus('pdfStatus', `PDF za ${state.file.name} je pripravljen (${chosenItems.length} elementov).`, 'success');
+      setStatus('pdfStatus', `PDF za ${state.file.name} je pripravljen (${chosenItems.length} ${sloPlural(chosenItems.length, 'element', 'elementa', 'elementi', 'elementov')}).`, 'success');
     } catch (err) {
       setStatus('pdfStatus', `Napaka: ${err.message}`, 'error');
     } finally {
@@ -1556,7 +1564,7 @@
     setBtnBusy(btn, 'Ustvarjam ZIP…');
     pdfStates.forEach(state => { state.status = 'busy'; });
     renderFileChips();
-    startElapsedTimer('pdfStatus', `Ustvarjam ZIP za ${pdfStates.length} PDF datotek`);
+    startElapsedTimer('pdfStatus', `Ustvarjam ZIP za ${pdfStates.length} ${sloPlural(pdfStates.length, 'PDF datoteko', 'PDF datoteki', 'PDF datoteke', 'PDF datotek')}`);
 
     try {
       const formData = new FormData();
@@ -1588,7 +1596,7 @@
       batchResult.classList.add('visible');
       pdfStates.forEach(state => { state.status = 'done'; });
       renderFileChips();
-      setStatus('pdfStatus', `ZIP z ${pdfStates.length} PDF datotekami je pripravljen.`, 'success');
+      setStatus('pdfStatus', `ZIP pripravljen: ${pdfStates.length} ${sloPlural(pdfStates.length, 'PDF datoteka', 'PDF datoteki', 'PDF datoteke', 'PDF datotek')}.`, 'success');
     } catch (err) {
       pdfStates.forEach(state => { state.status = state.analyzed ? 'analyzed' : 'error'; });
       renderFileChips();
@@ -1649,7 +1657,7 @@
       document.getElementById('textResultEmpty').hidden = true;
       document.getElementById('textResultBody').hidden = false;
       document.getElementById('textResult').classList.add('visible');
-      setStatus('textStatus', `Obdelava končana: ${(data.entities || []).length} zaznanih elementov.`, 'success');
+      setStatus('textStatus', `Obdelava končana: ${(data.entities || []).length} ${sloPlural((data.entities || []).length, 'zaznan element', 'zaznana elementa', 'zaznani elementi', 'zaznanih elementov')}.`, 'success');
     } catch (err) {
       setStatus('textStatus', `Napaka pri obdelavi: ${err.message}`, 'error');
     } finally {
