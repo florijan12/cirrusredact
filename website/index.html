@@ -3,8 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cirrus Redact — lokalna anonimizacija osebnih podatkov v slovenskih PDF dokumentih</title>
-<meta name="description" content="Trajna anonimizacija ali psevdonimizacija osebnih podatkov v slovenskih PDF dokumentih in besedilu. Vse se obdela lokalno na vaši napravi.">
+<title>Cirrus Redact — anonimizacija PDF brez oblaka, 100 % lokalno</title>
+<meta name="description" content="Anonimizacija osebnih podatkov v PDF: EMŠO, davčna, IBAN, telefoni, e-pošta, imena, naslovi. 100 % lokalno — brez oblaka, deluje brez interneta. Slovenski model.">
+<meta name="keywords" content="anonimizacija PDF, odstranjevanje osebnih podatkov iz PDF, anonimizacija dokumentov, EMŠO anonimizacija, davčna številka, IBAN anonimizacija, psevdonimizacija PDF, redakcija PDF, zakritje osebnih podatkov, GDPR orodje, ZVOP-2, lokalna obdelava PDF, PDF brez oblaka, offline anonimizacija, slovenski model, PII removal, local PDF redaction, batch PDF redaction">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Cirrus Redact">
+<!-- TODO: pred objavo zamenjaj [DOMENA] z dejansko domeno -->
+<link rel="canonical" href="https://[DOMENA]/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sl_SI">
+<meta property="og:site_name" content="Cirrus Redact">
+<meta property="og:title" content="Cirrus Redact — anonimizacija PDF brez oblaka, 100 % lokalno">
+<meta property="og:description" content="Trajna anonimizacija osebnih podatkov (EMŠO, davčna, IBAN, telefoni, e-pošta, imena, naslovi) v slovenskih PDF dokumentih. Dokumenti ne zapustijo računalnika.">
+<meta property="og:image" content="screenshots/2-analiza-entitete.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Cirrus Redact",
+  "operatingSystem": "Windows 10/11 (x64)",
+  "applicationCategory": "SecurityApplication",
+  "inLanguage": "sl",
+  "description": "Lokalna anonimizacija in psevdonimizacija osebnih podatkov v slovenskih PDF dokumentih in besedilu. Brez oblaka — dokumenti ne zapustijo računalnika.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "featureList": [
+    "100 % lokalna obdelava brez oblaka",
+    "Deluje brez interneta (offline)",
+    "Zaznavanje EMŠO, davčne številke, IBAN, telefonskih številk, e-pošte, imen, naslovov, datumov rojstva, registrskih tablic",
+    "Trajna anonimizacija in psevdonimizacija",
+    "Batch obdelava več PDF datotek (ZIP)",
+    "OCR za skenirane dokumente",
+    "Ročni pregled pred končno uporabo"
+  ]
+}
+</script>
 <style>
   :root {
     --sky-top: #cbe5fa;
@@ -215,6 +248,30 @@
   .gallery a:hover img { transform: scale(1.02); }
   .gallery figcaption { margin-top: 0.5rem; font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
 
+  .trust-strip { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+  .trust-item {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    padding: 0.45rem 0.95rem;
+    box-shadow: 0 4px 14px -6px rgba(15, 23, 42, 0.08);
+  }
+  .trust-item .tick { color: var(--accent-meadow); margin-right: 0.3rem; }
+
+  .pii-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0.6rem; margin-top: 1rem; }
+  .pii-item {
+    padding: 0.75rem 0.95rem;
+    border-radius: 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: var(--surface-solid);
+    border: 1px solid var(--hairline);
+  }
+  .pii-item span { display: block; font-weight: 400; font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; line-height: 1.45; }
+
   footer {
     max-width: 980px;
     margin: 0 auto 2.5rem;
@@ -250,6 +307,7 @@
       <div class="brand">Cirrus Redact</div>
       <div class="nav-links">
         <a href="#prenos">Prenos</a>
+        <a href="#podatki">Kaj zazna</a>
         <a href="#posnetki">Posnetki</a>
         <a href="#novice">Novice</a>
         <a href="#vprasanja">Pogosta vprašanja</a>
@@ -259,11 +317,18 @@
 
   <section class="hero">
     <h1>Trajna anonimizacija osebnih podatkov v slovenskih PDF dokumentih — lokalno, na vaši napravi.</h1>
-    <p>Cirrus Redact zazna in trajno odstrani ali psevdonimizira osebne podatke v PDF dokumentih in besedilu.
-       Vse se obdela lokalno — dokumenti ne zapustijo vašega računalnika.</p>
+    <p>Cirrus Redact zazna in trajno odstrani ali psevdonimizira osebne podatke — EMŠO, davčno številko, IBAN,
+       telefonske številke, e-pošto, imena, naslove in druge — v PDF dokumentih in besedilu.
+       Vse se obdela lokalno: brez oblaka in brez prenosa datotek.</p>
     <div class="hero-actions">
       <a class="btn-obsidian" href="#prenos">Prenesi za Windows &darr;</a>
       <a class="btn-ghost" href="#novice">Prijavi se na novice</a>
+    </div>
+    <div class="trust-strip" aria-label="Ključne prednosti">
+      <span class="trust-item"><span class="tick" aria-hidden="true">&#10003;</span>100 % lokalno — brez oblaka</span>
+      <span class="trust-item"><span class="tick" aria-hidden="true">&#10003;</span>Dokumenti ne zapustijo računalnika</span>
+      <span class="trust-item"><span class="tick" aria-hidden="true">&#10003;</span>Deluje brez interneta</span>
+      <span class="trust-item"><span class="tick" aria-hidden="true">&#10003;</span>Slovenski model: EMŠO, davčna, IBAN</span>
     </div>
   </section>
 
@@ -287,6 +352,28 @@
           <p>Ročno preverite zaznane podatke, potrdite in prenesite obdelan PDF (ali ZIP za več datotek).</p>
         </div>
       </div>
+    </section>
+
+    <section class="card" id="podatki" aria-labelledby="podatkiTitle">
+      <h2 id="podatkiTitle">Katere osebne podatke zazna Cirrus Redact?</h2>
+      <p>Kombinacija slovenskega modela (GLiNER2), pravil za slovenske identifikatorje in OCR za skenirane dokumente.
+         Zaznane podatke pred obdelavo vedno ročno pregledaš — dodati je mogoče tudi lastne besede.</p>
+      <div class="pii-grid">
+        <div class="pii-item">Ime in priimek<span>osebe v dokumentu (tudi delna imena)</span></div>
+        <div class="pii-item">EMŠO<span>enotna matična številka občana</span></div>
+        <div class="pii-item">Davčna številka<span>slovenski davčni identifikator</span></div>
+        <div class="pii-item">IBAN / TRR<span>številka transakcijskega računa</span></div>
+        <div class="pii-item">Telefonska številka<span>mobilne in stacionarne številke</span></div>
+        <div class="pii-item">E-poštni naslov<span>naslovi v besedilu dokumentov</span></div>
+        <div class="pii-item">Naslov<span>ulica in hišna številka</span></div>
+        <div class="pii-item">Kraj in poštna številka<span>naselje in pošta</span></div>
+        <div class="pii-item">Datum rojstva<span>datumi v slovenskih zapisih</span></div>
+        <div class="pii-item">Registrska tablica<span>slovenske registracijske oznake</span></div>
+        <div class="pii-item">Organizacija<span>imena podjetij in ustanov</span></div>
+        <div class="pii-item">Lastne besede<span>ročno dodaš poljuben podatek (npr. interno šifro)</span></div>
+      </div>
+      <p style="margin-top:1rem;">Pri skeniranih PDF-jih (brez tekstovnega sloja) se vklopi <strong>OCR s slovenskim jezikom</strong>,
+         da se podatki zaznajo tudi na slikah strani.</p>
     </section>
 
     <section class="card" id="posnetki" aria-labelledby="posnetkiTitle">
