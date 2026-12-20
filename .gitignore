@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Lokalno okolje / seznami nameščenih paketov
+requirements-lock.txt
+pipdeptree.json
+
+# Okoljske spremenljivke in skrivnosti
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+signing_private_key.hex
+
+# Lokalni zagoni, dnevniki, testni artefakti
+e2e/
+*.log
+nohup.out
+.pytest_cache/
+
+# Modeli in predpomnilniki (ne shranjujemo v git)
+hf_cache/
+models/
+*.safetensors
+*.bin
+~/.cache/
+
+# Operacijski sistem
+.DS_Store
+Thumbs.db

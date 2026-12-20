@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cirrus Redact — Varnost osebnih podatkov brez kompromisov</title>
+<style>
+  :root {
+    --sky-top: #cbe5fa;
+    --sky-mid: #eaf4fd;
+    --sky-bottom: #f8fafc;
+    --surface: rgba(255, 255, 255, 0.90);
+    --surface-solid: #ffffff;
+    --obsidian: #111827;
+    --obsidian-hover: #1f2937;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --hairline: rgba(15, 23, 42, 0.09);
+    --shadow-soft: 0 24px 50px -15px rgba(15, 23, 42, 0.10), 0 4px 16px -4px rgba(15, 23, 42, 0.04);
+    --accent-sky: #0284c7;
+    --accent-sky-bg: #e0f2fe;
+    --accent-citrus: #ea580c;
+    --accent-citrus-bg: #ffedd5;
+    --accent-meadow: #059669;
+    --accent-meadow-bg: #d1fae5;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  a:focus-visible,
+  [role="button"]:focus-visible {
+    outline: 3px solid rgba(2, 132, 199, 0.45);
+    outline-offset: 3px;
+  }
+
+  .status-message {
+    min-height: 1.25rem;
+    margin: 0.85rem 0 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .status-message.error { color: #b91c1c; }
+  .status-message.success { color: var(--accent-meadow); }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    background:
+      linear-gradient(180deg, rgba(240, 248, 255, 0.58) 0%, rgba(248, 250, 252, 0.84) 55%, rgba(248, 250, 252, 0.96) 100%),
+      url('/static/sky-bg.png') center top / cover no-repeat fixed,
+      linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 36%, var(--sky-bottom) 100%);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .nav-wrap {
+    max-width: 980px;
+    margin: 1.5rem auto 0;
+    padding: 0 1.25rem;
+  }
+
+  nav {
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    padding: 0.55rem 0.75rem 0.55rem 1.35rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.06);
+  }
+
+  .brand {
+    font-weight: 700;
+    font-size: 0.98rem;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-pills {
+    display: flex;
+    gap: 0.25rem;
+    background: rgba(241, 245, 249, 0.85);
+    padding: 0.25rem;
+    border-radius: 999px;
+  }
+
+  .nav-pill {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.42rem 1.05rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .nav-pill.active {
+    background: var(--surface-solid);
+    color: var(--ink);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent-meadow);
+    background: var(--accent-meadow-bg);
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--accent-meadow);
+  }
+
+  .spinner {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    display: inline-block;
+    animation: spin 0.7s linear infinite;
+  }
+
+  .btn-ghost .spinner {
+    border-color: rgba(15, 23, 42, 0.18);
+    border-top-color: var(--ink);
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .hero {
+    text-align: center;
+    max-width: 740px;
+    margin: 2.75rem auto 2rem;
+    padding: 0 1.25rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+    margin: 0 0 0.75rem;
+    color: var(--ink);
+  }
+
+  .hero p {
+    margin: 0;
+    font-size: 1rem;
+    color: #334155;
+    line-height: 1.55;
+  }
+
+  main {
+    max-width: 980px;
+    margin: 0 auto 4rem;
+    padding: 0 1.25rem;
+  }
+
+  .workspace {
+    background: var(--surface);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--hairline);
+    border-radius: 28px;
+    padding: 2rem;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .dropzone {
+    border: 1.5px dashed #94a3b8;
+    border-radius: 22px;
+    padding: 2.4rem 1.5rem;
+    text-align: center;
+    background: rgba(248, 250, 252, 0.78);
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .dropzone:hover, .dropzone.dragover {
+    border-color: var(--obsidian);
+    background: rgba(241, 245, 249, 0.95);
+  }
+
+  .drop-icon {
+    width: 42px;
+    height: 42px;
+    margin: 0 auto 0.75rem;
+    border-radius: 999px;
+    background: var(--surface-solid);
+    border: 1px solid var(--hairline);
+    display: grid;
+    place-items: center;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04);
+  }
+
+  .dropzone h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.04rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .dropzone span {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 165px;
+    padding: 1.15rem 1.25rem;
+    border: 1px solid var(--hairline);
+    border-radius: 20px;
+    background: rgba(248, 250, 252, 0.85);
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: var(--ink);
+    resize: vertical;
+    outline: none;
+  }
+
+  textarea:focus {
+    background: var(--surface-solid);
+    border-color: #94a3b8;
+  }
+
+  .controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    overflow-x: visible;
+    gap: 0.65rem;
+    margin-top: 1.25rem;
+  }
+
+  .controls-left {
+    display: flex;
+    flex-wrap: nowrap;
+    flex-shrink: 1;
+    min-width: 0;
+    gap: 0.45rem;
+    align-items: center;
+  }
+
+  .controls-left > * {
+    min-width: 0;
+  }
+
+  #analyzePdfBtn {
+    margin-left: auto;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .threshold-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(248, 250, 252, 0.9);
+    border: 1px solid var(--hairline);
+    padding: 0.45rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .threshold-pill input[type="range"] {
+    accent-color: var(--obsidian);
+    cursor: pointer;
+  }
+
+  .threshold-pill strong {
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Mode Switcher (Črnjenje vs Psevdonimizacija) */
+  .mode-switch {
+    display: inline-flex;
+    background: rgba(241, 245, 249, 0.95);
+    border: 1px solid var(--hairline);
+    padding: 0.18rem;
+    border-radius: 999px;
+  }
+
+  .mode-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 0.32rem 0.55rem;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: normal;
+    transition: all 0.15s ease;
+  }
+
+  .mode-btn.active {
+    background: var(--obsidian);
+    color: #ffffff;
+  }
+
+  .btn-obsidian {
+    background: var(--obsidian);
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    padding: 0.62rem 1.1rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+
+  .btn-obsidian:hover {
+    background: var(--obsidian-hover);
+    transform: translateY(-1px);
+  }
+
+  .btn-obsidian:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn-ghost {
+    background: var(--surface-solid);
+    color: var(--ink);
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    padding: 0.38rem 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-ghost:hover {
+    background: #f1f5f9;
+  }
+
+  .review-box {
+    margin-top: 1.65rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--hairline);
+    display: none;
+  }
+
+  .review-box.visible { display: block; }
+
+  .batch-file-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .batch-file-row[hidden] { display: none; }
+
+  .batch-file-row label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .batch-file-row select {
+    flex: 1;
+    min-width: 0;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    background: var(--surface-solid);
+    color: var(--ink);
+    font-size: 0.85rem;
+  }
+
+  .review-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .review-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    align-items: center;
+  }
+
+  .entity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0.6rem;
+    max-height: 310px;
+    overflow-y: auto;
+    padding: 0.25rem;
+  }
+
+  .entity-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    background: var(--surface-solid);
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+    padding: 0.6rem 0.85rem;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, opacity 0.15s;
+    user-select: none;
+  }
+
+  .entity-card.unchecked {
+    opacity: 0.52;
+    background: #f8fafc;
+  }
+
+  .entity-card input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--obsidian);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .entity-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .entity-text {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink);
+    word-break: break-word;
+  }
+
+  .entity-alias {
+    display: inline-block;
+    font-size: 0.75rem;
+    color: var(--accent-sky);
+    font-weight: 600;
+    margin-top: 0.15rem;
+  }
+
+  .entity-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .add-custom-row {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .add-custom-row input {
+    flex: 1;
+    min-width: 220px;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    font-size: 0.88rem;
+    background: var(--surface-solid);
+    outline: none;
+  }
+
+  .result-area {
+    margin-top: 1.65rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--hairline);
+    display: none;
+  }
+
+  .result-area.visible { display: block; }
+
+  .empty-state {
+    padding: 1.4rem 1.25rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.88rem;
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 14px;
+    background: rgba(248, 250, 252, 0.6);
+  }
+
+  .file-summary {
+    margin-top: 0.75rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .file-summary.error { color: #b91c1c; font-weight: 600; }
+
+  .file-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.6rem;
+  }
+
+  .file-chips[hidden], .file-summary[hidden] { display: none; }
+
+  .chip {
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    padding: 0.26rem 0.65rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    background: #f1f5f9;
+    color: var(--muted);
+    transition: all 0.15s ease;
+  }
+
+  .chip-pending { background: #f1f5f9; color: var(--muted); }
+  .chip-busy { background: var(--accent-sky-bg); color: var(--accent-sky); }
+  .chip-analyzed { background: var(--accent-meadow-bg); color: var(--accent-meadow); }
+  .chip-done { background: var(--obsidian); color: #ffffff; }
+  .chip-error { background: #fee2e2; color: #b91c1c; }
+  .chip-active { outline: 2px solid var(--obsidian); outline-offset: 1px; }
+
+  .kbd-hint {
+    margin: 0.45rem 0 0;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .kbd-hint kbd {
+    background: #f1f5f9;
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    padding: 0.05rem 0.35rem;
+    font-size: 0.7rem;
+    font-family: inherit;
+  }
+
+  .result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .result-buttons {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .metric-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .pill-tag {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.32rem 0.75rem;
+    border-radius: 999px;
+  }
+
+  .pill-sky { background: var(--accent-sky-bg); color: var(--accent-sky); }
+  .pill-citrus { background: var(--accent-citrus-bg); color: var(--accent-citrus); }
+  .pill-meadow { background: var(--accent-meadow-bg); color: var(--accent-meadow); }
+
+  .output-surface {
+    background: rgba(248, 250, 252, 0.92);
+    border: 1px solid var(--hairline);
+    border-radius: 18px;
+    padding: 1.15rem 1.25rem;
+    white-space: pre-wrap;
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .dropzone.cloud-text-surface,
+  textarea.cloud-text-surface,
+  .output-surface.cloud-text-surface {
+    background:
+      linear-gradient(180deg, rgba(240, 248, 255, 0.72) 0%, rgba(248, 250, 252, 0.94) 100%),
+      url('/static/sky-bg.png') center / cover no-repeat;
+    border: 1px solid var(--hairline);
+    border-radius: 20px;
+  }
+
+  .dropzone.cloud-text-surface:hover,
+  .dropzone.cloud-text-surface.dragover,
+  textarea.cloud-text-surface:focus {
+    border-color: #94a3b8;
+  }
+
+  .dropzone.cloud-text-surface.dragover {
+    border-color: var(--accent-sky);
+    border-style: solid;
+    background: var(--accent-sky-bg);
+    transform: scale(1.01);
+  }
+
+  .pdf-frame {
+    width: 100%;
+    height: 520px;
+    border: 1px solid var(--hairline);
+    border-radius: 18px;
+    margin-top: 0.75rem;
+  }
+
+  .manual-review-note {
+    margin-top: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+    background: rgba(248, 250, 252, 0.92);
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .manual-review-note strong { color: var(--ink); }
+  .manual-review-note .btn-ghost { margin-top: 0.65rem; }
+
+  .key-warning {
+    margin: 0.65rem 0;
+    padding: 0.65rem 0.85rem;
+    border-radius: 12px;
+    background: var(--accent-citrus-bg);
+    color: #9a3412;
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .key-warning strong { color: #7c2d12; }
+
+  .about-panel h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+  }
+
+  .about-intro {
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .about-document {
+    max-width: 820px;
+    margin-top: 1.25rem;
+    padding: 1.5rem;
+    border: 1px solid var(--hairline);
+    border-radius: 20px;
+    background:
+      linear-gradient(180deg, rgba(240, 248, 255, 0.72) 0%, rgba(248, 250, 252, 0.94) 100%),
+      url('/static/sky-bg.png') center / cover no-repeat;
+  }
+
+  .about-section + .about-section {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .about-document h3 {
+    margin: 0 0 0.45rem;
+    font-size: 1rem;
+  }
+
+  .about-document p,
+  .about-document li {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  .about-document p { margin: 0.4rem 0; }
+  .about-document ul { margin: 0.35rem 0 0; padding-left: 1.2rem; }
+  .about-document li + li { margin-top: 0.35rem; }
+  .about-document strong { color: var(--ink); }
+
+  .about-document .about-note {
+    margin-top: 1.25rem;
+    padding: 1rem 0 0;
+    border-top: 1px solid var(--hairline);
+    border-radius: 0;
+    background: transparent;
+    color: var(--muted);
+  }
+
+  .about-warning {
+    margin: 1rem 0;
+    padding: 0.85rem 1rem;
+    border: 1px solid #fed7aa;
+    border-radius: 14px;
+    background: var(--accent-citrus-bg);
+    color: #9a3412;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .about-warning strong { color: #7c2d12; }
+
+  .about-note {
+    padding: 0.85rem 1rem;
+    border-radius: 14px;
+    background: var(--accent-sky-bg);
+    color: var(--accent-sky);
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .about-version {
+    margin-top: 1rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  @media (max-width: 640px) {
+    .nav-wrap { margin-top: 0.75rem; padding: 0 0.75rem; }
+    nav { border-radius: 24px; padding: 0.65rem; gap: 0.65rem; flex-wrap: wrap; }
+    .brand { width: 100%; text-align: center; }
+    .nav-pills { width: 100%; }
+    .nav-pill { flex: 1; padding: 0.5rem 0.65rem; }
+    .status-pill { display: none; }
+    .hero { margin: 1.75rem auto 1.5rem; }
+    .hero h1 { font-size: 1.85rem; }
+    .workspace { padding: 1.1rem; border-radius: 20px; }
+    .dropzone { padding: 1.75rem 1rem; }
+    .controls {
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      overflow-x: visible;
+      gap: 0.45rem;
+    }
+    .controls-left { width: auto; min-width: 0; gap: 0.35rem; }
+    .threshold-pill, .mode-switch { width: auto; justify-content: space-between; }
+    .mode-btn { flex: 0 1 auto; }
+    .btn-obsidian { width: 100%; justify-content: center; }
+    .controls .btn-obsidian { width: auto; }
+    #analyzePdfBtn {
+      width: auto;
+      max-width: 100%;
+      align-self: center;
+      flex-shrink: 1;
+    }
+    .add-custom-row { flex-direction: column; align-items: stretch; }
+    .add-custom-row input { min-width: 0; width: 100%; }
+    .add-custom-row .btn-obsidian, .add-custom-row .btn-ghost { width: 100%; }
+    .result-header, .review-top { align-items: flex-start; }
+    .batch-file-row { align-items: stretch; flex-direction: column; gap: 0.4rem; }
+    .batch-file-row label { white-space: normal; }
+    .pdf-frame { height: 420px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition: none !important;
+      animation: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="nav-wrap">
+    <nav aria-label="Glavna navigacija">
+      <div class="brand">Cirrus Redact</div>
+
+      <div class="nav-pills" role="tablist" aria-label="Način obdelave">
+        <button type="button" class="nav-pill active" id="tab-pdf" role="tab" aria-selected="true" aria-controls="panel-pdf" onclick="switchTab('pdf')">PDF dokument</button>
+        <button type="button" class="nav-pill" id="tab-text" role="tab" aria-selected="false" aria-controls="panel-text" tabindex="-1" onclick="switchTab('text')">Besedilo</button>
+        <button type="button" class="nav-pill" id="tab-about" role="tab" aria-selected="false" aria-controls="panel-about" tabindex="-1" onclick="switchTab('about')">O aplikaciji</button>
+      </div>
+
+      <div class="status-pill" role="status" aria-live="polite">
+        <span class="dot" aria-hidden="true"></span>
+        <span>100% Lokalno</span>
+      </div>
+    </nav>
+  </div>
+
+  <section class="hero">
+    <h1>Varnost osebnih podatkov brez kompromisov.</h1>
+    <p>Hibridni slovenski model za trajno črnjenje ali psevdonimizacijo osebnih podatkov — zasnovan za lokalno obdelavo in ročni pregled pred končno uporabo.</p>
+  </section>
+
+  <main>
+    <div class="workspace">
+
+      <!-- PDF PANEL -->
+      <div id="panel-pdf" class="panel active" role="tabpanel" aria-labelledby="tab-pdf">
+        <div class="dropzone cloud-text-surface" id="dropzone" role="button" tabindex="0" aria-labelledby="dropzoneTitle" aria-describedby="fileName" onclick="document.getElementById('pdfInput').click()">
+          <div class="drop-icon" aria-hidden="true">&#8593;</div>
+          <h2 id="dropzoneTitle">Povlecite eno ali več PDF datotek sem ali kliknite za izbor</h2>
+          <span id="fileName" aria-live="polite">Izberite eno ali več PDF datotek (.pdf)</span>
+          <input type="file" id="pdfInput" accept=".pdf,application/pdf" aria-label="Izberite eno ali več PDF datotek" multiple hidden>
+        </div>
+
+        <div class="file-summary" id="fileSummary" hidden></div>
+        <div class="file-chips" id="fileChips" hidden></div>
+
+        <div class="controls">
+          <div class="controls-left">
+            <div class="threshold-pill">
+              <label for="pdfThreshold">Prag zaupanja</label>
+              <input type="range" id="pdfThreshold" min="0.30" max="0.90" step="0.05" value="0.60"
+                oninput="document.getElementById('pdfThreshVal').textContent = Number(this.value).toFixed(2)">
+              <strong id="pdfThreshVal">0.60</strong>
+            </div>
+
+            <div class="mode-switch">
+              <button type="button" class="mode-btn active" id="pdf-mode-redact" aria-pressed="true" onclick="setPdfMode('redact')">Trajno črnjenje</button>
+              <button type="button" class="mode-btn" id="pdf-mode-pseudo" aria-pressed="false" onclick="setPdfMode('pseudonymize')">Psevdonimizacija [OSEBA_1]</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn-obsidian" id="analyzePdfBtn" onclick="analyzePdf()">
+            <span>Analiziraj PDF-je</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+        <p class="kbd-hint">Namig: <kbd>Ctrl</kbd> + <kbd>Enter</kbd> za hiter zagon analize ali potrditev izbranih podatkov.</p>
+        <p id="pdfStatus" class="status-message" role="status" aria-live="polite"></p>
+
+        <!-- STEP 2: INTERACTIVE ENTITY CHECKLIST -->
+        <div class="review-box" id="reviewBox" role="region" aria-labelledby="reviewTitle">
+          <div class="batch-file-row" id="batchFileRow" hidden>
+            <label for="pdfFileSelector">Datoteka za pregled</label>
+            <select id="pdfFileSelector" onchange="selectPdfFile(Number(this.value))"></select>
+          </div>
+          <div class="review-top">
+            <div>
+              <strong id="reviewTitle" style="font-size:0.96rem;">Izberite podatke za obdelavo</strong>
+              <span class="pill-tag pill-sky" id="reviewCounter" aria-live="polite"></span>
+              <div style="font-size:0.82rem; color:var(--muted);" id="reviewSummary" aria-live="polite"></div>
+            </div>
+            <div class="review-actions">
+              <button type="button" class="btn-ghost" id="applyAllPdfsBtn" onclick="applyAllPdfs()">Obdelaj vse PDF-je (ZIP)</button>
+              <button type="button" class="btn-ghost" onclick="toggleAllEntities(true)">Označi vse</button>
+              <button type="button" class="btn-ghost" onclick="toggleAllEntities(false)">Odkljukaj vse</button>
+            </div>
+          </div>
+
+          <div class="entity-grid" id="entityGrid" aria-label="Zaznani osebni podatki"></div>
+
+          <div class="add-custom-row">
+            <input type="text" id="customWordInput" aria-label="Dodaj dodatno besedo ali šifro" placeholder="Dodaj dodatno besedo ali šifro (npr. ime podjetja)..."
+              onkeydown="if(event.key==='Enter'){ event.preventDefault(); addCustomEntity(); }">
+            <button type="button" class="btn-ghost" onclick="addCustomEntity()">+ Dodaj na seznam</button>
+            <button type="button" class="btn-obsidian" id="applyPdfBtn" onclick="applyCustomPdf()">
+              <span>2. Potrdi in ustvari PDF</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3: FINAL PDF PREVIEW & DOWNLOAD -->
+        <div class="result-area visible" id="pdfResult" role="region" aria-label="Rezultat obdelave PDF-ja"><div class="empty-state">Rezultat obdelave PDF-ja se bo pojavil tukaj.</div></div>
+        <div class="result-area visible" id="batchPdfResult" role="region" aria-label="Skupni ZIP rezultat"><div class="empty-state">ZIP z vsemi obdelanimi PDF datotekami se bo pojavil tukaj.</div></div>
+      </div>
+
+      <!-- TEXT PANEL -->
+      <div id="panel-text" class="panel" role="tabpanel" aria-labelledby="tab-text" aria-hidden="true">
+        <textarea class="cloud-text-surface" id="textInput" aria-label="Slovensko besedilo za obdelavo" placeholder="Prilepite slovensko besedilo (npr. Tožnik Janez Novak (EMŠO: 0101990500123) je nakazal sredstva osebi Ana Zupančič. Janez Novak se strinja.)..."></textarea>
+
+        <div class="controls">
+          <div class="controls-left">
+            <div class="threshold-pill">
+              <label for="textThreshold">Prag zaupanja</label>
+              <input type="range" id="textThreshold" min="0.30" max="0.90" step="0.05" value="0.60"
+                oninput="document.getElementById('textThreshVal').textContent = Number(this.value).toFixed(2)">
+              <strong id="textThreshVal">0.60</strong>
+            </div>
+
+            <div class="mode-switch">
+              <button type="button" class="mode-btn active" id="txt-mode-redact" aria-pressed="true" onclick="setTextMode('redact')">Anonimizacija</button>
+              <button type="button" class="mode-btn" id="txt-mode-pseudo" aria-pressed="false" onclick="setTextMode('pseudonymize')">Psevdonimizacija [OSEBA_1]</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn-obsidian" id="redactTextBtn" onclick="redactText()">
+            <span>Obdelaj besedilo</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+        <p id="textStatus" class="status-message" role="status" aria-live="polite"></p>
+
+        <div class="result-area visible" id="textResult" role="region" aria-label="Rezultat obdelave besedila">
+          <div class="empty-state" id="textResultEmpty">Obdelano besedilo se bo pojavilo tukaj.</div>
+          <div id="textResultBody" hidden>
+            <div class="result-header">
+              <strong style="font-size:0.9rem;">Zaznane entitete</strong>
+              <div class="result-buttons">
+                <button type="button" class="btn-ghost" id="copyTextBtn" onclick="copyRedactedText()">Kopiraj v odložišče</button>
+                <div class="metric-pills" id="entityTags"></div>
+              </div>
+            </div>
+            <div class="output-surface cloud-text-surface" id="redactedOutput"></div>
+            <div id="textKeyDownload" style="margin-top:0.85rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABOUT PANEL -->
+      <div id="panel-about" class="panel" role="tabpanel" aria-labelledby="tab-about" aria-hidden="true">
+        <section class="about-panel" aria-labelledby="aboutTitle">
+          <h2 id="aboutTitle">O aplikaciji Cirrus Redact</h2>
+          <p class="about-intro">Cirrus Redact je aplikacija za trajno črnjenje ali psevdonimizacijo osebnih podatkov v slovenskih PDF dokumentih in besedilu, namenjena osebni/lokalni uporabi.</p>
+          <p class="about-warning"><strong>Strogo opozorilo:</strong> Aplikacija ni namenjena komercialni uporabi ali prodaji. Distribuira se lahko za osebno uporabo.</p>
+          <div class="about-document">
+            <section class="about-section">
+              <h3>1. Način obdelave</h3>
+              <p>V tej različici se dokumenti in besedilo obdelajo lokalno na vaši napravi. Vsebina dokumentov se ne pošilja na zunanji strežnik aplikacije.</p>
+            </section>
+            <section class="about-section">
+              <h3>2. Dva načina obdelave</h3>
+              <p>Trajno črnjenje odstrani zaznane podatke, psevdonimizacija pa jih nadomesti z oznakami.</p>
+            </section>
+            <section class="about-section">
+              <h3>3. Odgovornost</h3>
+              <p>V osebni/lokalni uporabi ste odgovorni za zakonito obdelavo, varno shranjevanje dokumentov in ključev ter končni pregled. Razvijalec ostaja odgovoren za varnost programske opreme, licence in točne informacije.</p>
+            </section>
+            <section class="about-section">
+              <h3>4. GDPR in ZVOP-2</h3>
+              <ul>
+                <li>Za obdelavo osebnih podatkov mora obstajati ustrezna pravna podlaga.</li>
+                <li>Uporabnik ali namestitev mora določiti upravljavca, morebitnega obdelovalca, namene, roke hrambe in pravice posameznikov.</li>
+                <li>DPIA je lahko potrebna, kadar je obdelava verjetno visoko tvegana.</li>
+                <li>Psevdonimizirani podatki še vedno ostanejo osebni podatki, dokler obstaja ključ za ponovno povezavo.</li>
+                <li>Pri prenosu v tretje države je potreben ustrezen pravni mehanizem.</li>
+              </ul>
+            </section>
+            <section class="about-section">
+              <h3>5. Varnost</h3>
+              <ul>
+                <li>Osebnih podatkov ne zapisujte v dnevnike, analitiko ali nezaščitene sisteme.</li>
+                <li>GDPR ključ shranjujte ločeno in varno ter ga delite le po potrebi.</li>
+                <li>Lokalni strežnik naj bo omejen na localhost/127.0.0.1.</li>
+              </ul>
+            </section>
+            <section class="about-section">
+              <h3>6. Ročni pregled in črnjenje</h3>
+              <ul>
+                <li>Model in OCR lahko zamudita osebne podatke; pred končno uporabo ročno preverite celoten dokument.</li>
+                <li>Preverite tudi metapodatke, priponke, anotacije, skriti tekst in prejšnje različice.</li>
+                <li>Če najdete zamujene podatke, dodajte besedo na seznam in ponovno obdelajte dokument.</li>
+              </ul>
+            </section>
+            <section class="about-section">
+              <h3>7. Licence in odvisnosti</h3>
+              <ul>
+                <li><strong>PyMuPDF</strong> se uporablja pod licenco <strong>AGPLv3</strong>. Pri mrežni distribuciji lahko uporabniki zahtevajo ustrezno izvirno kodo pod AGPL. Za spremenjene različice veljajo AGPL obveznosti, v generiranih PDF-jih pa je treba ohraniti ustrezne metapodatke. Pred distribucijo preverite vse obveznosti.</li>
+                <li>Modeli <strong>martinkorelic/rudar-gliner2-sl-pii</strong>, <strong>martinkorelic/rudar-gliner2-sl-base</strong> in <strong>fastino/gliner2-multi-v1</strong> so na voljo pod licenco <strong>Apache-2.0</strong>.</li>
+              </ul>
+            </section>
+            <section class="about-section">
+              <h3>8. Dostopnost</h3>
+              <p>Kot splošni cilj uporabite <strong>WCAG 2.2 AA</strong>: tipkovniško navigacijo, opisne oznake, dovoljšen kontrast in uporabne ciljne površine.</p>
+            </section>
+            <p class="about-note"><strong>Pomembno:</strong> Ta stran vsebuje splošne smernice, ne pravno mnenje. Pred distribucijo ali trditvami o skladnosti se posvetujte s kvalificiranim pravnikom.</p>
+          </div>
+          <p class="about-version">Verzija 0.1.0</p>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+<script>
+  let selectedFiles = [];
+  let pdfStates = [];
+  let currentFileIndex = 0;
+  let detectedEntities = [];
+  let pdfMode = 'redact';
+  let textMode = 'redact';
+  let textKeyUrl = null;
+  let batchPdfResultUrl = null;
+
+  const MAX_BATCH_FILES = 5;
+  const MAX_FILE_BYTES = 10 * 1024 * 1024;
+  const MAX_TOTAL_BYTES = 50 * 1024 * 1024;
+  const PDF_RESULT_EMPTY = 'Rezultat obdelave PDF-ja se bo pojavil tukaj.';
+  const BATCH_RESULT_EMPTY = 'ZIP z vsemi obdelanimi PDF datotekami se bo pojavil tukaj.';
+  const CHIP_LABELS = { pending: 'čaka', busy: 'analiziram…', analyzed: 'analizirano', done: 'obdelano', error: 'napaka' };
+
+  let busyTimer = null;
+
+  function formatBytes(bytes) {
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+    return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+  }
+
+  function setBtnBusy(btn, label) {
+    if (!btn.dataset.originalHtml) btn.dataset.originalHtml = btn.innerHTML;
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    btn.innerHTML = `<span class="spinner" aria-hidden="true"></span><span>${label}</span>`;
+  }
+
+  function setBtnIdle(btn) {
+    btn.disabled = false;
+    btn.setAttribute('aria-busy', 'false');
+    if (btn.dataset.originalHtml) {
+      btn.innerHTML = btn.dataset.originalHtml;
+      delete btn.dataset.originalHtml;
+    }
+  }
+
+  function startElapsedTimer(statusId, message) {
+    stopElapsedTimer();
+    const start = Date.now();
+    setStatus(statusId, `${message} (0 s)`);
+    busyTimer = setInterval(() => {
+      setStatus(statusId, `${message} (${Math.floor((Date.now() - start) / 1000)} s)`);
+    }, 500);
+  }
+
+  function stopElapsedTimer() {
+    if (busyTimer) { clearInterval(busyTimer); busyTimer = null; }
+  }
+
+  function resetResultArea(id, placeholder) {
+    const el = document.getElementById(id);
+    el.innerHTML = `<div class="empty-state">${placeholder}</div>`;
+    el.classList.add('visible');
+  }
+
+  function renderFileSummary() {
+    const el = document.getElementById('fileSummary');
+    if (!selectedFiles.length) { el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false;
+    const total = selectedFiles.reduce((sum, f) => sum + f.size, 0);
+    const biggest = Math.max(...selectedFiles.map(f => f.size));
+    const problems = [];
+    if (selectedFiles.length > MAX_BATCH_FILES) problems.push(`preveč datotek (${selectedFiles.length}/${MAX_BATCH_FILES})`);
+    if (biggest > MAX_FILE_BYTES) problems.push(`datoteka presega ${formatBytes(MAX_FILE_BYTES)}`);
+    if (total > MAX_TOTAL_BYTES) problems.push(`skupaj presega ${formatBytes(MAX_TOTAL_BYTES)}`);
+    const noun = selectedFiles.length === 1 ? 'datoteka' : selectedFiles.length < 5 ? 'datoteke' : 'datotek';
+    if (problems.length) {
+      el.textContent = `⚠ ${selectedFiles.length} ${noun} · skupaj ${formatBytes(total)} — ${problems.join('; ')}. Strežnik bo zavrnil nalaganje (HTTP 413).`;
+      el.classList.add('error');
+    } else {
+      el.textContent = `${selectedFiles.length} ${noun} · skupaj ${formatBytes(total)} (omejitve: ${MAX_BATCH_FILES} datotek, ${formatBytes(MAX_FILE_BYTES)} na datoteko, ${formatBytes(MAX_TOTAL_BYTES)} skupaj)`;
+      el.classList.remove('error');
+    }
+  }
+
+  function renderFileChips() {
+    const wrap = document.getElementById('fileChips');
+    if (!pdfStates.length) { wrap.hidden = true; wrap.innerHTML = ''; return; }
+    wrap.hidden = false;
+    wrap.innerHTML = pdfStates.map((state, i) =>
+      `<button type="button" class="chip chip-${state.status || 'pending'}${i === currentFileIndex ? ' chip-active' : ''}" onclick="selectPdfFile(${i})" title="${escapeHtml(state.file.name)}">${escapeHtml(state.file.name)} · ${CHIP_LABELS[state.status] || state.status || 'čaka'}</button>`
+    ).join('');
+  }
+
+  function setStatus(elementId, message, type = '') {
+    const element = document.getElementById(elementId);
+    element.textContent = message;
+    element.className = `status-message${type ? ` ${type}` : ''}`;
+  }
+
+  async function ensureResponseOk(response, fallbackMessage) {
+    if (response.ok) return;
+    let message = `${fallbackMessage} (${response.status})`;
+    try {
+      const data = await response.json();
+      if (typeof data.detail === 'string' && data.detail) message = data.detail;
+      else if (data.detail) message = JSON.stringify(data.detail);
+    } catch {
+      // Keep the fallback message when the response is not JSON.
+    }
+    throw new Error(message);
+  }
+
+  function keyWarningHtml() {
+    return '<p class="key-warning"><strong>Pozor:</strong> GDPR ključ omogoča ponovno povezavo psevdonimov z izvirnimi podatki. Shranjujte ga ločeno in varno.</p>';
+  }
+
+  function switchTab(tab) {
+    const tabs = ['pdf', 'text', 'about'];
+    if (!tabs.includes(tab)) return;
+
+    tabs.forEach(name => {
+      const tabButton = document.getElementById(`tab-${name}`);
+      const panel = document.getElementById(`panel-${name}`);
+      const isActive = name === tab;
+      tabButton.classList.toggle('active', isActive);
+      tabButton.setAttribute('aria-selected', String(isActive));
+      tabButton.tabIndex = isActive ? 0 : -1;
+      panel.classList.toggle('active', isActive);
+      panel.setAttribute('aria-hidden', String(!isActive));
+    });
+  }
+
+  function setPdfMode(mode) {
+    pdfMode = mode;
+    const redactButton = document.getElementById('pdf-mode-redact');
+    const pseudoButton = document.getElementById('pdf-mode-pseudo');
+    redactButton.classList.toggle('active', mode === 'redact');
+    pseudoButton.classList.toggle('active', mode === 'pseudonymize');
+    redactButton.setAttribute('aria-pressed', String(mode === 'redact'));
+    pseudoButton.setAttribute('aria-pressed', String(mode === 'pseudonymize'));
+    if (detectedEntities.length) renderEntityChecklist();
+  }
+
+  function setTextMode(mode) {
+    textMode = mode;
+    const redactButton = document.getElementById('txt-mode-redact');
+    const pseudoButton = document.getElementById('txt-mode-pseudo');
+    redactButton.classList.toggle('active', mode === 'redact');
+    pseudoButton.classList.toggle('active', mode === 'pseudonymize');
+    redactButton.setAttribute('aria-pressed', String(mode === 'redact'));
+    pseudoButton.setAttribute('aria-pressed', String(mode === 'pseudonymize'));
+  }
+
+  const dropzone = document.getElementById('dropzone');
+  const pdfInput = document.getElementById('pdfInput');
+
+  document.querySelector('.nav-pills').addEventListener('keydown', (event) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const tabs = Array.from(document.querySelectorAll('.nav-pill'));
+    const currentIndex = Math.max(0, tabs.findIndex(tab => tab.getAttribute('aria-selected') === 'true'));
+    let nextIndex = currentIndex;
+    if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % tabs.length;
+    if (event.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+    if (event.key === 'Home') nextIndex = 0;
+    if (event.key === 'End') nextIndex = tabs.length - 1;
+    const nextTab = tabs[nextIndex];
+    switchTab(nextTab.id.replace('tab-', ''));
+    nextTab.focus();
+  });
+
+  dropzone.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    pdfInput.click();
+  });
+
+  function revokePdfResults() {
+    pdfStates.forEach(state => {
+      if (!state.result) return;
+      URL.revokeObjectURL(state.result.url);
+      if (state.result.keyUrl) URL.revokeObjectURL(state.result.keyUrl);
+      state.result = null;
+    });
+  }
+
+  function clearBatchPdfResult() {
+    if (batchPdfResultUrl) {
+      URL.revokeObjectURL(batchPdfResultUrl);
+      batchPdfResultUrl = null;
+    }
+    resetResultArea('batchPdfResult', BATCH_RESULT_EMPTY);
+  }
+
+  function updatePdfFileLabel() {
+    const fileName = document.getElementById('fileName');
+    if (!selectedFiles.length) {
+      fileName.textContent = 'Izberite eno ali več PDF datotek (.pdf)';
+      return;
+    }
+    const currentFile = selectedFiles[currentFileIndex];
+    fileName.textContent = selectedFiles.length === 1
+      ? `Izbrano: ${currentFile.name}`
+      : `Datoteka ${currentFileIndex + 1} od ${selectedFiles.length}: ${currentFile.name}`;
+  }
+
+  function renderPdfFileSelector() {
+    const row = document.getElementById('batchFileRow');
+    const selector = document.getElementById('pdfFileSelector');
+    row.hidden = selectedFiles.length < 2;
+    selector.innerHTML = selectedFiles.map((file, index) =>
+      `<option value="${index}">${escapeHtml(file.name)}</option>`
+    ).join('');
+    selector.value = String(currentFileIndex);
+  }
+
+  function renderPdfResult(state) {
+    const resBox = document.getElementById('pdfResult');
+    if (!state.result) {
+      resetResultArea('pdfResult', PDF_RESULT_EMPTY);
+      return;
+    }
+    const result = state.result;
+    const keyBtnHtml = result.keyUrl
+      ? `<a class="btn-ghost" style="text-decoration:none; padding:0.55rem 1.05rem;" href="${result.keyUrl}" download="${escapeHtml(result.keyName)}">Prenesi GDPR ključ (.json)</a>`
+      : '';
+    const keyWarning = result.keyUrl ? keyWarningHtml() : '';
+    resBox.innerHTML = `
+      <div class="result-header">
+        <span class="pill-tag pill-meadow">&#10003; ${escapeHtml(state.file.name)} — obdelanih ${result.count} elementov</span>
+        <div class="result-buttons">
+          ${keyBtnHtml}
+          <a class="btn-obsidian" style="text-decoration:none; padding:0.55rem 1.2rem; font-size:0.85rem;" href="${result.url}" download="${escapeHtml(result.outName)}">
+            Prenesi PDF &darr;
+          </a>
+        </div>
+      </div>
+      ${keyWarning}
+      <iframe class="pdf-frame" src="${result.url}" title="Predogled: ${escapeHtml(state.file.name)}"></iframe>
+      <div class="manual-review-note">
+        <strong>Ročni pregled:</strong> Model in OCR lahko zamudita osebne podatke. Pred končno uporabo ročno preverite celoten PDF.
+        Če najdete kaj, dodajte besedo na seznam entitete in ponovno obdelajte PDF.
+        <br>
+        <button type="button" class="btn-ghost" onclick="document.getElementById('reviewBox').scrollIntoView()">Nazaj na seznam entitete</button>
+      </div>
+    `;
+    resBox.classList.add('visible');
+  }
+
+  function selectPdfFile(index) {
+    if (index < 0 || index >= pdfStates.length) return;
+    currentFileIndex = index;
+    const state = pdfStates[index];
+    detectedEntities = state.items;
+    updatePdfFileLabel();
+    renderPdfFileSelector();
+    renderFileChips();
+    if (state.analyzed) renderEntityChecklist();
+    renderPdfResult(state);
+    setStatus('pdfStatus', state.analyzed ? `Pregled datoteke: ${state.file.name}` : `Datoteka ${index + 1} je pripravljena za analizo.`);
+  }
+
+  function handleFilesSelected(files) {
+    const incomingFiles = Array.from(files);
+    if (!incomingFiles.length) return;
+    if (incomingFiles.some(file => !file.name.toLowerCase().endsWith('.pdf'))) {
+      setStatus('pdfStatus', 'Izberite samo PDF datoteke.', 'error');
+      return;
+    }
+    revokePdfResults();
+    clearBatchPdfResult();
+    selectedFiles = incomingFiles;
+    pdfStates = selectedFiles.map(file => ({ file, items: [], analyzed: false, result: null, status: 'pending' }));
+    currentFileIndex = 0;
+    detectedEntities = [];
+    document.getElementById('entityGrid').innerHTML = '';
+    document.getElementById('reviewBox').classList.remove('visible');
+    resetResultArea('pdfResult', PDF_RESULT_EMPTY);
+    updatePdfFileLabel();
+    renderPdfFileSelector();
+    renderFileSummary();
+    renderFileChips();
+    setStatus('pdfStatus', '');
+  }
+
+  pdfInput.addEventListener('change', (e) => {
+    if (e.target.files.length) handleFilesSelected(e.target.files);
+  });
+
+  const dropzoneTitle = document.getElementById('dropzoneTitle');
+  const defaultDropTitle = dropzoneTitle.textContent;
+
+  window.addEventListener('dragover', (e) => e.preventDefault());
+  window.addEventListener('drop', (e) => e.preventDefault());
+
+  dropzone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropzone.classList.add('dragover');
+    dropzoneTitle.textContent = 'Spustite PDF datoteke tukaj';
+  });
+
+  dropzone.addEventListener('dragleave', () => {
+    dropzone.classList.remove('dragover');
+    dropzoneTitle.textContent = defaultDropTitle;
+  });
+
+  dropzone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropzone.classList.remove('dragover');
+    dropzoneTitle.textContent = defaultDropTitle;
+    if (e.dataTransfer.files.length) handleFilesSelected(e.dataTransfer.files);
+  });
+
+  function badgeClass(type) {
+    if (['NAME_GIVEN', 'NAME_FAMILY', 'PERSON'].includes(type)) return 'pill-sky';
+    if (['SSN', 'TAX_ID', 'IBAN_CODE', 'LICENSE_PLATE'].includes(type)) return 'pill-citrus';
+    return 'pill-meadow';
+  }
+
+  function renderEntityChecklist() {
+    const grid = document.getElementById('entityGrid');
+    grid.innerHTML = detectedEntities.map((item, idx) => `
+      <label class="entity-card ${item.checked ? '' : 'unchecked'}" id="ecard-${idx}">
+        <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleSingleEntity(${idx}, this.checked)">
+        <div class="entity-info">
+          <span class="entity-text">${escapeHtml(item.text)}</span>
+          ${pdfMode === 'pseudonymize' && item.alias ? `<span class="entity-alias">&rarr; ${escapeHtml(item.alias)}</span>` : ''}
+        </div>
+        <span class="entity-badge ${badgeClass(item.entity_type)}">${escapeHtml(item.entity_type)}</span>
+      </label>
+    `).join('');
+    updateSelectedCount();
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  }
+
+  function toggleSingleEntity(idx, isChecked) {
+    detectedEntities[idx].checked = isChecked;
+    document.getElementById(`ecard-${idx}`).classList.toggle('unchecked', !isChecked);
+    updateSelectedCount();
+  }
+
+  function toggleAllEntities(state) {
+    detectedEntities.forEach(item => item.checked = state);
+    renderEntityChecklist();
+  }
+
+  function updateSelectedCount() {
+    const activeCount = detectedEntities.filter(i => i.checked).length;
+    document.getElementById('reviewSummary').textContent =
+      `Označenih ${activeCount} od ${detectedEntities.length} zaznanih elementov. Odkljukajte lažne pozitive.`;
+    document.getElementById('reviewCounter').textContent = `${activeCount} / ${detectedEntities.length} izbranih`;
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (!(e.ctrlKey || e.metaKey) || e.key !== 'Enter') return;
+    const activePanel = document.querySelector('.panel.active');
+    if (!activePanel) return;
+    if (activePanel.id === 'panel-pdf') {
+      e.preventDefault();
+      if (document.getElementById('reviewBox').classList.contains('visible')) applyCustomPdf();
+      else analyzePdf();
+    } else if (activePanel.id === 'panel-text') {
+      e.preventDefault();
+      redactText();
+    }
+  });
+
+  function addCustomEntity() {
+    const input = document.getElementById('customWordInput');
+    const val = input.value.trim();
+    if (!val) return;
+    if (!detectedEntities.some(i => i.text === val)) {
+      const customCount = detectedEntities.filter(i => i.entity_type === 'ROČNO').length + 1;
+      detectedEntities.unshift({
+        text: val,
+        entity_type: 'ROČNO',
+        alias: `[PODATEK_${customCount}]`,
+        score: 1.0,
+        checked: true
+      });
+      renderEntityChecklist();
+    }
+    input.value = '';
+  }
+
+  async function analyzePdf() {
+    if (!selectedFiles.length) {
+      setStatus('pdfStatus', 'Najprej izberite eno ali več PDF datotek.', 'error');
+      dropzone.focus();
+      return;
+    }
+    const btn = document.getElementById('analyzePdfBtn');
+    const threshold = document.getElementById('pdfThreshold').value;
+
+    setBtnBusy(btn, 'Analiziram PDF-je…');
+    resetResultArea('pdfResult', PDF_RESULT_EMPTY);
+    document.getElementById('reviewBox').classList.remove('visible');
+    document.getElementById('entityGrid').innerHTML = '';
+    pdfStates.forEach(state => {
+      if (state.result) {
+        URL.revokeObjectURL(state.result.url);
+        if (state.result.keyUrl) URL.revokeObjectURL(state.result.keyUrl);
+        state.result = null;
+      }
+      state.items = [];
+      state.analyzed = false;
+      state.status = 'busy';
+    });
+    detectedEntities = [];
+    clearBatchPdfResult();
+    renderFileChips();
+
+    try {
+      const formData = new FormData();
+      selectedFiles.forEach(file => formData.append('files', file));
+      startElapsedTimer('pdfStatus', `Analiziram ${selectedFiles.length} PDF datotek`);
+
+      const response = await fetch(`/analyze/pdf/batch?score_threshold=${threshold}`, {
+        method: 'POST',
+        body: formData
+      });
+
+      await ensureResponseOk(response, 'Napaka strežnika');
+
+      const data = await response.json();
+      const results = data.results || [];
+      if (results.length !== selectedFiles.length) throw new Error('Neustrezno število rezultatov.');
+      pdfStates.forEach((state, index) => {
+        state.items = (results[index].items || []).map(item => ({ ...item, checked: true }));
+        state.analyzed = true;
+        state.status = 'analyzed';
+      });
+
+      currentFileIndex = 0;
+      detectedEntities = pdfStates[0].items;
+      updatePdfFileLabel();
+      renderPdfFileSelector();
+      renderFileChips();
+      renderEntityChecklist();
+      document.getElementById('reviewBox').classList.add('visible');
+      renderPdfResult(pdfStates[0]);
+      setStatus('pdfStatus', `Analiziranih ${selectedFiles.length} PDF datotek. Izberite datoteko za pregled.`, 'success');
+    } catch (err) {
+      pdfStates.forEach(state => { state.status = 'error'; });
+      renderFileChips();
+      setStatus('pdfStatus', `Napaka pri analizi: ${err.message}`, 'error');
+    } finally {
+      stopElapsedTimer();
+      setBtnIdle(btn);
+    }
+  }
+
+  async function applyCustomPdf() {
+    const state = pdfStates[currentFileIndex];
+    if (!state) {
+      setStatus('pdfStatus', 'Najprej izberite eno ali več PDF datotek.', 'error');
+      dropzone.focus();
+      return;
+    }
+    const chosenItems = detectedEntities.filter(i => i.checked);
+    if (!chosenItems.length) {
+      setStatus('pdfStatus', 'Izberite vsaj en podatek za obdelavo.', 'error');
+      return;
+    }
+    const btn = document.getElementById('applyPdfBtn');
+
+    setBtnBusy(btn, 'Ustvarjam PDF…');
+    startElapsedTimer('pdfStatus', `Ustvarjam PDF za ${state.file.name}`);
+
+    try {
+      const formData = new FormData();
+      formData.append('file', state.file);
+      formData.append('items_json', JSON.stringify(chosenItems));
+      formData.append('mode', pdfMode);
+
+      const response = await fetch('/redact/pdf/custom', {
+        method: 'POST',
+        body: formData
+      });
+
+      await ensureResponseOk(response, `${state.file.name}: napaka strežnika`);
+
+      const blob = await response.blob();
+      if (state.result) {
+        URL.revokeObjectURL(state.result.url);
+        if (state.result.keyUrl) URL.revokeObjectURL(state.result.keyUrl);
+      }
+      const suffix = pdfMode === 'pseudonymize' ? '_psevdonimizirano.pdf' : '_anonimizirano.pdf';
+      const result = {
+        url: URL.createObjectURL(blob),
+        keyUrl: null,
+        outName: state.file.name.replace(/\.pdf$/i, suffix),
+        keyName: '',
+        count: chosenItems.length
+      };
+
+      if (pdfMode === 'pseudonymize') {
+        const keyObj = {};
+        chosenItems.forEach(it => { keyObj[it.alias || it.entity_type] = it.text; });
+        const keyBlob = new Blob([JSON.stringify(keyObj, null, 2)], { type: 'application/json' });
+        result.keyUrl = URL.createObjectURL(keyBlob);
+        result.keyName = state.file.name.replace(/\.pdf$/i, '_kljuc_GDPR.json');
+      }
+
+      state.result = result;
+      state.status = 'done';
+      renderFileChips();
+      renderPdfResult(state);
+      setStatus('pdfStatus', `PDF za ${state.file.name} je pripravljen (${chosenItems.length} elementov).`, 'success');
+    } catch (err) {
+      setStatus('pdfStatus', `Napaka: ${err.message}`, 'error');
+    } finally {
+      stopElapsedTimer();
+      setBtnIdle(btn);
+    }
+  }
+
+  async function applyAllPdfs() {
+    if (!pdfStates.length) {
+      setStatus('pdfStatus', 'Najprej izberite eno ali več PDF datotek.', 'error');
+      dropzone.focus();
+      return;
+    }
+    const batchItems = pdfStates.map(state => state.items.filter(item => item.checked));
+    if (batchItems.some(items => items.length === 0)) {
+      setStatus('pdfStatus', 'Za vsako PDF datoteko izberite vsaj en podatek za obdelavo.', 'error');
+      return;
+    }
+
+    const btn = document.getElementById('applyAllPdfsBtn');
+    setBtnBusy(btn, 'Ustvarjam ZIP…');
+    pdfStates.forEach(state => { state.status = 'busy'; });
+    renderFileChips();
+    startElapsedTimer('pdfStatus', `Ustvarjam ZIP za ${pdfStates.length} PDF datotek`);
+
+    try {
+      const formData = new FormData();
+      pdfStates.forEach(state => formData.append('files', state.file));
+      formData.append('items_json', JSON.stringify(batchItems));
+      formData.append('mode', pdfMode);
+
+      const response = await fetch('/redact/pdf/custom/batch', {
+        method: 'POST',
+        body: formData
+      });
+
+      await ensureResponseOk(response, 'Napaka strežnika');
+
+      const blob = await response.blob();
+      if (batchPdfResultUrl) URL.revokeObjectURL(batchPdfResultUrl);
+      batchPdfResultUrl = URL.createObjectURL(blob);
+      const batchResult = document.getElementById('batchPdfResult');
+      batchResult.innerHTML = `
+        <div class="result-header">
+          <span class="pill-tag pill-meadow">&#10003; ZIP pripravljen (${pdfStates.length} PDF datotek)</span>
+          <div class="result-buttons">
+            <a class="btn-obsidian" style="text-decoration:none; padding:0.55rem 1.2rem; font-size:0.85rem;" href="${batchPdfResultUrl}" download="redacted_pdfs.zip">
+              Prenesi vse PDF-je (.zip) &darr;
+            </a>
+          </div>
+        </div>
+      `;
+      batchResult.classList.add('visible');
+      pdfStates.forEach(state => { state.status = 'done'; });
+      renderFileChips();
+      setStatus('pdfStatus', `ZIP z ${pdfStates.length} PDF datotekami je pripravljen.`, 'success');
+    } catch (err) {
+      pdfStates.forEach(state => { state.status = state.analyzed ? 'analyzed' : 'error'; });
+      renderFileChips();
+      setStatus('pdfStatus', `Napaka: ${err.message}`, 'error');
+    } finally {
+      stopElapsedTimer();
+      setBtnIdle(btn);
+    }
+  }
+
+  async function redactText() {
+    const text = document.getElementById('textInput').value.trim();
+    if (!text) {
+      setStatus('textStatus', 'Najprej vnesite besedilo.', 'error');
+      document.getElementById('textInput').focus();
+      return;
+    }
+
+    const btn = document.getElementById('redactTextBtn');
+    const threshold = parseFloat(document.getElementById('textThreshold').value);
+    const palette = ['pill-sky', 'pill-citrus', 'pill-meadow'];
+
+    setBtnBusy(btn, 'Obdelava…');
+    startElapsedTimer('textStatus', 'Obdelava besedila');
+
+    try {
+      const response = await fetch('/redact/text', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text, score_threshold: threshold, mode: textMode })
+      });
+
+      await ensureResponseOk(response, 'Napaka strežnika');
+
+      const data = await response.json();
+      document.getElementById('redactedOutput').textContent = data.redacted_text ?? '';
+
+      const tagsEl = document.getElementById('entityTags');
+      tagsEl.innerHTML = (data.entities || [])
+        .map((e, idx) => `<span class="pill-tag ${palette[idx % 3]}">${escapeHtml(e.entity_type)} &bull; ${Math.round((e.score || 0) * 100)}%</span>`)
+        .join('');
+
+      if (textKeyUrl) {
+        URL.revokeObjectURL(textKeyUrl);
+        textKeyUrl = null;
+      }
+      const keyDiv = document.getElementById('textKeyDownload');
+      if (textMode === 'pseudonymize' && data.mapping && Object.keys(data.mapping).length) {
+        const inverted = {};
+        Object.entries(data.mapping).forEach(([orig, alias]) => { inverted[alias] = orig; });
+        const keyBlob = new Blob([JSON.stringify(inverted, null, 2)], { type: 'application/json' });
+        textKeyUrl = URL.createObjectURL(keyBlob);
+        keyDiv.innerHTML = `${keyWarningHtml()}<a class="btn-ghost" style="text-decoration:none; display:inline-block;" href="${textKeyUrl}" download="psevdonimi_kljuc_GDPR.json">Prenesi GDPR ključ za obnovitev (.json)</a>`;
+      } else {
+        keyDiv.innerHTML = '';
+      }
+
+      document.getElementById('textResultEmpty').hidden = true;
+      document.getElementById('textResultBody').hidden = false;
+      document.getElementById('textResult').classList.add('visible');
+      setStatus('textStatus', `Obdelava končana: ${(data.entities || []).length} zaznanih elementov.`, 'success');
+    } catch (err) {
+      setStatus('textStatus', `Napaka pri obdelavi: ${err.message}`, 'error');
+    } finally {
+      stopElapsedTimer();
+      setBtnIdle(btn);
+    }
+  }
+
+  async function copyRedactedText() {
+    const text = document.getElementById('redactedOutput').textContent;
+    if (!text) {
+      setStatus('textStatus', 'Ničesar ni za kopiranje — najprej obdelajte besedilo.', 'error');
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      setStatus('textStatus', 'Obdelano besedilo je kopirano v odložišče.', 'success');
+    } catch (err) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        setStatus('textStatus', 'Obdelano besedilo je kopirano v odložišče.', 'success');
+      } catch (fallbackErr) {
+        setStatus('textStatus', 'Kopiranje ni uspelo — označite in kopirajte besedilo ročno.', 'error');
+      }
+      document.body.removeChild(temp);
+    }
+  }
+</script>
+</body>
+</html>
