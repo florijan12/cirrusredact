@@ -68,6 +68,19 @@ Docker lahko uporabite za razvoj. Za končno lokalno namestitev pripravite samos
 
 ## Zagon lokalno na Windows (preverjeno v E2E testu)
 
+### Možnost A: pripravljen samostojni build (priporočeno)
+
+Pripravljen je lokalni Windows build brez namestitve Pythona in brez interneta:
+
+- Mapa: `slo-pii-build\local-win\dist\CirrusRedact\` (približno 2,2 GB; vsebuje `CirrusRedact.exe`, model, Tesseract in UI).
+- Uporaba: zaženi `CirrusRedact.exe` → počakaj 1–3 minute (nalaganje modela) → UI se odpre v brskalniku na `http://127.0.0.1:8000/`.
+- Za konec zapri konzolsko okno (Ctrl+C). Backend posluša samo na `127.0.0.1`.
+- Celotno mapo lahko preneseš na drug Windows 10/11 (x64) računalnik.
+- Preverjeno z E2E testom na tem računalniku: zagon exe, `GET /`, `POST /redact/text` in `POST /analyze/pdf/batch` s pravim modelom iz paketa.
+- Orodja za ponovno pripravo builda: `windows-build/` v tem repozitoriju (launcher + PyInstaller spec + navodila).
+
+### Možnost B: zagon iz vira (razvoj)
+
 Pri lokalnem zagonu nastavite tri okoljske spremenljivke, sicer aplikacija ne deluje pravilno:
 
 1. `PYTHONIOENCODING=utf-8` — privzeta konzola Windows (cp1252) sicer prekine izpis znakov iz dnevnika (npr. emoji), kar ustavi zagon.
