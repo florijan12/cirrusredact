@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- TODO: pred objavo zamenjaj [DOMENA] z dejansko domeno in datumom zadnje spremembe -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://[DOMENA]/</loc>
-    <lastmod>2025-12-20</lastmod>
+    <loc>https://cirrusredact.com/</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>

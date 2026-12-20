@@ -34,5 +34,5 @@ models/
 .DS_Store
 Thumbs.db
 
-# Prenos builda (prevelik za git, ob objavi ga dodaj ročno)
-website/CirrusRedact-windows.zip
+# Cloudflare lokalno stanje
+.wrangler/

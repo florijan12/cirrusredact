@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# TODO: pred objavo zamenjaj [DOMENA] z dejansko domeno
-Sitemap: https://[DOMENA]/sitemap.xml
+Sitemap: https://cirrusredact.com/sitemap.xml

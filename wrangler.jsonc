@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cirrus-redact",
+  "main": "worker.js",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "cirrusredact.com/*", "zone_name": "cirrusredact.com" },
+    { "pattern": "www.cirrusredact.com/*", "zone_name": "cirrusredact.com" }
+  ],
+  "assets": {
+    "directory": "./website",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cirrus-redact-db",
+      "database_id": "abb367c6-e555-4ded-afc7-cfd63546a0e9"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "DOWNLOADS",
+      "bucket_name": "cirrus-redact-downloads"
+    }
+  ]
+}

@@ -8,8 +8,7 @@
 <meta name="keywords" content="anonimizacija PDF, odstranjevanje osebnih podatkov iz PDF, anonimizacija dokumentov, EMŠO anonimizacija, davčna številka, IBAN anonimizacija, psevdonimizacija PDF, redakcija PDF, zakritje osebnih podatkov, GDPR orodje, ZVOP-2, lokalna obdelava PDF, PDF brez oblaka, offline anonimizacija, slovenski model, PII removal, local PDF redaction, batch PDF redaction">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Cirrus Redact">
-<!-- TODO: pred objavo zamenjaj [DOMENA] z dejansko domeno -->
-<link rel="canonical" href="https://[DOMENA]/">
+<link rel="canonical" href="https://cirrusredact.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="sl_SI">
 <meta property="og:site_name" content="Cirrus Redact">
@@ -503,8 +502,9 @@
         Komercialna različica trenutno <strong>ni na voljo</strong> — če vas zanima, se prijavite na novice spodaj.
       </div>
       <div class="download-row">
-        <!-- TODO: sem postavite dejanski ZIP builda (mapa dist/CirrusRedact, stisnjena v .zip) -->
-        <a class="btn-obsidian" href="CirrusRedact-windows.zip" download>Prenesi CirrusRedact-windows.zip &darr;</a>
+        <!-- Download streže Worker iz R2 vedra (pot /CirrusRedact-windows.zip).
+             ZIP (2,2 GB) je prevelik za Static Assets — naloži se ločeno v R2. -->
+        <a class="btn-obsidian" href="/CirrusRedact-windows.zip" download>Prenesi CirrusRedact-windows.zip &darr;</a>
         <div class="download-meta">
           Windows 10/11 (x64) · približno 2,2 GB · brez nameščanja Pythona<br>
           Po prenosu: razpakirajte in zaženite <strong>CirrusRedact.exe</strong>.
@@ -582,9 +582,9 @@
       <p>Ostavite e-pošto in obvestili vas bomo o novostih aplikacije — tudi o morebitni prihodnji komercialni različici.
          Brez vsiljevanja: odjava z enim klikom v vsakem sporočilu.</p>
 
-      <!-- TODO: obrazec kaže na /api/subscribe — to pot je treba implementirati na strežniku
-           (shranjevanje e-pošte + privolitve, double opt-in). STREŽNIK MORA SAM VALIDIRATI
-           e-pošto in soglasje (odjemalska JS validacija ni zanesljiva). Glej WEBSITE_PROPOSAL.md. -->
+      <!-- Obrazec pošilja na POST /api/subscribe (Worker + D1, glej worker.js v korenu projekta).
+           Strežnik sam validira e-pošto in soglasje. Ob prihodnji domeni dodaj double opt-in
+           (potrditveno e-pošto) in Turnstile za dodatno zaščito proti spamom. -->
       <form id="signupForm" action="/api/subscribe" method="post" novalidate>
         <div class="field">
           <label for="email">E-pošta *</label>
@@ -651,9 +651,8 @@
   <footer>
     <div>© <span id="year">2025</span> Cirrus Redact · Osebna/lokalna uporaba</div>
     <div>
-      <!-- TODO: zamenjajte s dejanskimi povezavami pred objavo -->
       <a href="politika-zasebnosti.html">Politika zasebnosti</a> ·
-      <a href="mailto:[KONTAKTni-E-POŠTA]">Kontakt</a>
+      <a href="mailto:info@cirrusredact.com">Kontakt: info@cirrusredact.com</a>
     </div>
   </footer>
 
@@ -690,14 +689,19 @@
       const response = await fetch(form.action, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, consent: true })
+        body: JSON.stringify({ email, consent: true, website: form.website.value })
       });
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      status.textContent = 'Hvala! Na vaš naslov smo poslali potrditveno sporočilo (double opt-in).';
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        status.textContent = data.error || 'Napaka pri prijavi. Poskusite kasneje.';
+        status.classList.add('error');
+        return;
+      }
+      status.textContent = data.message || 'Prijava je uspela. Hvala!';
       status.classList.add('success');
       form.reset();
     } catch (err) {
-      status.textContent = 'Obrazec še ni povezan s strežnikom (demo različica strani). Poskusite kasneje.';
+      status.textContent = 'Povezava s strežnikom ni uspela. Poskusite kasneje.';
       status.classList.add('error');
     }
   });

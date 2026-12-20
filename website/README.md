@@ -18,7 +18,7 @@ Statična pristajalna stran v enakem vizualnem slogu kot aplikacija. Namen: pren
 - **Meta description** (161 znakov) z naštetim PII tipi (EMŠO, davčna, IBAN …) in poudarkom na lokalnosti
 - **Meta keywords**, **Open Graph** (og:locale sl_SI, og:image = posnetek analize), **Twitter card**
 - **JSON-LD** `SoftwareApplication` s featureList (lokalnost + PII tipi) za bogate rezultate iskanja
-- **`robots.txt` + `sitemap.xml`** — pred objavo zamenjaj `[DOMENA]`
+- **`robots.txt` + `sitemap.xml`** — produkcijska domena `https://cirrusredact.com`
 - Vsebinski poudarki za iskalnike: razdelek »Katere osebne podatke zazna?« (12 PII tipov),
   trust-strip »100 % lokalno — brez oblaka / deluje brez interneta« v heroju
 
@@ -40,18 +40,36 @@ Rezultat po popravkih: **0 kršitev** (45 uspešnih pravil). Implementirano:
 
 Kontrast ročno preverjen (axe čez gradient ne more): 10,35:1 / 6,38:1 / 17,74:1 / ~4,8:1 — vse nad AA.
 
-## Kaj je treba urediti pred objavo (TODO v kodi)
+## Objava na Cloudflare (Worker + Static Assets + D1 + R2)
 
-1. **Prenos**: v to mapo postavite `CirrusRedact-windows.zip` (stisnjena mapa
-   `slo-pii-build/local-win/dist/CirrusRedact/`) — povezava v gumbu že kaže na to ime.
-2. **Obrazec**: pot `/api/subscribe` je treba implementirati na strežniku
-   (shranjevanje e-pošte + privolitve, double opt-in, odjava). Do takrat obrazec prikaže
-   obvestilo, da še ni povezan. Glej `../WEBSITE_PROPOSAL.md` (pravne točke za zbiranje e-pošte).
-3. **Politika zasebnosti**: pripravite `politika-zasebnosti.html` (osnova:
-   `../PRIVACY_POLICY_TEMPLATE.md`) — obvezna, ker obrazec zbira e-pošto.
-4. **Kontakt**: zamenjajte `[KONTAKTni-E-POŠTA]` v nogi.
-5. **Gostovanje**: poljuben statični hosting (GitHub Pages, Cloudflare Pages …);
-   stran potrebuje HTTPS.
+Arhitektura: Worker `cirrus-redact` (koda `../worker.js`, konfiguracija `../wrangler.jsonc`) streže
+static assets iz te mape, API pot `POST /api/subscribe` (shranjevanje prijav v D1) in prenos
+`GET /CirrusRedact-windows.zip` (pretočno iz R2 — ZIP je prevelik za Static Assets).
+
+Koraki objave (iz korena projekta):
+
+```bat
+npx wrangler login                        REM enkratna prijava v brskalniku (Allow)
+npx wrangler d1 create cirrus-redact-db   REM prepiši database_id v wrangler.jsonc
+npx wrangler d1 execute cirrus-redact-db --command "CREATE TABLE IF NOT EXISTS signups (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL UNIQUE, consent_given INTEGER NOT NULL DEFAULT 1, confirmed INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL DEFAULT (datetime('now')))"
+npx wrangler r2 bucket create cirrus-redact-downloads
+npx wrangler r2 object put cirrus-redact-downloads/CirrusRedact-windows.zip --file=<pot>\CirrusRedact-windows.zip
+npx wrangler deploy
+```
+
+Produkcijska domena je `https://cirrusredact.com`; canonical, `robots.txt` in `sitemap.xml` so nastavljeni
+na to domeno. Pregled prijav: Cloudflare dashboard → D1 → `cirrus-redact-db` → tabela `signups`
+(ali SQL poizvedba). ZIP se nalaga ločeno v R2 bucket `cirrus-redact-downloads`.
+
+Javni kontakt je `info@cirrusredact.com`; Cloudflare Email Routing ga preusmeri v potrjeni Gmail naslov
+upravljavca. Politika zasebnosti je v `politika-zasebnosti.html`; domači naslov upravljavca namenoma
+ni javno objavljen.
+
+## Morebitne nadgradnje
+
+1. **Double opt-in**: dodaj potrditveno e-pošto pred aktivacijo prijave.
+2. **Odjava**: dodaj varen samooposlužni postopek odjave in brisanja naslova.
+3. **Proti spamu**: ob večjem obsegu dodaj Turnstile ali drugo zaščito obrazca.
 
 ## Lokalni predogled
 
