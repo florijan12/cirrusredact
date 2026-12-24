@@ -1,6 +1,8 @@
 # Cirrus Redact
 
-Lokalna aplikacija za trajno anonimizacijo ali psevdonimizacijo osebnih podatkov (PII) v slovenskih PDF dokumentih in besedilu. Namenjena **osebni/lokalni uporabi** — ni namenjena komercialni uporabi, distribuciji ali prodaji.
+Lokalna aplikacija za trajno anonimizacijo ali psevdonimizacijo osebnih podatkov (PII) v slovenskih PDF dokumentih in besedilu.
+
+**Licenčna obvestila:** Aplikacija vključuje PyMuPDF in druge komponente z lastnimi licencami. Pogoji distribucije se trenutno preverjajo. Izvorna koda je javno dostopna; glejte [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) in [DEPENDENCY_LICENSES.md](DEPENDENCY_LICENSES.md).
 
 ## Struktura projekta
 
@@ -34,6 +36,6 @@ Nato odprite http://127.0.0.1:8000/. Podrobnosti in E2E preverjanje: glejte `LOC
 
 - PyMuPDF: **AGPLv3** (izbrana licenca) — glejte `THIRD_PARTY_NOTICES.md`.
 - Modeli GLiNER2 (`martinkorelic/rudar-gliner2-sl-pii`, `rudar-gliner2-sl-base`, `fastino/gliner2-multi-v1`): **Apache-2.0**.
-- Popoln inventory: `DEPENDENCY_LICENSES.md`.
+- Neposredne odvisnosti in znane omejitve inventoryja: `DEPENDENCY_LICENSES.md`. To **ni popoln SBOM**.
 
 Vsebina teh dokumentov so splošne smernice, **ne pravno mnenje**. Pred distribucijo preverite vse licenčne obveznosti in se po potrebi posvetujte s pravnikom.
