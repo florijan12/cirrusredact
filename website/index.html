@@ -8,6 +8,7 @@
 <meta name="keywords" content="anonimizacija PDF, odstranjevanje osebnih podatkov iz PDF, anonimizacija dokumentov, EMŠO anonimizacija, davčna številka, IBAN anonimizacija, psevdonimizacija PDF, redakcija PDF, zakritje osebnih podatkov, GDPR orodje, ZVOP-2, lokalna obdelava PDF, PDF brez oblaka, offline anonimizacija, slovenski model, PII removal, local PDF redaction, batch PDF redaction">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Cirrus Redact">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="canonical" href="https://cirrusredact.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="sl_SI">
@@ -107,7 +108,9 @@
     box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.06);
   }
 
-  .brand { font-weight: 700; font-size: 0.98rem; letter-spacing: -0.02em; }
+  .brand { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 700; font-size: 0.98rem; letter-spacing: -0.02em; white-space: nowrap; }
+  .brand-mark { width: 2rem; height: 2rem; flex: 0 0 auto; }
+  .brand-accent { color: var(--accent-sky); }
 
   .nav-links { display: flex; gap: 0.25rem; flex-wrap: wrap; }
 
@@ -332,7 +335,7 @@
 
   @media (max-width: 640px) {
     nav { border-radius: 24px; padding: 0.65rem; flex-wrap: wrap; }
-    .brand { width: 100%; text-align: center; }
+    .brand { width: 100%; justify-content: center; text-align: center; }
     .nav-links { width: 100%; justify-content: center; }
     .card { padding: 1.25rem; border-radius: 20px; }
     .hero { margin: 1.75rem auto 1.5rem; }
@@ -349,7 +352,7 @@
 
   <div class="nav-wrap">
     <nav aria-label="Glavna navigacija">
-      <div class="brand">Cirrus Redact</div>
+      <div class="brand"><img class="brand-mark" src="logo.svg" alt="" width="32" height="32"><span>Cirrus <span class="brand-accent">Redact</span></span></div>
       <div class="nav-links">
         <a href="#prenos">Prenos</a>
         <a href="#namestitev">Namestitev</a>
@@ -385,7 +388,7 @@
         <div class="step cloud-surface">
           <span class="num" aria-hidden="true">1</span>
           <h3>Prenesite in zaženite</h3>
-          <p>Razpakirajte ZIP in zaženite CirrusRedact.exe. Prvi zagon naloži model (1–3 minute).</p>
+          <p>Razpakirajte RAR in zaženite CirrusRedact.exe. Prvi zagon naloži model (1–3 minute).</p>
         </div>
         <div class="step cloud-surface">
           <span class="num" aria-hidden="true">2</span>
@@ -502,12 +505,13 @@
         Komercialna različica trenutno <strong>ni na voljo</strong> — če vas zanima, se prijavite na novice spodaj.
       </div>
       <div class="download-row">
-        <!-- Download streže Worker iz R2 vedra (pot /CirrusRedact-windows.zip).
-             ZIP (2,2 GB) je prevelik za Static Assets — naloži se ločeno v R2. -->
-        <a class="btn-obsidian" href="/CirrusRedact-windows.zip" download>Prenesi CirrusRedact-windows.zip &darr;</a>
+        <!-- Download streže Worker iz R2 vedra (pot /CirrusRedact.rar).
+             RAR (1,31 GiB) je prevelik za Static Assets — naloži se ločeno v R2. -->
+        <a class="btn-obsidian" href="/CirrusRedact.rar" download>Prenesi CirrusRedact.rar &darr;</a>
         <div class="download-meta">
-          Windows 10/11 (x64) · približno 2,2 GB · brez nameščanja Pythona<br>
-          Po prenosu: razpakirajte in zaženite <strong>CirrusRedact.exe</strong>.
+          Windows 10/11 (x64) · približno 1,31 GiB (1,41 GB) · brez nameščanja Pythona<br>
+          Po prenosu: razpakirajte z orodjem, ki podpira RAR5 (npr. WinRAR ali 7-Zip), in zaženite <strong>CirrusRedact.exe</strong>.<br>
+          SHA-256: <code>528e353e478baf5ac102974ea88ac9b59414edb30bc6f334616ce797a5325c75</code>
         </div>
       </div>
     </section>
@@ -525,15 +529,15 @@
         <div class="step cloud-surface">
           <span class="num" aria-hidden="true">1</span>
                     <a class="shot" href="screenshots/namestitev-1-prenos.png" target="_blank" rel="noopener">
-            <picture><source srcset="screenshots/namestitev-1-prenos.webp" type="image/webp"><img src="screenshots/namestitev-1-prenos.png" alt="Razdelek Prenos na spletni strani z gumbom za prenos ZIP datoteke" loading="lazy"></picture>
+            <picture><source srcset="screenshots/namestitev-1-prenos.webp" type="image/webp"><img src="screenshots/namestitev-1-prenos.png" alt="Razdelek Prenos na spletni strani z gumbom za prenos RAR datoteke" loading="lazy"></picture>
           </a>
-          <h3>Prenesite ZIP</h3>
-          <p>Prenesite <strong>CirrusRedact-windows.zip</strong> (~2,2 GB) in ga shranite na disk.</p>
+          <h3>Prenesite RAR</h3>
+          <p>Prenesite <strong>CirrusRedact.rar</strong> (~1,31 GiB) in ga shranite na disk.</p>
         </div>
         <div class="step cloud-surface">
           <span class="num" aria-hidden="true">2</span>
                     <a class="shot" href="screenshots/namestitev-2-razpakiraj.png" target="_blank" rel="noopener">
-            <picture><source srcset="screenshots/namestitev-2-razpakiraj.webp" type="image/webp"><img src="screenshots/namestitev-2-razpakiraj.png" alt="Raziskovalec z mapo CirrusRedact in datoteko CirrusRedact-windows.zip" loading="lazy"></picture>
+            <picture><source srcset="screenshots/namestitev-2-razpakiraj.webp" type="image/webp"><img src="screenshots/namestitev-2-razpakiraj.png" alt="Raziskovalec z mapo CirrusRedact in datoteko CirrusRedact.rar" loading="lazy"></picture>
           </a>
           <h3>Razpakirajte</h3>
           <p>Razpakirajte <strong>celotno vsebino</strong> v poljubno mapo (npr. Dokumenti\CirrusRedact).

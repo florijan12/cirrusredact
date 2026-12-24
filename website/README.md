@@ -6,6 +6,7 @@ Statična pristajalna stran v enakem vizualnem slogu kot aplikacija. Namen: pren
 ## Vsebina
 
 - `index.html` — celotna stran (hero, kako deluje, posnetki delovanja, prenos, obrazec za e-novice, FAQ, noga)
+- `logo.svg` — logotip v navigaciji in ikona strani
 - `sky-bg.png` — ozadje v enakem slogu kot aplikacija
 - `screenshots/` — 4 dejanski posnetki delujoče aplikacije (zajeti s Playwright ob resnični obdelavi
   testnih PDF-jev; vsi osebni podatki na posnetkih so izmišljeni) + 5 posnetkov postopka namestitve
@@ -43,8 +44,9 @@ Kontrast ročno preverjen (axe čez gradient ne more): 10,35:1 / 6,38:1 / 17,74:
 ## Objava na Cloudflare (Worker + Static Assets + D1 + R2)
 
 Arhitektura: Worker `cirrus-redact` (koda `../worker.js`, konfiguracija `../wrangler.jsonc`) streže
-static assets iz te mape, API pot `POST /api/subscribe` (shranjevanje prijav v D1) in prenos
-`GET /CirrusRedact-windows.zip` (pretočno iz R2 — ZIP je prevelik za Static Assets).
+static assets iz te mape, API pot `POST /api/subscribe` (shranjevanje prijav v D1) in prenosa
+`GET /CirrusRedact.rar` (pretočno iz R2 — RAR je prevelik za Static Assets). Prejšnji
+`GET /CirrusRedact-windows.zip` ostane na voljo za združljivost.
 
 Koraki objave (iz korena projekta):
 
@@ -53,13 +55,14 @@ npx wrangler login                        REM enkratna prijava v brskalniku (All
 npx wrangler d1 create cirrus-redact-db   REM prepiši database_id v wrangler.jsonc
 npx wrangler d1 execute cirrus-redact-db --command "CREATE TABLE IF NOT EXISTS signups (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL UNIQUE, consent_given INTEGER NOT NULL DEFAULT 1, confirmed INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL DEFAULT (datetime('now')))"
 npx wrangler r2 bucket create cirrus-redact-downloads
-npx wrangler r2 object put cirrus-redact-downloads/CirrusRedact-windows.zip --file=<pot>\CirrusRedact-windows.zip
+npx wrangler r2 object put cirrus-redact-downloads/CirrusRedact.rar --file=<pot>\CirrusRedact.rar
 npx wrangler deploy
 ```
 
 Produkcijska domena je `https://cirrusredact.com`; canonical, `robots.txt` in `sitemap.xml` so nastavljeni
 na to domeno. Pregled prijav: Cloudflare dashboard → D1 → `cirrus-redact-db` → tabela `signups`
-(ali SQL poizvedba). ZIP se nalaga ločeno v R2 bucket `cirrus-redact-downloads`.
+(ali SQL poizvedba). RAR se nalaga ločeno v R2 bucket `cirrus-redact-downloads`.
+SHA-256 objavljenega arhiva: `528e353e478baf5ac102974ea88ac9b59414edb30bc6f334616ce797a5325c75`.
 
 Javni kontakt je `info@cirrusredact.com`; Cloudflare Email Routing ga preusmeri v potrjeni Gmail naslov
 upravljavca. Politika zasebnosti je v `politika-zasebnosti.html`; domači naslov upravljavca namenoma

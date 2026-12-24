@@ -2,7 +2,8 @@
  * Cirrus Redact — Worker za spletno stran.
  * - Static Assets: celotna spletna stran (mapa website/)
  * - POST /api/subscribe: prijava na e-novice → shranjevanje v D1
- * - GET  /CirrusRedact-windows.zip: prenos builda iz R2 (pretočno)
+ * - GET  /CirrusRedact.rar: prenos builda iz R2 (pretočno)
+ * - GET  /CirrusRedact-windows.zip: prejšnji ZIP build (združljivost)
  */
 
 export default {
@@ -16,8 +17,12 @@ export default {
       return handleSubscribe(request, env);
     }
 
+    if (url.pathname === '/CirrusRedact.rar') {
+      return serveDownload(request, env, 'CirrusRedact.rar');
+    }
+
     if (url.pathname === '/CirrusRedact-windows.zip') {
-      return serveDownload(request, env);
+      return serveDownload(request, env, 'CirrusRedact-windows.zip');
     }
 
     return env.ASSETS.fetch(request);
@@ -68,17 +73,48 @@ async function handleSubscribe(request, env) {
   return jsonResponse({ ok: true, message: 'Prijava je uspela. Hvala! Obvestili vas bomo o novostih.' });
 }
 
-async function serveDownload(request, env) {
-  const object = await env.DOWNLOADS.get('CirrusRedact-windows.zip');
+async function serveDownload(request, env, key) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return new Response('Metoda ni dovoljena.', { status: 405, headers: { Allow: 'GET, HEAD' } });
+  }
+  const rangeHeaders = request.headers.has('If-Range') ? undefined : request.headers;
+  let object;
+  try {
+    object = await env.DOWNLOADS.get(key, { onlyIf: request.headers, range: rangeHeaders });
+  } catch (error) {
+    if (error instanceof Error && error.message.endsWith('(10039)')) {
+      const head = await env.DOWNLOADS.head(key);
+      if (!head) return new Response('Datoteka še ni naložena.', { status: 404 });
+      return new Response('Range Not Satisfiable', {
+        status: 416,
+        headers: { 'Content-Range': `bytes */${head.size}` },
+      });
+    }
+    throw error;
+  }
   if (!object) {
     return new Response('Datoteka še ni naložena.', { status: 404 });
   }
   const headers = new Headers();
   object.writeHttpMetadata(headers);
-  headers.set('content-length', String(object.size));
-  headers.set('content-disposition', 'attachment; filename="CirrusRedact-windows.zip"');
   headers.set('etag', object.httpEtag);
-  // Podpora za nadaljevanje prenosa (Range) pride iz R2 samodejno pri get() z range glavo;
-  // za enostavnost strežemo celoten objekt.
-  return new Response(object.body, { headers });
+  headers.set('accept-ranges', 'bytes');
+  headers.set('cache-control', 'no-cache');
+  headers.set('content-disposition', `attachment; filename="${key}"`);
+  if (!('body' in object)) {
+    return new Response(null, { status: 304, headers });
+  }
+  headers.set('content-length', String(object.size));
+  const range = object.range;
+  if (
+    request.headers.has('range') && range && 'offset' in range &&
+    typeof range.offset === 'number' && typeof range.length === 'number' &&
+    range.length > 0 && range.length < object.size
+  ) {
+    const end = range.offset + range.length - 1;
+    headers.set('content-range', `bytes ${range.offset}-${end}/${object.size}`);
+    headers.set('content-length', String(range.length));
+    return new Response(request.method === 'HEAD' ? null : object.body, { status: 206, headers });
+  }
+  return new Response(request.method === 'HEAD' ? null : object.body, { headers });
 }
