@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Cirrus Redact</title>
+  <rect x="4" y="4" width="248" height="248" rx="58" fill="#0284c7"/>
+  <path d="M181 70c-17-13-38-20-61-20-50 0-88 39-88 78s38 78 88 78c23 0 44-7 61-20" fill="none" stroke="#ffffff" stroke-width="25" stroke-linecap="round"/>
+  <rect x="48" y="112" width="164" height="32" rx="8" fill="#111827" transform="rotate(-12 130 128)"/>
+</svg>
