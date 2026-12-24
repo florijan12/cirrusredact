@@ -1,4 +1,6 @@
-# Predlog spletne strani — Cirrus Redact (prenos + prijava na e-novice)
+# Predlog spletne strani — Cirrus Redact (zgodovinski osnutek)
+
+> **Nadomeščeno:** Ta dokument je zgolj zgodovinski osnutek in ni veljavno navodilo. Trenutna javna besedila in licenčna obvestila so v `README.md` ter mapi `website/`. Spodnja vsebina ohranja starejše odločitve samo zaradi zgodovine in se ne sme uporabiti za novo objavo.
 
 Različica 2 — po odločitvi: **trenutno brez komercialne različice**, **en sam build** (osebni/lokalni),
 spletna stran služi za **preverjanje zanimanja** preko prijave na e-novice.
