@@ -21,7 +21,7 @@ def main(root):
             for fn in sorted(files, key=str.lower):
                 full = os.path.join(dirpath, fn)
                 rel = os.path.relpath(full, root).replace("/", "\\")
-                if rel == "FILE-MANIFEST.sha256.txt":
+                if rel == "FILE-MANIFEST.sha256.txt" or rel == "FILE-MANIFEST.sha256.txt.tmp":
                     continue
                 with open(full, "rb") as f:
                     h = hashlib.sha256()
