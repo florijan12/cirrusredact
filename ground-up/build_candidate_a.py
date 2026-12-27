@@ -137,8 +137,14 @@ def build(out: Path, with_model: bool, with_tess: bool) -> None:
         tdir.mkdir()
         tesseract_closure(tdir, manifest)
 
-    # 6. launcher (written separately, not executed here)
-    write_launcher(_internal)
+    # 6. native-window launcher (Edge WebView2, no external browser)
+    launcher_src = APP / "windows-build" / "native_launcher.py"
+    if launcher_src.exists():
+        shutil.copy2(launcher_src, _internal / "launcher.py")
+        manifest.append(("_internal/launcher.py", sha256(launcher_src),
+                         launcher_src.stat().st_size))
+    else:
+        write_launcher(_internal)
 
     # 7. provenance manifest
     mout = out / "FILE-MANIFEST.sha256.txt"
