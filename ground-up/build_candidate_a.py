@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -66,18 +67,23 @@ def tesseract_closure(out_tess: Path, manifest) -> None:
     imported = {TESS / "tesseract.exe"}
     queue = [TESS / "tesseract.exe"]
     seen = set()
+    # DLL names may contain '+' (e.g. libstdc++-6.dll) — use /DEPENDENTS not /IMPORTS
     while queue:
         cur = queue.pop(0)
         if cur in seen:
             continue
         seen.add(cur)
-        r = subprocess.run([str(DUMPBIN), "/NOLOGO", "/IMPORTS", str(cur)],
+        r = subprocess.run([str(DUMPBIN), "/NOLOGO", "/DEPENDENTS", str(cur)],
                            capture_output=True, text=True, timeout=60)
         for ln in r.stdout.splitlines():
-            if not ln.startswith("    "):
-                continue
             tok = ln.strip()
-            if tok.lower().endswith(".dll") or "." not in tok:
+            if not re.fullmatch(r'[A-Za-z0-9._+\-]+\.dll', tok, re.I):
+                continue
+            if tok.lower() in ("kernel32.dll", "msvcrt.dll", "ws2_32.dll",
+                               "advapi32.dll", "user32.dll", "gdi32.dll",
+                               "shell32.dll", "ole32.dll", "ntdll.dll"):
+                continue
+            if tok.lower().startswith(("api-ms-win", "ext-ms-win")):
                 continue
             dep = TESS / tok
             if dep.exists() and dep not in imported:
