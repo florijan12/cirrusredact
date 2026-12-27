@@ -146,6 +146,23 @@ def build(out: Path, with_model: bool, with_tess: bool) -> None:
     else:
         write_launcher(_internal)
 
+    # 6.5 AGPL-3.0 + third-party license bundle (from the pre-built staging area)
+    lic_dst = _internal / "LICENSES"
+    lic_md = Path(r"C:/Users/User/cirrusredact-main/LICENSE")
+    if lic_dst.exists():
+        for f in os.listdir(lic_dst):
+            fp = lic_dst / f
+            if fp.is_file():
+                manifest.append(("_internal/LICENSES/" + f, sha256(fp), fp.stat().st_size))
+    else:
+        lic_dst.mkdir(parents=True, exist_ok=True)
+        if lic_md.exists():
+            shutil.copy2(lic_md, lic_dst / "AGPL-3.0.txt")
+            manifest.append(("_internal/LICENSES/AGPL-3.0.txt", sha256(lic_md), lic_md.stat().st_size))
+        # NOTE: run ground-up/collect_licenses.py + ground-up/build_notices.py first
+        # to populate the full THIRD_PARTY_LICENSES set; this recipe preserves it
+        # when it is present but does not itself download all upstream texts.
+
     # 7. provenance manifest
     mout = out / "FILE-MANIFEST.sha256.txt"
     with open(mout, "w", encoding="utf-8", newline="\n") as f:
