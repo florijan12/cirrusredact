@@ -152,22 +152,40 @@ def build(out: Path, with_model: bool, with_tess: bool) -> None:
     else:
         write_launcher(_internal)
 
-    # 6.5 AGPL-3.0 + third-party license bundle (from the pre-built staging area)
+    # 6.5 AGPL-3.0 + third-party license bundle.
+    # The full set is produced offline by collect_licenses.py + build_notices.py
+    # into the staging dir; copy the whole thing in so a rebuild is complete.
     lic_dst = _internal / "LICENSES"
-    lic_md = Path(r"C:/Users/User/cirrusredact-main/LICENSE")
-    if lic_dst.exists():
-        for f in os.listdir(lic_dst):
-            fp = lic_dst / f
-            if fp.is_file():
-                manifest.append(("_internal/LICENSES/" + f, sha256(fp), fp.stat().st_size))
-    else:
-        lic_dst.mkdir(parents=True, exist_ok=True)
-        if lic_md.exists():
-            shutil.copy2(lic_md, lic_dst / "AGPL-3.0.txt")
-            manifest.append(("_internal/LICENSES/AGPL-3.0.txt", sha256(lic_md), lic_md.stat().st_size))
-        # NOTE: run ground-up/collect_licenses.py + ground-up/build_notices.py first
-        # to populate the full THIRD_PARTY_LICENSES set; this recipe preserves it
-        # when it is present but does not itself download all upstream texts.
+    lic_staging = Path(r"C:/Users/User/cirrusredact-package/third-party-licenses")
+    lic_dst.mkdir(parents=True, exist_ok=True)
+    copied_ln = 0
+    if lic_staging.is_dir():
+        for f in sorted(os.listdir(lic_staging)):
+            sf = lic_staging / f
+            if not sf.is_file():
+                continue
+            df = lic_dst / f
+            shutil.copy2(sf, df)
+            manifest.append(("_internal/LICENSES/" + f, sha256(df), df.stat().st_size))
+            copied_ln += 1
+    # Always include the app AGPL-3.0 (repo LICENSE) if not already a normalized name.
+    agpl_name = "AGPL-3.0.txt"
+    if not (lic_dst / agpl_name).exists() and Path(
+            r"C:/Users/User/cirrusredact-main/LICENSE").exists():
+        imp = Path(r"C:/Users/User/cirrusredact-main/LICENSE")
+        shutil.copy2(imp, lic_dst / agpl_name)
+        manifest.append(("_internal/LICENSES/" + agpl_name, sha256(imp), imp.stat().st_size))
+    # NOTICE / THIRD_PARTY_NOTICES / SOURCE_OFFER are produced by build_notices.py;
+    # ensure a copy of each exists so the compliance bundle is complete.
+    for n in ("NOTICE", "THIRD_PARTY_NOTICES.txt", "SOURCE_OFFER.txt"):
+        # NOTICE/INDEX/SOURCE come from the last build_notices.py run into dist1;
+        # prefer an existing file in the in-progress LICENSES, else copy from dist1.
+        if not (lic_dst / n).exists():
+            alt = Path(r"C:/Users/User/cirrusredact-package/dist/_internal/LICENSES") / n
+            if alt.exists():
+                shutil.copy2(alt, lic_dst / n)
+                manifest.append(("_internal/LICENSES/" + n, sha256(alt), alt.stat().st_size))
+    print(f"licenses copied into bundle: {copied_ln} files")
 
     # 7. provenance manifest
     mout = out / "FILE-MANIFEST.sha256.txt"
