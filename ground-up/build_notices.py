@@ -45,6 +45,26 @@ for m in manifest:
     fname = m["path"].split("/")[-1]
     pkgs.setdefault(nm, []).append(fname)
 
+# Offline-fetched license texts for components whose wheels ship no LICENSE and
+# which the wheel-derived manifest therefore misses. Kept here so regeneration is
+# complete. Files must already exist under DEST (added by build_extra_licenses or
+# a prior manual step); if missing they are skipped with a warning.
+EXTRA_LICENSES = {
+    "presidio-analyzer-2.2.366": ["presidio_analyzer-anonymizer_MIT.txt"],
+    "presidio-anonymizer-2.2.366": ["presidio_analyzer-anonymizer_MIT.txt"],
+    "sentencepiece-0.2.3": ["sentencepiece_APACHE-2.0.txt"],
+    "tokenizers-0.22.2": ["tokenizers_APACHE-2.0.txt"],
+    "proxy_tools-0.1.0": ["proxy_tools_MIT.txt"],
+    "pymupdf4llm-2.3": ["pymupdf4llm_layout_AGPL-3.0.txt"],
+    "pymupdf_layout-2.3": ["pymupdf4llm_layout_AGPL-3.0.txt"],
+}
+for nm, files in EXTRA_LICENSES.items():
+    for f in files:
+        if (DEST / f).exists():
+            pkgs.setdefault(nm, []).append(f)
+        else:
+            print(f"WARN: extra license file missing: {f}")
+
 lines = []
 lines.append("Cirrus Redact - THIRD-PARTY NOTICES")
 lines.append("====================================")
