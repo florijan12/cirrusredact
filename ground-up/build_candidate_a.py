@@ -27,7 +27,7 @@ from pathlib import Path
 VENV = Path(r"C:/Users/User/cirrusredact-main/ground-up/venv")
 PYBIN = Path(r"C:/Users/User/AppData/Roaming/uv/python/cpython-3.11.9-windows-x86_64-none")
 APP = Path(r"C:/Users/User/cirrusredact-main")
-MODEL = Path(r"C:/Users/User/.cache/huggingface/hub/models--martinkorelic--rudar-gliner2-sl-pii/snapshots/ad9a7e7d5c5295b2390b36a4d6f8a4c3d2af41d6")
+MODEL = Path(r"C:/Users/User/.cache/huggingface/hub/models--martinkorelic--rudar-gliner2-sl-pii")
 MODEL_REV = "ad9a7e7d5c5295b2390b36a4d6f8a4c3d2af41d6"
 TESS = Path(r"C:/Users/User/AppData/Local/Programs/Tesseract-OCR")
 TESSDATA = Path(r"C:/Users/User/cirrusredact-main/ground-up/probe_tessdata")
@@ -125,12 +125,11 @@ def build(out: Path, with_model: bool, with_tess: bool) -> None:
     manifest.append(("_internal/app.py", sha256(APP / "app.py"), (APP / "app.py").stat().st_size))
     copytree(APP / "static", _internal / "static", manifest)
 
-    # 4. model cache (HF layout)
+    # 4. model cache (full HF layout: refs/ + snapshots/ + .no_exist)
     if with_model:
-        snap = (_internal / "hf_cache" / "hub"
-                / "models--martinkorelic--rudar-gliner2-sl-pii"
-                / "snapshots" / MODEL_REV)
-        copytree(MODEL, snap, manifest)
+        hub_root = (_internal / "hf_cache" / "hub"
+                    / "models--martinkorelic--rudar-gliner2-sl-pii")
+        copytree(MODEL, hub_root, manifest, names_skip={})
 
     # 5. Tesseract
     if with_tess:
