@@ -12,4 +12,4 @@ pillow
 fastapi
 uvicorn
 python-multipart
-torch==2.16.0+cpu
+torch==2.15.0+cpu
