@@ -3,7 +3,10 @@
 Date: 2026-12-25
 Set: ground-up/requirements.lock (85 pkgs), torst 2.15.0+cpu, tesseract + slv/eng
 traineddata, model `martinkorelic/rudar-gliner2-sl-pii` @ ad9a7e7d5c5295b2390b36a4d6f8a4c3d2af41d6
-Status: analysis only. No licensing decision or approval made.
+Status: **DECISION MADE (user, 2026-12-25): AGPL-3.0 for the whole app, commercial
+use allowed.** This explicitly reverses the earlier "ok for distribution, but no
+for comercial use" standing requirement. Requires a full Corresponding Source
+offer under AGPL-3.0 for the distributed bundle. Option 1 below is selected.
 
 ## Third-party license inventory (verified from installed artifacts / upstream)
 
