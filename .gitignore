@@ -27,6 +27,7 @@ e2e/
 ground-up/g3a_scanned.pdf
 ground-up/probe_tessdata/
 ground-up/server_ready.txt
+ground-up/tessdata/*
 ground-up/venv/
 hf_cache/
 models/
