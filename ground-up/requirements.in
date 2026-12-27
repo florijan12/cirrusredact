@@ -1,0 +1,15 @@
+gliner2==2.0.0
+transformers>=4.57,<5
+peft
+sentencepiece
+protobuf
+presidio-analyzer
+presidio-anonymizer
+spacy
+pymupdf
+pytesseract
+pillow
+fastapi
+uvicorn
+python-multipart
+torch==2.16.0+cpu
