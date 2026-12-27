@@ -1,5 +1,6 @@
 import io
 import os
+import tempfile
 import re
 import json
 import zipfile
@@ -219,9 +220,14 @@ def build_engine():
         spacy.load("sl_core_news_sm")
         model_name = "sl_core_news_sm"
     except OSError:
+        # Fallback: build a blank Slovene pipeline from a writable, platform-correct
+        # temp location. A hardcoded POSIX "/tmp" does not exist on a clean Windows
+        # install, so use the OS temp dir and create parents (works on Win+POSIX).
         nlp = spacy.blank("sl")
-        nlp.to_disk("/tmp/sl_blank")
-        model_name = "/tmp/sl_blank"
+        blank_dir = os.path.join(tempfile.gettempdir(), "cirrusredact_sl_blank")
+        os.makedirs(blank_dir, exist_ok=True)
+        nlp.to_disk(blank_dir)
+        model_name = blank_dir
 
     configuration = {
         "nlp_engine_name": "spacy",
