@@ -786,10 +786,19 @@
   }
 
   .about-version {
-    margin-top: 1rem;
-    color: var(--muted);
-    font-size: 0.8rem;
-  }
+      margin-top: 1rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .about-contact {
+      margin-top: 0.25rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    .about-contact a {
+      color: var(--accent);
+    }
 
   @media (max-width: 640px) {
     .nav-wrap { margin-top: 0.75rem; padding: 0 0.75rem; }
@@ -989,7 +998,7 @@
         <section class="about-panel" aria-labelledby="aboutTitle">
           <h2 id="aboutTitle">O aplikaciji Cirrus Redact</h2>
           <p class="about-intro">Cirrus Redact je aplikacija za trajno anonimizacijo ali psevdonimizacijo osebnih podatkov v slovenskih PDF dokumentih in besedilu, namenjena osebni/lokalni uporabi.</p>
-          <p class="about-warning"><strong>Strogo opozorilo:</strong> Aplikacija ni namenjena komercialni uporabi ali prodaji. Distribuira se lahko za osebno uporabo.</p>
+          <p class="about-warning"><strong>Licenca:</strong> aplikacija Cirrus Redact se distribuira pod licenco <strong>AGPL-3.0</strong> z dovoljeno komercialno uporabo. Celotna programska oprema in izvorna koda (Corresponding Source) se ponujata skladno z zahtevami AGPL — glej <code>_internal/LICENSES</code> in <code>SOURCE_OFFER.txt</code> v paketu.</p>
           <div class="about-document">
             <section class="about-section">
               <h3>1. Način obdelave</h3>
@@ -1042,7 +1051,8 @@
             </section>
             <p class="about-note"><strong>Pomembno:</strong> Ta stran vsebuje splošne smernice, ne pravnega mnenja. Pred distribucijo ali trditvami o skladnosti se posvetujte s kvalificiranim pravnikom.</p>
           </div>
-          <p class="about-version">Verzija 0.1.0</p>
+          <p class="about-version">Verzija 0.1.0 (paket 0.1.0.0)</p>
+          <p class="about-contact">Kontakt: <a href="mailto:info@cirrusredact.com">info@cirrusredact.com</a> · Splet: <a href="https://cirrusredact.com">cirrusredact.com</a> · Izvorna koda (AGPL): <a href="https://github.com/florijan12/cirrusredact">github.com/florijan12/cirrusredact</a></p>
         </section>
       </div>
 
