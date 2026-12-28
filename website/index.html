@@ -370,9 +370,9 @@
        telefonske številke, e-pošto, imena, naslove in druge — v PDF dokumentih in besedilu.
        Vse se obdela lokalno: brez oblaka in brez prenosa datotek.</p>
     <div class="hero-actions">
-      <a class="btn-obsidian" href="#prenos">Prenesi za Windows &darr;</a>
-      <a class="btn-ghost" href="#novice">Prijavi se na novice</a>
-    </div>
+          <a class="btn-obsidian" href="#prenos">Namesti iz Microsoft Store &darr;</a>
+          <a class="btn-ghost" href="#novice">Prijavi se na novice</a>
+        </div>
     <div class="trust-strip" role="group" aria-label="Ključne prednosti">
       <span class="trust-item"><span class="tick" aria-hidden="true">&#10003;</span>100 % lokalno — brez oblaka</span>
       <span class="trust-item"><span class="tick" aria-hidden="true">&#10003;</span>Dokumenti ne zapustijo računalnika</span>
@@ -388,7 +388,7 @@
         <div class="step cloud-surface">
           <span class="num" aria-hidden="true">1</span>
           <h3>Prenesite in zaženite</h3>
-          <p>Razpakirajte RAR in zaženite CirrusRedact.exe. Prvi zagon naloži model (1–3 minute).</p>
+          <p>Namestite iz Microsoft Store in zaženite Cirrus Redact. Prvi zagon naloži model (1–3 minute).</p>
         </div>
         <div class="step cloud-surface">
           <span class="num" aria-hidden="true">2</span>
@@ -498,94 +498,82 @@
     </section>
 
     <section class="card" id="prenos" aria-labelledby="prenosTitle">
-      <h2 id="prenosTitle">Prenos — lokalna različica</h2>
-      <p>Brezplačen prenos za lokalno uporabo. Deluje brez interneta; model in OCR sta vključena v prenos.</p>
-      <div class="warning">
-        <strong>Licenčna obvestila:</strong> Aplikacija vključuje PyMuPDF in druge komponente z lastnimi licencami.
-        Pogoji distribucije se trenutno preverjajo. Izvorna koda je dostopna v <a href="https://github.com/florijan12/cirrusredact">javnem repozitoriju</a>;
-        glejte <a href="THIRD_PARTY_NOTICES.md">obvestila tretjih oseb</a> in <a href="DEPENDENCY_LICENSES.md">dokumentacijo odvisnosti</a>.
-      </div>
-      <div class="download-row">
-        <!-- Download streže Worker iz R2 vedra (pot /CirrusRedact.rar).
-             RAR (1,31 GiB) je prevelik za Static Assets — naloži se ločeno v R2. -->
-        <a class="btn-obsidian" href="/CirrusRedact.rar" download>Prenesi CirrusRedact.rar &darr;</a>
-        <div class="download-meta">
-          Windows 10/11 (x64) · približno 1,31 GiB (1,41 GB) · brez nameščanja Pythona<br>
-          Po prenosu: razpakirajte z orodjem, ki podpira RAR5 (npr. WinRAR ali 7-Zip), in zaženite <strong>CirrusRedact.exe</strong>.<br>
-          SHA-256: <code>528e353e478baf5ac102974ea88ac9b59414edb30bc6f334616ce797a5325c75</code>
-        </div>
-      </div>
-    </section>
+          <h2 id="prenosTitle">Prenos in namestitev</h2>
+          <p>Aplikacija je na voljo <strong>v Microsoft Store</strong> kot izvorna Windows aplikacija. Deluje brez
+                   interneta; model in OCR sta vključena v namestitev. Začnete z <strong>brezplačnim preskusnim obdobjem</strong>,
+                   nato sledi mesečna naročnina — vse licenciranje upravlja Microsoft Store.</p>
+          <div class="warning">
+            <strong>Licenca:</strong> Cirrus Redact se distribuira pod licenco <strong>AGPL-3.0</strong> z dovoljeno
+            komercialno uporabo. Izvorna koda je dostopna v <a href="https://github.com/florijan12/cirrusredact">javnem repozitoriju</a>;
+            glejte <a href="THIRD_PARTY_NOTICES.md">obvestila tretjih oseb</a> in <a href="DEPENDENCY_LICENSES.md">dokumentacijo odvisnosti</a>.
+          </div>
+          <div class="download-row">
+            <!-- Primarni prenos: Microsoft Store (MSIX). Store upravlja licenciranje + naročnino.
+                 Prijavite paket CirrusRedactApp_v3.msix v Partner Center; po objavi sem vnesite
+                 dejanski Store URL v spodnji gumb. Prehodni RAR je sekundarni/preview. -->
+            <a class="btn-obsidian" href="https://www.microsoft.com/store/apps" target="_blank" rel="noopener">Namesti iz Microsoft Store &darr;</a>
+            <div class="download-meta">
+              Windows 10/11 (x64) · izvorna namestitev pogonske aplikacije (MSIX) · brez nameščanja Pythona<br>
+              Po namestitvi: zaženite <strong>Cirrus Redact</strong> iz menija Start.
+            </div>
+          </div>
+          <p style="margin:0.5rem 0 0; font-size:0.82rem; color:var(--muted);">
+            Predogledna/prenosna različica: <a href="/CirrusRedact.rar" download>CirrusRedact.rar</a>
+            (RAR5, ~1,31 GiB) — razpakirajte in zaženite <code>python.exe _internal\native_launcher.py</code>.
+          </p>
+        </section>
 
     <section class="card" id="namestitev" aria-labelledby="namestitevTitle">
-      <h2 id="namestitevTitle">Namestitev (Windows)</h2>
-      <p>Aplikacija je prenosna — namestitveni program ni potreben. Celotno mapo razpakirajte in zaženite exe.</p>
-      <div class="req-strip" role="group" aria-label="Sistemske zahteve">
-        <span class="req-item">Windows 10/11 (x64)</span>
-        <span class="req-item">~2,5 GB prostega prostora na disku</span>
-        <span class="req-item">8 GB RAM priporočeno</span>
-        <span class="req-item">Internet potreben samo za prenos</span>
-      </div>
-      <div class="steps">
-        <div class="step cloud-surface">
-          <span class="num" aria-hidden="true">1</span>
-                    <a class="shot" href="screenshots/namestitev-1-prenos.png" target="_blank" rel="noopener">
-            <picture><source srcset="screenshots/namestitev-1-prenos.webp" type="image/webp"><img src="screenshots/namestitev-1-prenos.png" alt="Razdelek Prenos na spletni strani z gumbom za prenos RAR datoteke" loading="lazy"></picture>
-          </a>
-          <h3>Prenesite RAR</h3>
-          <p>Prenesite <strong>CirrusRedact.rar</strong> (~1,31 GiB) in ga shranite na disk.</p>
-        </div>
-        <div class="step cloud-surface">
-          <span class="num" aria-hidden="true">2</span>
-                    <a class="shot" href="screenshots/namestitev-2-razpakiraj.png" target="_blank" rel="noopener">
-            <picture><source srcset="screenshots/namestitev-2-razpakiraj.webp" type="image/webp"><img src="screenshots/namestitev-2-razpakiraj.png" alt="Raziskovalec z mapo CirrusRedact in datoteko CirrusRedact.rar" loading="lazy"></picture>
-          </a>
-          <h3>Razpakirajte</h3>
-          <p>Razpakirajte <strong>celotno vsebino</strong> v poljubno mapo (npr. Dokumenti\CirrusRedact).
-             Datotek iz mape ne premikajte — exe potrebuje mapo <code>_internal</code>.</p>
-        </div>
-        <div class="step cloud-surface">
-          <span class="num" aria-hidden="true">3</span>
-                    <a class="shot" href="screenshots/namestitev-3-zagon.png" target="_blank" rel="noopener">
-            <picture><source srcset="screenshots/namestitev-3-zagon.webp" type="image/webp"><img src="screenshots/namestitev-3-zagon.png" alt="Mapa CirrusRedact z datoteko CirrusRedact.exe in mapo _internal" loading="lazy"></picture>
-          </a>
-          <h3>Zaženite exe</h3>
-          <p>Zaženite <strong>CirrusRedact.exe</strong>. Ker aplikacija ni digitalno podpisana, lahko
-             Windows SmartScreen prikaže opozorilo: kliknite <strong>»Več informacij« → »Vseeno zaženi«</strong>.</p>
-        </div>
-        <div class="step cloud-surface">
-          <span class="num" aria-hidden="true">4</span>
-                    <a class="shot" href="screenshots/namestitev-4-brskalnik.png" target="_blank" rel="noopener">
-            <picture><source srcset="screenshots/namestitev-4-brskalnik.webp" type="image/webp"><img src="screenshots/namestitev-4-brskalnik.png" alt="Aplikacija Cirrus Redact odprta v brskalniku na lokalnem naslovu" loading="lazy"></picture>
-          </a>
-          <h3>Počakajte na zagon</h3>
-          <p>Ob prvem zagonu se model nalaga 1–3 minute. Nato se v privzetem brskalniku odpre
-             <strong>http://127.0.0.1:8000/</strong>.</p>
-        </div>
-        <div class="step cloud-surface">
-          <span class="num" aria-hidden="true">5</span>
-          <h3>Uporaba in konec</h3>
-          <p>Aplikacijo uporabljate v brskalniku. Za konec zaprite konzolsko okno (Ctrl+C) —
-             lokalni strežnik se ustavi.</p>
-        </div>
-      </div>
-      <figure class="console-figure">
-        <a href="screenshots/namestitev-konzola.png" target="_blank" rel="noopener"><picture><source srcset="screenshots/namestitev-konzola.webp" type="image/webp"><img src="screenshots/namestitev-konzola.png" alt="Konzola ob zagonu: Cirrus Redact – lokalna različica. Model se nalaga; prvi zagon lahko traja 1–3 minute." loading="lazy"></picture></a>
-        <figcaption>Ob zagonu se v konzoli izpiše potrdilo, da se model nalaga.</figcaption>
-      </figure>
-      <ul class="install-notes">
-        <li><strong>Če se brskalnik ne odpre sam:</strong> ročno odprite <code>http://127.0.0.1:8000/</code>.
-            Če je vrat 8000 zaseden, aplikacija samodejno izbere drugega — točen naslov piše v konzolskem oknu.</li>
-        <li><strong>Po zagonu internet ni potreben</strong> — model, OCR in vse obdelave potekajo lokalno na vaši napravi.</li>
-        <li><strong>Odstranitev:</strong> preprosto izbrišite mapo aplikacije. Namestitev ne pušča sledi v sistemu;
-            rezultate (obdelane PDF-je), ki ste jih prenesli, brišete sami.</li>
-      </ul>
-    </section>
+          <h2 id="namestitevTitle">Namestitev (Windows)</h2>
+          <p>Aplikacija se namesti prek <strong>Microsoft Store</strong> kot izvorna Windows aplikacija (MSIX).</p>
+          <div class="req-strip" role="group" aria-label="Sistemske zahteve">
+            <span class="req-item">Windows 10/11 (x64)</span>
+            <span class="req-item">~2,5 GB prostega prostora na disku</span>
+            <span class="req-item">8 GB RAM priporočeno</span>
+            <span class="req-item">Internet potreben samo za namestitev</span>
+          </div>
+          <div class="steps">
+            <div class="step cloud-surface">
+              <span class="num" aria-hidden="true">1</span>
+              <h3>Odprite Microsoft Store</h3>
+              <p>Kliknite gumb <strong>Namesti iz Microsoft Store</strong> na tej strani (ali poiščite
+                 <strong>Cirrus Redact</strong> v Microsoft Store).</p>
+            </div>
+            <div class="step cloud-surface">
+              <span class="num" aria-hidden="true">2</span>
+              <h3>Namestite</h3>
+              <p>Kliknite <strong>Namesti</strong> ali <strong>Brezplačni preizkus</strong>. Store poskrbi za
+                           prenos, digitalni podpis in namestitev na vaš račun; po preskusnem obdobju se aktivira mesečna naročnina.</p>
+            </div>
+            <div class="step cloud-surface">
+              <span class="num" aria-hidden="true">3</span>
+              <h3>Zaženite iz menija Start</h3>
+              <p>Po namestitvi poiščite <strong>Cirrus Redact</strong> v meniju Start in ga zaženite.
+                 Odpre se izvorno okno aplikacije.</p>
+            </div>
+            <div class="step cloud-surface">
+              <span class="num" aria-hidden="true">4</span>
+              <h3>Prvi zagon</h3>
+              <p>Ob prvem zagonu se model nalaga 1–3 minute. Nato lahko izberete PDF-je ali besedilo in začnete.</p>
+            </div>
+            <div class="step cloud-surface">
+              <span class="num" aria-hidden="true">5</span>
+              <h3>Uporaba in posodobitve</h3>
+              <p>Vse obdelave potekajo lokalno — brez oblaka. Posodobitve dostavljata Microsoft Store in Microsoft.</p>
+            </div>
+          </div>
+          <ul class="install-notes">
+            <li><strong>Naročnina:</strong> naročnino in licenciranje upravlja <strong>Microsoft Store</strong>.
+                Po izteku naročnine aplikacijo preprosto obnovite prek Store.</li>
+            <li><strong>Po namestitvi internet ni potreben</strong> — model, OCR in vse obdelave potekajo lokalno na vaši napravi.</li>
+            <li><strong>Odstranitev:</strong> v Windowsu odprite Nastavitve → Aplikacije → Cirrus Redact → Odstrani.</li>
+          </ul>
+        </section>
 
     <section class="card" id="novice" aria-labelledby="noviceTitle">
       <h2 id="noviceTitle">Prijava na e-novice</h2>
-      <p>Ostavite e-pošto in obvestili vas bomo o novostih aplikacije — tudi o morebitni prihodnji komercialni različici.
-         Brez vsiljevanja: odjava z enim klikom v vsakem sporočilu.</p>
+      <p>Ostavite e-pošto in obvestili vas bomo o novostih aplikacije.
+               Brez vsiljevanja: odjava z enim klikom v vsakem sporočilu.</p>
 
       <!-- Obrazec pošilja na POST /api/subscribe (Worker + D1, glej worker.js v korenu projekta).
            Strežnik sam validira e-pošto in soglasje. Ob prihodnji domeni dodaj double opt-in
@@ -599,9 +587,9 @@
         <div class="field">
           <label class="consent" for="consent">
             <input type="checkbox" id="consent" name="consent" value="yes" required aria-describedby="formStatus">
-            <span>Strinjam se, da mi na ta naslov pošiljate obvestila o novostih aplikacije Cirrus Redact,
-              tudi o morebitni prihodnji komercialni različici. Privolitev lahko kadar koli prekličem.
-              Več v <a href="politika-zasebnosti.html">politiki zasebnosti</a>. *</span>
+            <span>Strinjam se, da mi na ta naslov pošiljate obvestila o novostih aplikacije Cirrus Redact.
+                          Privolitev lahko kadar koli prekličem.
+                          Več v <a href="politika-zasebnosti.html">politiki zasebnosti</a>. *</span>
           </label>
         </div>
 
@@ -626,9 +614,11 @@
       </details>
 
       <details>
-        <summary>Pod katerimi pogoji je aplikacija na voljo?</summary>
-        <p>Pogoji distribucije se trenutno preverjajo zaradi licenc vključenih komponent. Izvorna koda in obvestila so dostopna v <a href="https://github.com/florijan12/cirrusredact">javnem repozitoriju</a>.</p>
-      </details>
+              <summary>Pod katerimi pogoji je aplikacija na voljo?</summary>
+              <p>Aplikacija je na voljo prek <strong>Microsoft Store</strong>, ki upravlja licenciranje (mesečna naročnina).
+                 Programska koda je pod <strong>AGPL-3.0</strong> z dovoljeno komercialno uporabo. Izvorna koda
+                 (<a href="https://github.com/florijan12/cirrusredact">javni repozitorij</a>) in <a href="THIRD_PARTY_NOTICES.md">obvestila tretjih oseb</a> so dostopna.</p>
+            </details>
 
       <details>
         <summary>Je aplikacija skladna z GDPR?</summary>
@@ -638,10 +628,11 @@
       </details>
 
       <details>
-        <summary>Katere licence uporablja aplikacija?</summary>
-        <p>Aplikacija vključuje PyMuPDF in druge komponente z lastnimi licencami. Pogoji distribucije se trenutno preverjajo.
-           Glejte <a href="THIRD_PARTY_NOTICES.md">obvestila tretjih oseb</a> in <a href="DEPENDENCY_LICENSES.md">dokumentacijo odvisnosti</a>; slednja <strong>ni popoln SBOM</strong>.</p>
-      </details>
+              <summary>Katere licence uporablja aplikacija?</summary>
+              <p>Cirrus Redact je pod <strong>AGPL-3.0</strong> z dovoljeno komercialno uporabo; kot del aplikacije so vključene
+                 tudi komponente z lastnimi licencami (npr. PyMuPDF pod AGPLv3). Glejte <a href="THIRD_PARTY_NOTICES.md">obvestila tretjih oseb</a>
+                 in <a href="DEPENDENCY_LICENSES.md">dokumentacijo odvisnosti</a>; slednja <strong>ni popoln SBOM</strong>.</p>
+            </details>
 
       <details>
         <summary>Model lahko kaj izpusti?</summary>
