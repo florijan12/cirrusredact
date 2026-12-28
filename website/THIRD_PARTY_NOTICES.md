@@ -6,13 +6,11 @@ Podroben inventory neposrednih odvisnosti: [DEPENDENCY_LICENSES.md](DEPENDENCY_L
 
 ## Potrjene licence
 
-- **PyMuPDF — AGPLv3 (izbrana licenca).** Uradna stran navaja, da lahko AGPLv3 pri mrežnem produktu zahteva, da uporabniki prejmejo ustrezno izvirno kodo pod AGPL. Za spremenjene različice veljajo AGPL obveznosti, v generiranih PDF-jih pa je treba ohraniti ustrezne avtorske in proizvajalčeve metapodatke. Pred distribucijo preverite vse obveznosti.
-  https://pymupdf.io/licensing
+- **PyMuPDF — AGPLv3 (izbrana licenca).** Uradna stran navaja, da lahko AGPLv3 pri mrežnem produktu zahteva, da uporabniki prejmejo ustrezno izvirno kodo pod AGPL. Za spremenjene različice veljajo AGPL obveznosti, v generiranih PDF-jih pa je treba ohraniti ustrezne avtorske in proizvajalčeve metapodatke. Pred distribucijo preverite vse obveznosti.  
+  https://pymupdf.io/licensing  
   https://www.gnu.org/licenses/agpl-3.0.html
-- **Modeli GLiNER2** — `martinkorelic/rudar-gliner2-sl-pii`, `martinkorelic/rudar-gliner2-sl-base` in `fastino/gliner2-multi-v1` so v uradnih model karticah navedeni pod **Apache-2.0**. Pri redistribuciji priložite kopijo licence in ohranite obstoječa avtorskopravna obvestila; če je prisoten NOTICE, upoštevajte tudi njegove zahteve.
-  https://huggingface.co/martinkorelic/rudar-gliner2-sl-pii
-  https://huggingface.co/martinkorelic/rudar-gliner2-sl-base
-  https://huggingface.co/fastino/gliner2-multi-v1
+- **Model GLiNER2** — `martinkorelic/rudar-gliner2-sl-pii` (jedini model, vključen v paket) je v uradni model kartici naveden pod **Apache-2.0**. Pri redistribuciji priložite kopijo licence in ohranite obstoječa avtorskopravna obvestila; če je prisoten NOTICE, upoštevajte tudi njegove zahteve.  
+  https://huggingface.co/martinkorelic/rudar-gliner2-sl-pii  
   https://www.apache.org/licenses/LICENSE-2.0
 
 ## Ostale odvisnosti za inventarz licenc

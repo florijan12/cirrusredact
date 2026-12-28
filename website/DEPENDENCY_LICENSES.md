@@ -26,9 +26,7 @@ Splošni inventory za pripravo distribucije. To ni pravno mnenje in ni popoln SB
 
 | Model | Licenca | Vir |
 |---|---|---|
-| `martinkorelic/rudar-gliner2-sl-pii` | Apache-2.0 | https://huggingface.co/martinkorelic/rudar-gliner2-sl-pii |
-| `martinkorelic/rudar-gliner2-sl-base` | Apache-2.0 | https://huggingface.co/martinkorelic/rudar-gliner2-sl-base |
-| `fastino/gliner2-multi-v1` | Apache-2.0 | https://huggingface.co/fastino/gliner2-multi-v1 |
+| `martinkorelic/rudar-gliner2-sl-pii` (jedini model, vključen v paket) | Apache-2.0 | https://huggingface.co/martinkorelic/rudar-gliner2-sl-pii |
 
 Apache-2.0: https://www.apache.org/licenses/LICENSE-2.0
 

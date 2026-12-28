@@ -35,7 +35,7 @@ Nato odprite http://127.0.0.1:8000/. Podrobnosti in E2E preverjanje: glejte `LOC
 ## Licence
 
 - PyMuPDF: **AGPLv3** (izbrana licenca) — glejte `THIRD_PARTY_NOTICES.md`.
-- Modeli GLiNER2 (`martinkorelic/rudar-gliner2-sl-pii`, `rudar-gliner2-sl-base`, `fastino/gliner2-multi-v1`): **Apache-2.0**.
+- Model GLiNER2 (`martinkorelic/rudar-gliner2-sl-pii` — jedini model, vključen v paket): **Apache-2.0**.
 - Neposredne odvisnosti in znane omejitve inventoryja: `DEPENDENCY_LICENSES.md`. To **ni popoln SBOM**.
 
 Vsebina teh dokumentov so splošne smernice, **ne pravno mnenje**. Pred distribucijo preverite vse licenčne obveznosti in se po potrebi posvetujte s pravnikom.
