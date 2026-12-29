@@ -952,7 +952,21 @@
         <!-- STEP 3: FINAL PDF PREVIEW & DOWNLOAD -->
         <div class="result-area visible" id="pdfResult" role="region" aria-label="Rezultat obdelave PDF-ja"><div class="empty-state">Rezultat obdelave PDF-ja se bo pojavil tukaj.</div></div>
         <div class="result-area visible" id="batchPdfResult" role="region" aria-label="Skupni ZIP rezultat"><div class="empty-state">ZIP z vsemi obdelanimi PDF datotekami se bo pojavil tukaj.</div></div>
-      </div>
+
+                <div class="restore-block" id="pdfRestoreBlock" style="margin-top:1rem; padding-top:1rem; border-top:1px solid var(--hairline, rgba(15,23,42,.1));">
+                  <label style="display:block; font-weight:600; margin-bottom:0.35rem;">Obnovitev PDF iz GDPR ključa</label>
+                  <p style="margin:0 0 0.5rem; font-size:0.82rem; color:var(--muted);">
+                    Izberite psevdonimiziran PDF in GDPR ključ (.json) za vrnitev izvirnih vrednosti v dokument.
+                  </p>
+                  <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
+                    <input type="file" id="pdfRestoreFile" accept=".pdf,application/pdf" aria-label="Psevdonimiziran PDF za obnovitev">
+                    <input type="file" id="pdfRestoreKey" accept=".json,application/json" aria-label="GDPR ključ za obnovitev PDF-ja">
+                    <button type="button" class="btn-ghost" id="restorePdfBtn" onclick="restorePdfWithKey()">Obnovi PDF</button>
+                  </div>
+                  <span id="pdfRestoreStatus" class="status-message" role="status" aria-live="polite" style="display:block; margin-top:0.4rem;"></span>
+                  <div id="pdfRestoreDownload" style="margin-top:0.7rem;"></div>
+                </div>
+              </div>
 
       <!-- TEXT PANEL -->
       <div id="panel-text" class="panel" role="tabpanel" aria-labelledby="tab-text" aria-hidden="true">
@@ -992,6 +1006,17 @@
             </div>
             <div class="output-surface cloud-text-surface" id="redactedOutput"></div>
             <div id="textKeyDownload" style="margin-top:0.85rem;"></div>
+            <div class="restore-block" id="textRestoreBlock" style="margin-top:1rem; padding-top:1rem; border-top:1px solid var(--hairline, rgba(15,23,42,.1));">
+              <label for="textKeyFile" style="display:block; font-weight:600; margin-bottom:0.35rem;">Obnovitev iz GDPR ključa (besedilo)</label>
+              <p style="margin:0 0 0.5rem; font-size:0.82rem; color:var(--muted);">
+                Naložite vnaprej prenesen <code>psevdonimi_kljuc_GDPR.json</code> in pretvorite psevdonimizirano
+                besedilo nazaj v izvirnik. Uporaba samo, kadar je to pravno utemeljeno.
+              </p>
+              <input type="file" id="textKeyFile" accept=".json,application/json" aria-label="GDPR ključ za obnovitev besedila">
+              <button type="button" class="btn-ghost" id="restoreTextBtn" onclick="restoreTextWithKey()">Obnovi besedilo</button>
+              <span id="textRestoreStatus" class="status-message" role="status" aria-live="polite" style="display:block; margin-top:0.4rem;"></span>
+              <div class="output-surface cloud-text-surface" id="textRestoreOutput" hidden></div>
+            </div>
           </div>
         </div>
       </div>
@@ -1048,11 +1073,6 @@
                 <li>Model <strong>martinkorelic/rudar-gliner2-sl-pii</strong> (edini model, vključen v paket) je na voljo pod licenco <strong>Apache-2.0</strong>.</li>
               </ul>
             </section>
-            <section class="about-section">
-              <h3>8. Dostopnost</h3>
-              <p>Kot splošni cilj uporabite <strong>WCAG 2.2 AA</strong>: tipkovniško navigacijo, opisne oznake, zadosten kontrast in dovolj velike klikalne površine.</p>
-            </section>
-            <p class="about-note"><strong>Pomembno:</strong> Ta stran vsebuje splošne smernice, ne pravnega mnenja. Pred distribucijo ali trditvami o skladnosti se posvetujte s kvalificiranim pravnikom.</p>
           </div>
           <p class="about-version">Verzija 0.1.0 (paket 0.1.0.0)</p>
           <p class="about-contact">Kontakt: <a href="mailto:info@cirrusredact.com">info@cirrusredact.com</a> · Splet: <a href="https://cirrusredact.com">cirrusredact.com</a> · Izvorna koda (AGPL): <a href="https://github.com/florijan12/cirrusredact">github.com/florijan12/cirrusredact</a></p>
@@ -1070,7 +1090,8 @@
   let pdfMode = 'redact';
   let textMode = 'redact';
   let textKeyUrl = null;
-  let batchPdfResultUrl = null;
+    let batchPdfResultUrl = null;
+    let pdfRestoreUrl = null;
 
   const MAX_BATCH_FILES = 5;
   const MAX_FILE_BYTES = 10 * 1024 * 1024;
@@ -1745,6 +1766,91 @@
       setStatus('textStatus', `Napaka pri obdelavi: ${err.message}`, 'error');
     } finally {
       stopElapsedTimer();
+      setBtnIdle(btn);
+    }
+  }
+
+  async function restoreTextWithKey() {
+    const input = document.getElementById('textKeyFile');
+    const status = document.getElementById('textRestoreStatus');
+    const out = document.getElementById('textRestoreOutput');
+    if (!input.files || !input.files[0]) {
+      setStatus('textRestoreStatus', 'Najprej izberite GDPR ključ (.json).', 'error');
+      return;
+    }
+    const currentText = document.getElementById('redactedOutput').textContent;
+    if (!currentText) {
+      setStatus('textRestoreStatus', 'Ni psevdonimiziranega besedila za obnovitev.', 'error');
+      return;
+    }
+    let key;
+    try {
+      key = JSON.parse(await input.files[0].text());
+    } catch (e) {
+      setStatus('textRestoreStatus', 'Datoteka ni veljaven JSON GDPR ključ.', 'error');
+      return;
+    }
+    const btn = document.getElementById('restoreTextBtn');
+    setBtnBusy(btn, 'Obnavljanje…');
+    setStatus('textRestoreStatus', 'Obnavljam …');
+    try {
+      const response = await fetch('/restore/text', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: currentText, key })
+      });
+      await ensureResponseOk(response, 'Napaka strežnika');
+      const data = await response.json();
+      out.textContent = data.restored_text ?? '';
+      out.hidden = false;
+      setStatus('textRestoreStatus',
+        `Obnovljeno: ${data.replaced ?? 0} ${sloPlural((data.replaced ?? 0), 'psevdonim', 'psevdonima', 'psevdonimi', 'psevdonimov')}.`, 'success');
+    } catch (err) {
+      setStatus('textRestoreStatus', 'Napaka pri obnovitvi: ' + err.message, 'error');
+    } finally {
+      setBtnIdle(btn);
+    }
+  }
+
+  async function restorePdfWithKey() {
+    const pdfInput = document.getElementById('pdfRestoreFile');
+    const keyInput = document.getElementById('pdfRestoreKey');
+    const status = document.getElementById('pdfRestoreStatus');
+    const dl = document.getElementById('pdfRestoreDownload');
+    if (!pdfInput.files || !pdfInput.files[0]) {
+      setStatus('pdfRestoreStatus', 'Najprej izberite psevdonimiziran PDF.', 'error');
+      return;
+    }
+    if (!keyInput.files || !keyInput.files[0]) {
+      setStatus('pdfRestoreStatus', 'Najprej izberite GDPR ključ (.json).', 'error');
+      return;
+    }
+    let key;
+    try {
+      key = JSON.parse(await keyInput.files[0].text());
+    } catch (e) {
+      setStatus('pdfRestoreStatus', 'Datoteka ni veljaven JSON GDPR ključ.', 'error');
+      return;
+    }
+    const btn = document.getElementById('restorePdfBtn');
+    setBtnBusy(btn, 'Obnavljanje…');
+    dl.innerHTML = '';
+    setStatus('pdfRestoreStatus', 'Obnavljam PDF …');
+    try {
+      const form = new FormData();
+      form.append('file', pdfInput.files[0]);
+      form.append('key_json', JSON.stringify(key));
+      const response = await fetch('/restore/pdf', { method: 'POST', body: form });
+      await ensureResponseOk(response, 'Napaka strežnika');
+      const blob = await response.blob();
+      if (pdfRestoreUrl) { URL.revokeObjectURL(pdfRestoreUrl); pdfRestoreUrl = null; }
+      pdfRestoreUrl = URL.createObjectURL(blob);
+      const name = (pdfInput.files[0].name || 'obnovljeno').replace(/\.pdf$/i, '') + '_obnovljeno.pdf';
+      dl.innerHTML = `<a class="btn-ghost" style="text-decoration:none; display:inline-block;" href="${pdfRestoreUrl}" download="${name}">Prenesi obnovljen PDF (.pdf)</a>`;
+      setStatus('pdfRestoreStatus', 'PDF je obnovljen.', 'success');
+    } catch (err) {
+      setStatus('pdfRestoreStatus', 'Napaka pri obnovitvi: ' + err.message, 'error');
+    } finally {
       setBtnIdle(btn);
     }
   }

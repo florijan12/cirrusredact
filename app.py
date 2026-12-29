@@ -712,6 +712,100 @@ def build_pseudonym_key(items: list[dict]) -> dict:
     return {mapping[item["text"]]["alias"]: item["text"] for item in clean_items}
 
 
+# --- Pseudonymization restore (de-pseudonymize with the GDPR key) ---
+
+def restore_pseudonymized_text(text: str, key: dict) -> tuple[str, int]:
+    """Replace alias markers (e.g. [OSEBA_1]) with the originals from the GDPR key.
+
+    Reverses build_pseudonym_key: key is {alias: original}. Longest/earliest aliases
+    are replaced first so [OSEBA_1] inside a longer token handling stays correct.
+    Returns (restored_text, count_of_replaced_aliases).
+    """
+    if not key:
+        return text, 0
+    # Sort aliases so longer ones are replaced first (avoids partial overlaps).
+    aliases = sorted(key.keys(), key=lambda a: -len(a))
+    result = text
+    count = 0
+    for alias in aliases:
+        original = key[alias]
+        if not original or not alias:
+            continue
+        n = result.count(alias)
+        if n:
+            result = result.replace(alias, original)
+            count += n
+    return result, count
+
+
+def restore_pseudonymized_pdf(pdf_bytes: bytes, key: dict) -> io.BytesIO:
+    """Find each alias marker in the PDF and overwrite it with the original value."""
+    doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+    # Process longest aliases first so short markers don't clobber longer ones.
+    for alias in sorted(key.keys(), key=lambda a: -len(a), reverse=False):
+        original = key[alias]
+        if not alias or not original:
+            continue
+        for page in doc:
+            used: list[fitz.Rect] = []
+            for rect in page.search_for(alias):
+                if any(rects_overlap(rect, u) for u in used):
+                    continue
+                used.append(rect)
+                fsize = max(6.5, min(9.5, rect.height * 0.72))
+                page.add_redact_annot(
+                    rect,
+                    text=original,
+                    fontname="helv",
+                    fontsize=fsize,
+                    align=fitz.TEXT_ALIGN_LEFT,
+                    fill=(1, 1, 1),       # restore over the previous highlighted box
+                    text_color=(0.1, 0.1, 0.1),
+                )
+            page.apply_redactions()
+    out_stream = io.BytesIO()
+    doc.save(out_stream, garbage=4, deflate=True)
+    doc.close()
+    out_stream.seek(0)
+    return out_stream
+
+
+class RestoreTextRequest(BaseModel):
+    text: str
+    key: dict
+
+
+@app.post("/restore/text")
+async def restore_text(req: RestoreTextRequest):
+    """De-pseudonymize text using a GDPR key: {alias: original}."""
+    restored, count = restore_pseudonymized_text(req.text, req.key or {})
+    return {"restored_text": restored, "replaced": count}
+
+
+@app.post("/restore/pdf")
+async def restore_pdf(
+    file: UploadFile = File(...),
+    key_json: str = Form(...),
+):
+    """De-pseudonymize a PDF using a GDPR key file."""
+    if not file.filename.lower().endswith(".pdf"):
+        raise HTTPException(status_code=400, detail="Podprte so samo datoteke PDF.")
+    try:
+        key = json.loads(key_json)
+        if not isinstance(key, dict):
+            raise ValueError()
+    except Exception:
+        raise HTTPException(status_code=400, detail="Neveljaven GDPR ključ (pričakujemo JSON objekt).")
+    pdf_bytes = await file.read()
+    out_stream = restore_pseudonymized_pdf(pdf_bytes, key)
+    out_filename = file.filename.rsplit(".", 1)[0] + "_obnovljeno.pdf"
+    return StreamingResponse(
+        out_stream,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="{out_filename}"'},
+    )
+
+
 @app.post("/redact/pdf/custom/batch")
 async def redact_pdf_custom_batch(
     files: list[UploadFile] = File(...),
