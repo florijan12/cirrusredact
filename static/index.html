@@ -905,6 +905,9 @@
             <span>Analiziraj PDF-je</span>
             <span>&rarr;</span>
           </button>
+          <button type="button" class="btn-ghost" id="resetPdfBtn" onclick="resetPdfWorkflow()" title="Počisti izbor, analizo in rezultate ter začni znova">
+            &#8635; Resetiraj
+          </button>
         </div>
         <p class="kbd-hint">Namig: <kbd>Ctrl</kbd> + <kbd>Enter</kbd> za hiter zagon analize ali potrditev izbranih podatkov.</p>
         <p id="pdfStatus" class="status-message" role="status" aria-live="polite"></p>
@@ -1149,6 +1152,9 @@
 
   function renderFileChips() {
     const wrap = document.getElementById('fileChips');
+    // Keep the reset button visible only while files are loaded.
+    const resetBtn = document.getElementById('resetPdfBtn');
+    if (resetBtn) resetBtn.style.display = pdfStates.length ? '' : 'none';
     if (!pdfStates.length) { wrap.hidden = true; wrap.innerHTML = ''; return; }
     wrap.hidden = false;
     wrap.innerHTML = pdfStates.map((state, i) =>
@@ -1255,6 +1261,46 @@
       batchPdfResultUrl = null;
     }
     resetResultArea('batchPdfResult', BATCH_RESULT_EMPTY);
+  }
+
+  // Reset the whole PDF workflow back to the empty dropzone so the user can
+  // start over with a fresh (or different) set of PDF files.
+  function resetPdfWorkflow() {
+    const hasWork = pdfStates.some(s => s.analyzed || s.result);
+    if (hasWork && !window.confirm('Počisti izbiro, analizo in rezultate ter začni znova?')) {
+      return;
+    }
+    stopElapsedTimer();
+    const btn = document.getElementById('analyzePdfBtn');
+    if (btn) setBtnIdle(btn);
+
+    revokePdfResults();          // revoke single-file blob URLs
+    clearBatchPdfResult();       // revoke batch zip blob URL
+
+    selectedFiles = [];
+    pdfStates = [];
+    currentFileIndex = 0;
+    detectedEntities = [];
+
+    const review = document.getElementById('reviewBox');
+    if (review) review.classList.remove('visible');
+    const grid = document.getElementById('entityGrid');
+    if (grid) grid.innerHTML = '';
+    const textKey = document.getElementById('textKeyDownload');
+    if (textKey) textKey.innerHTML = '';
+
+    resetResultArea('pdfResult', PDF_RESULT_EMPTY);
+    resetResultArea('batchPdfResult', BATCH_RESULT_EMPTY);
+
+    updatePdfFileLabel();        // shows the empty "Izberite..." label
+    renderPdfFileSelector();     // hides batch selector
+    renderFileSummary();         // hides summary
+    renderFileChips();           // hides chips
+
+    const input = document.getElementById('pdfInput');
+    if (input) input.value = ''; // allow re-selecting the same file after reset
+
+    setStatus('pdfStatus', '');
   }
 
   function updatePdfFileLabel() {
