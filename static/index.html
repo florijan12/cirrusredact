@@ -785,11 +785,58 @@
     line-height: 1.5;
   }
 
-  .about-version {
-      margin-top: 1rem;
-      color: var(--muted);
-      font-size: 0.8rem;
+  /* Circular file-picker buttons for the GDPR restore blocks (match .drop-icon) */
+    .pick {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0.15rem 0;
     }
+    .pick-circle {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--surface-solid);
+      border: 1px solid var(--hairline);
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+    .pick-circle:hover {
+      border-color: var(--obsidian);
+      background: #f1f5f9;
+      transform: translateY(-1px);
+    }
+    .pick-info {
+      min-width: 0;
+      line-height: 1.25;
+    }
+    .pick-title {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .pick-file {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      max-width: 260px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .about-version {
+        margin-top: 1rem;
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
 
     .about-contact {
       margin-top: 0.25rem;
@@ -958,11 +1005,25 @@
                   <p style="margin:0 0 0.5rem; font-size:0.82rem; color:var(--muted);">
                     Izberite psevdonimiziran PDF in GDPR ključ (.json) za vrnitev izvirnih vrednosti v dokument.
                   </p>
-                  <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
-                    <input type="file" id="pdfRestoreFile" accept=".pdf,application/pdf" aria-label="Psevdonimiziran PDF za obnovitev">
-                    <input type="file" id="pdfRestoreKey" accept=".json,application/json" aria-label="GDPR ključ za obnovitev PDF-ja">
-                    <button type="button" class="btn-ghost" id="restorePdfBtn" onclick="restorePdfWithKey()">Obnovi PDF</button>
-                  </div>
+                  <div style="display:flex; flex-wrap:wrap; gap:1rem 1.4rem; align-items:center;">
+                                      <label class="pick">
+                                        <input type="file" id="pdfRestoreFile" accept=".pdf,application/pdf" aria-label="Psevdonimiziran PDF za obnovitev" hidden onchange="onRestoreFilePicked('pdfRestoreFile','pdfRestoreFileName')">
+                                        <span class="pick-circle" role="button" tabindex="0" aria-label="Izberi psevdonimiziran PDF" onclick="document.getElementById('pdfRestoreFile').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('pdfRestoreFile').click();}">&#8593;</span>
+                                        <span class="pick-info">
+                                          <span class="pick-title">Psevdonimiziran PDF</span>
+                                          <span class="pick-file" id="pdfRestoreFileName">Ni izbrana datoteka (.pdf)</span>
+                                        </span>
+                                      </label>
+                                      <label class="pick">
+                                        <input type="file" id="pdfRestoreKey" accept=".json,application/json" aria-label="GDPR ključ za obnovitev PDF-ja" hidden onchange="onRestoreFilePicked('pdfRestoreKey','pdfRestoreKeyName')">
+                                        <span class="pick-circle" role="button" tabindex="0" aria-label="Izberi GDPR ključ" onclick="document.getElementById('pdfRestoreKey').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('pdfRestoreKey').click();}">&#128273;</span>
+                                        <span class="pick-info">
+                                          <span class="pick-title">GDPR ključ (.json)</span>
+                                          <span class="pick-file" id="pdfRestoreKeyName">Ni izbran ključ</span>
+                                        </span>
+                                      </label>
+                                      <button type="button" class="btn-ghost" id="restorePdfBtn" onclick="restorePdfWithKey()">Obnovi PDF</button>
+                                    </div>
                   <span id="pdfRestoreStatus" class="status-message" role="status" aria-live="polite" style="display:block; margin-top:0.4rem;"></span>
                   <div id="pdfRestoreDownload" style="margin-top:0.7rem;"></div>
                 </div>
@@ -1012,8 +1073,15 @@
                 Naložite vnaprej prenesen <code>psevdonimi_kljuc_GDPR.json</code> in pretvorite psevdonimizirano
                 besedilo nazaj v izvirnik. Uporaba samo, kadar je to pravno utemeljeno.
               </p>
-              <input type="file" id="textKeyFile" accept=".json,application/json" aria-label="GDPR ključ za obnovitev besedila">
-              <button type="button" class="btn-ghost" id="restoreTextBtn" onclick="restoreTextWithKey()">Obnovi besedilo</button>
+              <label class="pick">
+                              <input type="file" id="textKeyFile" accept=".json,application/json" aria-label="GDPR ključ za obnovitev besedila" hidden onchange="onRestoreFilePicked('textKeyFile','textKeyFileName')">
+                              <span class="pick-circle" role="button" tabindex="0" aria-label="Izberi GDPR ključ" onclick="document.getElementById('textKeyFile').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('textKeyFile').click();}">&#128273;</span>
+                              <span class="pick-info">
+                                <span class="pick-title">GDPR ključ (.json)</span>
+                                <span class="pick-file" id="textKeyFileName">Ni izbran ključ</span>
+                              </span>
+                            </label>
+                            <button type="button" class="btn-ghost" id="restoreTextBtn" onclick="restoreTextWithKey()">Obnovi besedilo</button>
               <span id="textRestoreStatus" class="status-message" role="status" aria-live="polite" style="display:block; margin-top:0.4rem;"></span>
               <div class="output-surface cloud-text-surface" id="textRestoreOutput" hidden></div>
             </div>
@@ -1767,6 +1835,18 @@
     } finally {
       stopElapsedTimer();
       setBtnIdle(btn);
+    }
+  }
+
+  // Show the chosen file's name next to a circular restore picker.
+  function onRestoreFilePicked(inputId, labelId) {
+    const input = document.getElementById(inputId);
+    const label = document.getElementById(labelId);
+    if (!input || !label) return;
+    if (input.files && input.files[0]) {
+      label.textContent = input.files[0].name;
+    } else {
+      label.textContent = label.dataset.empty || label.textContent;
     }
   }
 
