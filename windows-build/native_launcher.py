@@ -85,6 +85,10 @@ def main() -> None:
     # Native window (Edge WebView2), not an external browser.
     import webview
 
+    # WebView2 blocks downloads (e.g. the blob-URL "Prenesi PDF" link) unless
+    # ALLOW_DOWNLOADS is set. Without this the Save-As dialog never appears.
+    webview.settings["ALLOW_DOWNLOADS"] = True
+
     url = f"http://127.0.0.1:{port}/"
     w = webview.create_window(
         "Cirrus Redact",
