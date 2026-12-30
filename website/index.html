@@ -15,9 +15,12 @@
 <meta property="og:title" content="Anonimizacija dokumentov. Brez oblaka. | Cirrus Redact">
 <meta property="og:description" content="Zaznajte in odstranite osebne podatke iz slovenskih dokumentov PDF in besedila ali jih nadomestite s psevdonimi. Obdelava poteka na vašem računalniku.">
 <meta property="og:url" content="https://cirrusredact.com/">
-<meta property="og:image" content="https://cirrusredact.com/screenshots/2-analiza-entitete.png">
-<meta property="og:image:alt" content="Cirrus Redact – pregled zaznanih osebnih podatkov pred obdelavo">
+<meta property="og:image" content="https://cirrusredact.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cirrus Redact – lokalna anonimizacija dokumentov PDF">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://cirrusredact.com/og-image.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -28,7 +31,7 @@
   "applicationCategory": "SecurityApplication",
   "inLanguage": "sl",
   "license": "https://www.gnu.org/licenses/agpl-3.0.html",
-  "screenshot": "https://cirrusredact.com/screenshots/2-analiza-entitete.png",
+  "screenshot": "https://cirrusredact.com/og-image.png",
   "description": "Orodje za lokalno anonimizacijo in psevdonimizacijo osebnih podatkov v slovenskih dokumentih PDF in besedilu. Obdelava poteka na uporabnikovem računalniku.",
   "featureList": [
     "Lokalna obdelava dokumentov brez pošiljanja vsebine v oblak",
@@ -78,8 +81,13 @@
     color: var(--ink);
     background:
       linear-gradient(180deg, rgba(248, 250, 252, 0.80) 0%, rgba(248, 250, 252, 0.94) 50%, #f8fafc 100%),
-      url('sky-bg.png') center top / cover no-repeat fixed,
+      image-set(
+        url('sky-bg.avif') type('image/avif'),
+        url('sky-bg.webp') type('image/webp'),
+        url('sky-bg.png') type('image/png')
+      ) center top / cover no-repeat fixed,
       linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 36%, var(--sky-bottom) 100%);
+    background-attachment: fixed, fixed, fixed, fixed;
     -webkit-font-smoothing: antialiased;
   }
 

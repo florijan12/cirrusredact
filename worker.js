@@ -25,9 +25,37 @@ export default {
       return serveDownload(request, env, 'CirrusRedact-windows.zip');
     }
 
-    return env.ASSETS.fetch(request);
+    return withSecurityHeaders(env.ASSETS.fetch(request));
   },
 };
+
+// Baseline security headers applied to static asset / HTML responses.
+// Inline <style>/<script> are used by the site, so style-src/script-src allow
+// 'unsafe-inline'; the meaningful hardening is object-src, base-uri,
+// frame-ancestors, form-action and the transport/clickjacking/MIME headers.
+const SECURITY_HEADERS = {
+  'content-security-policy':
+    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; " +
+    "img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; " +
+    "base-uri 'self'; frame-ancestors 'none'; form-action 'self'",
+  'x-content-type-options': 'nosniff',
+  'referrer-policy': 'strict-origin-when-cross-origin',
+  'permissions-policy': 'camera=(), microphone=(), geolocation=()',
+  'x-frame-options': 'DENY',
+};
+
+async function withSecurityHeaders(responsePromise) {
+  const response = await responsePromise;
+  const headers = new Headers(response.headers);
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) {
+    if (!headers.has(k)) headers.set(k, v);
+  }
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
 
 function jsonResponse(data, status = 200) {
   return new Response(JSON.stringify(data), {
