@@ -3,9 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cirrus Redact — anonimizacija PDF brez oblaka, 100 % lokalno</title>
-<meta name="description" content="Anonimizacija osebnih podatkov v PDF: EMŠO, davčna, IBAN, telefoni, e-pošta, imena, naslovi. 100 % lokalno — brez oblaka, deluje brez interneta. Slovenski model.">
-<meta name="keywords" content="anonimizacija PDF, odstranjevanje osebnih podatkov iz PDF, anonimizacija dokumentov, EMŠO anonimizacija, davčna številka, IBAN anonimizacija, psevdonimizacija PDF, redakcija PDF, zakritje osebnih podatkov, GDPR orodje, ZVOP-2, lokalna obdelava PDF, PDF brez oblaka, offline anonimizacija, slovenski model, PII removal, local PDF redaction, batch PDF redaction">
+<title>Anonimizacija PDF brez oblaka | Cirrus Redact</title>
+<meta name="description" content="Anonimizirajte in psevdonimizirajte slovenske dokumente PDF in besedilo lokalno na svojem računalniku. Zaznavanje EMŠO, davčnih številk, imen in drugih osebnih podatkov.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Cirrus Redact">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
@@ -13,28 +12,30 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="sl_SI">
 <meta property="og:site_name" content="Cirrus Redact">
-<meta property="og:title" content="Cirrus Redact — anonimizacija PDF brez oblaka, 100 % lokalno">
-<meta property="og:description" content="Trajna anonimizacija osebnih podatkov (EMŠO, davčna, IBAN, telefoni, e-pošta, imena, naslovi) v slovenskih PDF dokumentih. Dokumenti ne zapustijo računalnika.">
-<meta property="og:image" content="screenshots/2-analiza-entitete.png">
+<meta property="og:title" content="Anonimizacija dokumentov. Brez oblaka. | Cirrus Redact">
+<meta property="og:description" content="Zaznajte in odstranite osebne podatke iz slovenskih dokumentov PDF in besedila ali jih nadomestite s psevdonimi. Obdelava poteka na vašem računalniku.">
+<meta property="og:url" content="https://cirrusredact.com/">
+<meta property="og:image" content="https://cirrusredact.com/screenshots/2-analiza-entitete.png">
+<meta property="og:image:alt" content="Cirrus Redact – pregled zaznanih osebnih podatkov pred obdelavo">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Cirrus Redact",
+  "url": "https://cirrusredact.com/",
   "operatingSystem": "Windows 10/11 (x64)",
   "applicationCategory": "SecurityApplication",
   "inLanguage": "sl",
-  "description": "Lokalna anonimizacija in psevdonimizacija osebnih podatkov v slovenskih PDF dokumentih in besedilu. Brez oblaka — dokumenti ne zapustijo računalnika.",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+  "screenshot": "https://cirrusredact.com/screenshots/2-analiza-entitete.png",
+  "description": "Orodje za lokalno anonimizacijo in psevdonimizacijo osebnih podatkov v slovenskih dokumentih PDF in besedilu. Obdelava poteka na uporabnikovem računalniku.",
   "featureList": [
-    "100 % lokalna obdelava brez oblaka",
-    "Deluje brez interneta (offline)",
-    "Zaznavanje EMŠO, davčne številke, IBAN, telefonskih številk, e-pošte, imen, naslovov, datumov rojstva, registrskih tablic",
-    "Trajna anonimizacija in psevdonimizacija",
-    "Batch obdelava več PDF datotek (ZIP)",
-    "OCR za skenirane dokumente",
-    "Ročni pregled pred končno uporabo"
+    "Lokalna obdelava dokumentov brez pošiljanja vsebine v oblak",
+    "Zaznavanje EMŠO, davčne številke, IBAN, telefonskih številk, e-pošte, imen, naslovov",
+    "Anonimizacija in psevdonimizacija",
+    "Paketna obdelava več dokumentov PDF",
+    "OCR za skenirane dokumente"
   ]
 }
 </script>
@@ -48,298 +49,297 @@
     --obsidian: #111827;
     --obsidian-hover: #1f2937;
     --ink: #0f172a;
-    --muted: #64748b;
+    --secondary: #334155;
+    --muted: #475569;
     --hairline: rgba(15, 23, 42, 0.09);
     --shadow-soft: 0 24px 50px -15px rgba(15, 23, 42, 0.10), 0 4px 16px -4px rgba(15, 23, 42, 0.04);
     --accent-sky: #0284c7;
+    --accent-sky-text: #0369a1;
     --accent-sky-bg: #e0f2fe;
-    --accent-citrus: #ea580c;
-    --accent-citrus-bg: #ffedd5;
     --accent-meadow: #059669;
+    --accent-meadow-text: #047857;
     --accent-meadow-bg: #d1fae5;
+    --accent-citrus-text: #9a3412;
+    --accent-citrus-bg: #fff7ed;
+    --page-width: 1120px;
+    --reading-width: 780px;
+    --preview-width: 960px;
+    --card-radius: 24px;
+    --inner-radius: 16px;
   }
 
   * { box-sizing: border-box; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
 
-  button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible {
-    outline: 3px solid rgba(2, 132, 199, 0.45);
-    outline-offset: 3px;
-  }
+  :focus-visible { outline: 3px solid #0369a1; outline-offset: 3px; border-radius: 4px; }
 
   body {
     margin: 0;
     min-height: 100vh;
     color: var(--ink);
     background:
-      linear-gradient(180deg, rgba(240, 248, 255, 0.58) 0%, rgba(248, 250, 252, 0.84) 55%, rgba(248, 250, 252, 0.96) 100%),
+      linear-gradient(180deg, rgba(248, 250, 252, 0.80) 0%, rgba(248, 250, 252, 0.94) 50%, #f8fafc 100%),
       url('sky-bg.png') center top / cover no-repeat fixed,
       linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 36%, var(--sky-bottom) 100%);
     -webkit-font-smoothing: antialiased;
   }
 
   .skip-link {
-    position: absolute;
-    left: -9999px;
-    top: 0;
-    z-index: 100;
-    background: var(--obsidian);
-    color: #ffffff;
-    padding: 0.7rem 1.2rem;
-    border-radius: 0 0 12px 0;
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-decoration: none;
+    position: absolute; left: -9999px; top: 0; z-index: 100;
+    background: var(--obsidian); color: #fff; padding: 0.7rem 1.2rem;
+    border-radius: 0 0 12px 0; font-size: 0.9rem; font-weight: 600; text-decoration: none;
   }
   .skip-link:focus { left: 0; }
 
-  .nav-wrap { max-width: 980px; margin: 1.5rem auto 0; padding: 0 1.25rem; }
+  .nav-wrap { max-width: var(--page-width); margin: 1rem auto 0; padding: 0 1.25rem; }
 
   nav {
     background: var(--surface);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid var(--hairline);
-    border-radius: 999px;
-    padding: 0.55rem 0.75rem 0.55rem 1.35rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--hairline); border-radius: 18px;
+    padding: 0.6rem 0.75rem 0.6rem 1.25rem;
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
     box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.06);
   }
 
-  .brand { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 700; font-size: 0.98rem; letter-spacing: -0.02em; white-space: nowrap; }
+  .brand { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 700; font-size: 1rem; letter-spacing: -0.02em; white-space: nowrap; color: var(--ink); text-decoration: none; }
   .brand-mark { width: 2rem; height: 2rem; flex: 0 0 auto; }
-  .brand-accent { color: var(--accent-sky); }
+  .brand-accent { color: var(--accent-sky-text); }
 
-  .nav-links { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+  .nav-links { display: flex; gap: 0.15rem; flex-wrap: wrap; align-items: center; }
+  .nav-links a { color: var(--muted); font-size: 0.9rem; font-weight: 600; padding: 0.45rem 0.8rem; border-radius: 10px; text-decoration: none; }
+  .nav-links a:hover { background: rgba(241, 245, 249, 0.9); color: var(--ink); }
+  .nav-links a.nav-cta { background: var(--obsidian); color: #fff; padding: 0.5rem 1.1rem; }
+  .nav-links a.nav-cta:hover { background: var(--obsidian-hover); }
 
-  .nav-links a {
-    color: var(--muted);
-    font-size: 0.85rem;
-    font-weight: 600;
-    padding: 0.42rem 0.85rem;
-    border-radius: 999px;
-    text-decoration: none;
+  .hero { text-align: center; max-width: 820px; margin: clamp(2.5rem, 6vw, 4rem) auto 0; padding: 0 1.25rem; }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.82rem; font-weight: 600; color: var(--accent-sky-text);
+    background: var(--accent-sky-bg); border: 1px solid rgba(2, 132, 199, 0.18);
+    padding: 0.35rem 0.85rem; border-radius: 999px; margin-bottom: 1.1rem;
   }
-
-  .nav-links a:hover { background: rgba(241, 245, 249, 0.85); color: var(--ink); }
-
-  .hero { text-align: center; max-width: 740px; margin: 2.75rem auto 2rem; padding: 0 1.25rem; }
 
   .hero h1 {
-    font-size: clamp(2rem, 4vw, 2.75rem);
-    font-weight: 700;
-    letter-spacing: -0.035em;
-    line-height: 1.12;
-    margin: 0 0 0.75rem;
+    font-size: clamp(2.25rem, 5.2vw, 3.75rem);
+    font-weight: 700; letter-spacing: -0.045em; line-height: 1.08;
+    margin: 0 0 1rem; text-wrap: balance;
   }
 
-  .hero p { margin: 0 0 1.5rem; font-size: 1rem; color: #334155; line-height: 1.55; }
+  .hero p {
+    margin: 0 auto 1.75rem; font-size: clamp(1.0625rem, 2vw, 1.2rem);
+    color: var(--secondary); line-height: 1.65; max-width: 640px;
+  }
 
-  .hero-actions { display: flex; gap: 0.65rem; justify-content: center; flex-wrap: wrap; }
+  .hero-actions { display: flex; gap: 0.7rem; justify-content: center; flex-wrap: wrap; }
 
-  main { max-width: 980px; margin: 0 auto 4rem; padding: 0 1.25rem; }
+  .btn-primary {
+    background: var(--obsidian); color: #fff; border: none; border-radius: 12px;
+    padding: 0.85rem 1.6rem; font-size: 1rem; font-weight: 600; letter-spacing: -0.01em;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 0.45rem;
+    text-decoration: none; transition: transform 0.12s ease, background 0.15s ease;
+  }
+  .btn-primary:hover { background: var(--obsidian-hover); transform: translateY(-1px); }
 
-  .card {
-    background: var(--surface);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+  .btn-secondary {
+    background: var(--surface-solid); color: var(--ink); border: 1px solid var(--hairline);
+    border-radius: 12px; padding: 0.85rem 1.5rem; font-size: 1rem; font-weight: 600;
+    cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;
+    transition: background 0.15s ease;
+  }
+  .btn-secondary:hover { background: #f1f5f9; }
+
+  .hero-note { margin-top: 0.9rem; font-size: 0.85rem; color: var(--muted); }
+
+  .trust-strip { display: flex; gap: 0.55rem; justify-content: center; flex-wrap: wrap; margin-top: 1.6rem; }
+  .trust-item {
+    font-size: 0.88rem; font-weight: 600; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--hairline);
+    border-radius: 999px; padding: 0.5rem 1rem;
+    box-shadow: 0 4px 14px -6px rgba(15, 23, 42, 0.08);
+    display: inline-flex; align-items: center; gap: 0.35rem;
+  }
+  .trust-item .tick { color: var(--accent-meadow-text); display: inline-flex; }
+
+  /* Large product preview under the hero */
+  .product-preview {
+    max-width: var(--preview-width); margin: clamp(2.5rem, 5vw, 3.5rem) auto 0;
+    padding: 0.6rem;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 26px;
+    box-shadow: 0 32px 80px -24px rgba(15, 23, 42, 0.20), 0 8px 24px -8px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+  }
+  .product-preview picture, .product-preview img { display: block; width: 100%; }
+  .product-preview img { height: auto; border-radius: 18px; }
+
+  main { max-width: var(--page-width); margin: 0 auto; padding: 0 1.25rem; }
+
+  section.block { margin: clamp(3rem, 6vw, 5rem) 0; }
+  .section-head { text-align: center; max-width: var(--reading-width); margin: 0 auto 2rem; }
+  .section-head h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.035em; line-height: 1.2; margin: 0 0 0.6rem; }
+  .section-head p { color: var(--muted); font-size: 1.05rem; line-height: 1.6; margin: 0; }
+
+  /* Two-level surfaces: panels for key content, light items inside */
+  .panel {
+    background: var(--surface-std, #ffffff);
     border: 1px solid var(--hairline);
-    border-radius: 28px;
-    padding: 2rem;
+    border-radius: var(--card-radius);
+    padding: clamp(1.5rem, 3vw, 2.5rem);
     box-shadow: var(--shadow-soft);
-    margin-bottom: 1.5rem;
   }
 
-  .card h2 { margin: 0 0 0.35rem; font-size: 1.35rem; letter-spacing: -0.02em; }
-  .card > p { color: var(--muted); line-height: 1.6; margin: 0.4rem 0 1rem; }
-
-  .cloud-surface {
-    background:
-      linear-gradient(180deg, rgba(240, 248, 255, 0.72) 0%, rgba(248, 250, 252, 0.94) 100%),
-      url('sky-bg.png') center / cover no-repeat;
-    border: 1px solid var(--hairline);
-    border-radius: 20px;
+  .benefits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1.1rem; }
+  .benefit {
+    background: #fff; border: 1px solid var(--hairline); border-radius: var(--inner-radius);
+    padding: 1.5rem;
   }
-
-  .btn-obsidian {
-    background: var(--obsidian);
-    color: #ffffff;
-    border: none;
-    border-radius: 999px;
-    padding: 0.7rem 1.4rem;
-    font-size: 0.9rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    text-decoration: none;
-    transition: transform 0.12s ease, background 0.15s ease;
+  .benefit-icon {
+    display: inline-grid; place-items: center; width: 42px; height: 42px;
+    border-radius: 12px; margin-bottom: 0.9rem;
+    background: var(--accent-sky-bg); color: var(--accent-sky-text);
   }
+  .benefit h3 { margin: 0 0 0.4rem; font-size: 1.1rem; }
+  .benefit p { margin: 0; color: var(--muted); font-size: 0.975rem; line-height: 1.6; }
 
-  .btn-obsidian:hover { background: var(--obsidian-hover); transform: translateY(-1px); }
-
-  .btn-ghost {
-    background: var(--surface-solid);
-    color: var(--ink);
-    border: 1px solid var(--hairline);
-    border-radius: 999px;
-    padding: 0.7rem 1.4rem;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.1rem; }
+  .step {
+    background: #fff; border: 1px solid var(--hairline); border-radius: var(--inner-radius); padding: 1.5rem;
   }
-
-  .btn-ghost:hover { background: #f1f5f9; }
-
-  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
-
-  .step { padding: 1.25rem; border-radius: 18px; }
   .step .num {
-    display: inline-grid; place-items: center;
-    width: 30px; height: 30px; border-radius: 999px;
-    background: var(--obsidian); color: #fff;
-    font-size: 0.85rem; font-weight: 700; margin-bottom: 0.6rem;
+    display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+    background: var(--obsidian); color: #fff; font-size: 0.9rem; font-weight: 700; margin-bottom: 0.8rem;
   }
-  .step h3 { margin: 0 0 0.3rem; font-size: 0.98rem; }
-  .step p { margin: 0; font-size: 0.88rem; color: var(--muted); line-height: 1.55; }
+  .step h3 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+  .step p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.6; }
 
-  .warning {
-    margin: 1rem 0;
-    padding: 0.85rem 1rem;
-    border: 1px solid #fed7aa;
-    border-radius: 14px;
-    background: var(--accent-citrus-bg);
-    color: #9a3412;
-    font-size: 0.88rem;
-    line-height: 1.6;
+  .tech-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1.1rem; margin-top: 1.5rem; }
+  .tech-item { display: flex; gap: 0.8rem; align-items: flex-start; }
+  .tech-item .ti-icon { flex-shrink: 0; color: var(--accent-sky-text); margin-top: 0.15rem; }
+  .tech-item h3 { margin: 0 0 0.25rem; font-size: 0.98rem; }
+  .tech-item p { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
+
+  /* Interactive comparison */
+  .compare-tabs { display: flex; gap: 0.4rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.4rem; }
+  .compare-tab {
+    border: 1px solid var(--hairline); background: #fff; color: var(--muted);
+    font-size: 0.9rem; font-weight: 600; padding: 0.55rem 1.1rem; border-radius: 10px; cursor: pointer;
+    transition: all 0.15s ease;
   }
-  .warning strong { color: #7c2d12; }
-
-  .download-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
-  .download-meta { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
-
-  form .field { margin-bottom: 0.9rem; }
-  form label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; }
-  form input[type="email"] {
-    width: 100%;
-    padding: 0.7rem 1rem;
-    border: 1px solid var(--hairline);
-    border-radius: 14px;
-    font-size: 0.92rem;
-    background: var(--surface-solid);
-    outline: none;
+  .compare-tab[aria-selected="true"] { background: var(--obsidian); color: #fff; border-color: var(--obsidian); }
+  .compare-output {
+    background: #f8fafc; border: 1px solid var(--hairline); border-radius: var(--inner-radius);
+    padding: 1.25rem 1.5rem; font-size: 1.05rem; line-height: 1.7; min-height: 4rem;
   }
-  form input[type="email"]:focus { border-color: #94a3b8; }
+  .compare-output mark { background: #fde68a; color: #7c2d12; padding: 0.05rem 0.3rem; border-radius: 5px; font-weight: 600; }
+  .compare-caption { margin-top: 0.9rem; font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
 
-  .consent { display: flex; gap: 0.55rem; align-items: flex-start; font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
-  .consent input { margin-top: 0.2rem; width: 16px; height: 16px; accent-color: var(--obsidian); flex-shrink: 0; }
-  .consent a { color: var(--accent-sky); }
+  /* Grouped PII categories */
+  .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1.1rem; }
+  .cat-card { background: #fff; border: 1px solid var(--hairline); border-radius: var(--inner-radius); padding: 1.3rem 1.4rem; }
+  .cat-card h3 { margin: 0 0 0.7rem; font-size: 1rem; color: var(--accent-sky-text); }
+  .cat-card ul { margin: 0; padding: 0; list-style: none; }
+  .cat-card li { font-size: 0.95rem; color: var(--secondary); padding: 0.3rem 0; border-bottom: 1px solid var(--hairline); }
+  .cat-card li:last-child { border-bottom: none; }
 
-  .hp-field { position: absolute; left: -9999px; opacity: 0; height: 0; overflow: hidden; }
-
-  .form-status { min-height: 1.25rem; margin-top: 0.75rem; font-size: 0.85rem; color: var(--muted); }
-  .form-status.error { color: #b91c1c; }
-  .form-status.success { color: var(--accent-meadow); }
-
-  .faq details {
-    border: 1px solid var(--hairline);
-    border-radius: 14px;
-    padding: 0.9rem 1.1rem;
-    margin-bottom: 0.6rem;
-    background: var(--surface-solid);
+  /* Privacy diagram */
+  .diagram {
+    display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+    flex-wrap: wrap; margin: 1.5rem 0 0; padding: 1.5rem;
+    background: #fff; border: 1px solid var(--hairline); border-radius: var(--inner-radius);
   }
-  .faq summary { cursor: pointer; font-weight: 600; font-size: 0.92rem; }
-  .faq details p { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+  .diagram-box {
+    background: #f8fafc; border: 1px solid var(--hairline); border-radius: 12px;
+    padding: 0.85rem 1.1rem; font-size: 0.92rem; font-weight: 600; text-align: center;
+  }
+  .diagram-box small { display: block; font-weight: 500; color: var(--muted); font-size: 0.78rem; margin-top: 0.15rem; }
+  .diagram-node { background: var(--obsidian); color: #fff; border-color: var(--obsidian); }
+  .diagram-arrow { color: var(--muted); font-size: 1.2rem; }
 
-  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 1rem; }
-  .gallery figure { margin: 0; }
-  .gallery a { display: block; border-radius: 16px; overflow: hidden; border: 1px solid var(--hairline); background: var(--surface-solid); }
+  .use-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1rem; }
+  .use-item { background: #fff; border: 1px solid var(--hairline); border-radius: var(--inner-radius); padding: 1.2rem 1.4rem; }
+  .use-item h3 { margin: 0 0 0.3rem; font-size: 1rem; }
+  .use-item p { margin: 0; font-size: 0.92rem; color: var(--muted); line-height: 1.55; }
+
+  /* Pricing / download */
+  .pricing-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1.5rem; }
+  @media (max-width: 760px) { .pricing-grid { grid-template-columns: 1fr; } }
+  .pricing-facts { display: grid; gap: 0.1rem; margin: 1.25rem 0; }
+  .fact { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--hairline); font-size: 0.95rem; }
+  .fact span { color: var(--muted); }
+  .fact strong { color: var(--ink); font-weight: 600; }
+
+  .notice {
+    background: var(--accent-citrus-bg); border: 1px solid #fed7aa; border-radius: var(--inner-radius);
+    padding: 0.95rem 1.1rem; color: var(--accent-citrus-text); font-size: 0.92rem; line-height: 1.6;
+  }
+  .notice strong { color: #7c2d12; }
+
+  .oss-block { background: #fff; border: 1px solid var(--hairline); border-radius: var(--inner-radius); padding: 1.3rem 1.4rem; }
+  .oss-block h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+  .oss-block p { margin: 0 0 0.9rem; font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+  .oss-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .oss-links a {
+    font-size: 0.85rem; font-weight: 600; color: var(--accent-sky-text);
+    border: 1px solid var(--hairline); border-radius: 9px; padding: 0.4rem 0.8rem; text-decoration: none;
+  }
+  .oss-links a:hover { background: #f1f5f9; }
+
+  /* Gallery */
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; }
+  .gallery figure { margin: 0; min-width: 0; }
+  .gallery a { display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--hairline); background: #fff; }
   .gallery picture { display: block; }
   .gallery img { display: block; width: 100%; height: auto; transition: transform 0.2s ease; }
   .gallery a:hover img { transform: scale(1.02); }
-  .gallery figcaption { margin-top: 0.5rem; font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+  .gallery figcaption { margin-top: 0.5rem; font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
 
-  .trust-strip { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
-  .trust-item {
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: var(--ink);
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: 999px;
-    padding: 0.45rem 0.95rem;
-    box-shadow: 0 4px 14px -6px rgba(15, 23, 42, 0.08);
+  /* FAQ */
+  .faq { max-width: 860px; margin: 0 auto; }
+  .faq details { border: 1px solid var(--hairline); border-radius: 14px; padding: 1rem 1.2rem; margin-bottom: 0.6rem; background: #fff; }
+  .faq summary { cursor: pointer; font-weight: 600; font-size: 1rem; }
+  .faq summary:focus-visible { outline: 3px solid #0369a1; outline-offset: 2px; }
+  .faq details p { margin: 0.7rem 0 0; color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
+
+  /* Newsletter */
+  .newsletter { max-width: 640px; margin: 0 auto; }
+  .newsletter form .field { margin-bottom: 0.9rem; }
+  .newsletter label.lbl { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.35rem; }
+  .newsletter input[type="email"] {
+    width: 100%; padding: 0.8rem 1rem; border: 1px solid var(--hairline);
+    border-radius: 12px; font-size: 0.95rem; background: #fff; color: var(--ink);
   }
-  .trust-item .tick { color: var(--accent-meadow); margin-right: 0.3rem; }
-
-  .pii-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0.6rem; margin-top: 1rem; }
-  .pii-item {
-    padding: 0.75rem 0.95rem;
-    border-radius: 14px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    background: var(--surface-solid);
-    border: 1px solid var(--hairline);
-  }
-  .pii-item span { display: block; font-weight: 400; font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; line-height: 1.45; }
-
-  .req-strip { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.75rem 0 1.25rem; }
-  .req-item {
-    font-size: 0.8rem;
-    color: var(--muted);
-    background: rgba(241, 245, 249, 0.85);
-    border: 1px solid var(--hairline);
-    border-radius: 999px;
-    padding: 0.35rem 0.8rem;
-  }
-  .install-notes { margin: 1.25rem 0 0; padding-left: 1.2rem; color: var(--muted); font-size: 0.86rem; line-height: 1.7; }
-  .install-notes li + li { margin-top: 0.4rem; }
-  .install-notes strong { color: var(--ink); }
-
-  .step .shot { display: block; margin: 0.55rem 0 0.6rem; border-radius: 12px; overflow: hidden; border: 1px solid var(--hairline); }
-  .step .shot img { display: block; width: 100%; height: auto; }
-  .console-figure { margin: 1.25rem 0 0; }
-  .console-figure a { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--hairline); background: #0d1117; }
-  .console-figure img { display: block; width: 100%; height: auto; }
-  .console-figure figcaption { margin-top: 0.5rem; font-size: 0.82rem; color: var(--muted); }
-
-  code {
-    background: rgba(241, 245, 249, 0.9);
-    border: 1px solid var(--hairline);
-    border-radius: 6px;
-    padding: 0.05rem 0.35rem;
-    font-size: 0.85em;
-  }
+  .newsletter input[type="email"]:focus-visible { outline: 3px solid #0369a1; outline-offset: 2px; border-color: #0369a1; }
+  .consent { display: flex; gap: 0.55rem; align-items: flex-start; font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+  .consent input { margin-top: 0.2rem; width: 17px; height: 17px; accent-color: var(--obsidian); flex-shrink: 0; }
+  .consent a { color: var(--accent-sky-text); }
+  .hp-field { position: absolute; left: -9999px; opacity: 0; height: 0; overflow: hidden; }
+  .form-status { min-height: 1.25rem; margin-top: 0.75rem; font-size: 0.88rem; color: var(--muted); }
+  .form-status.error { color: #b91c1c; }
+  .form-status.success { color: var(--accent-meadow-text); }
 
   footer {
-    max-width: 980px;
-    margin: 0 auto 2.5rem;
-    padding: 1.5rem 1.25rem 0;
+    max-width: var(--page-width); margin: 0 auto 2.5rem; padding: 1.75rem 1.25rem 0;
     border-top: 1px solid var(--hairline);
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-    font-size: 0.82rem;
-    color: var(--muted);
+    display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    font-size: 0.85rem; color: var(--muted);
   }
   footer a { color: var(--muted); }
   footer a:hover { color: var(--ink); }
 
+  code { background: rgba(241, 245, 249, 0.9); border: 1px solid var(--hairline); border-radius: 6px; padding: 0.05rem 0.35rem; font-size: 0.85em; overflow-wrap: anywhere; }
+  img { max-width: 100%; }
+  figure, .step, .benefit, .cat-card, .use-item { min-width: 0; }
+  footer a, .download-meta { overflow-wrap: anywhere; }
+
   @media (max-width: 640px) {
-    nav { border-radius: 24px; padding: 0.65rem; flex-wrap: wrap; }
-    .brand { width: 100%; justify-content: center; text-align: center; }
+    nav { border-radius: 16px; padding: 0.7rem; flex-wrap: wrap; }
+    .brand { width: 100%; justify-content: center; }
     .nav-links { width: 100%; justify-content: center; }
-    .card { padding: 1.25rem; border-radius: 20px; }
-    .hero { margin: 1.75rem auto 1.5rem; }
+    body { background-attachment: scroll; }
   }
+  @media (max-width: 768px) { body { background-attachment: scroll; } }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
@@ -352,331 +352,406 @@
 
   <div class="nav-wrap">
     <nav aria-label="Glavna navigacija">
-      <div class="brand"><img class="brand-mark" src="logo.svg" alt="" width="32" height="32"><span>Cirrus <span class="brand-accent">Redact</span></span></div>
+      <a class="brand" href="/" aria-label="Cirrus Redact – domov">
+        <img class="brand-mark" src="logo.svg" alt="" width="32" height="32">
+        <span>Cirrus <span class="brand-accent">Redact</span></span>
+      </a>
       <div class="nav-links">
-        <a href="#prenos">Prenos</a>
-        <a href="#namestitev">Namestitev</a>
-        <a href="#podatki">Kaj zazna</a>
-        <a href="#posnetki">Posnetki</a>
-        <a href="#novice">Novice</a>
+        <a href="#kako-deluje">Kako deluje</a>
+        <a href="#zasebnost">Zasebnost</a>
+        <a href="#cena">Cena</a>
         <a href="#vprasanja">Pogosta vprašanja</a>
+        <a class="nav-cta" href="#prenos">Prenos &darr;</a>
       </div>
     </nav>
   </div>
 
-  <section class="hero" aria-labelledby="heroTitle">
-    <h1 id="heroTitle">Trajna anonimizacija osebnih podatkov v slovenskih PDF dokumentih — lokalno, na vaši napravi.</h1>
-    <p>Cirrus Redact zazna in trajno odstrani ali psevdonimizira osebne podatke — EMŠO, davčno številko, IBAN,
-       telefonske številke, e-pošto, imena, naslove in druge — v PDF dokumentih in besedilu.
-       Vse se obdela lokalno: brez oblaka in brez prenosa datotek.</p>
-    <div class="hero-actions">
-          <a class="btn-obsidian" href="#prenos">Namesti iz Microsoft Store &darr;</a>
-          <a class="btn-ghost" href="#novice">Prijavi se na novice</a>
-        </div>
-    <div class="trust-strip" role="group" aria-label="Ključne prednosti">
-      <span class="trust-item"><span class="tick" aria-hidden="true">&#10003;</span>100 % lokalno — brez oblaka</span>
-      <span class="trust-item"><span class="tick" aria-hidden="true">&#10003;</span>Dokumenti ne zapustijo računalnika</span>
-      <span class="trust-item"><span class="tick" aria-hidden="true">&#10003;</span>Deluje brez interneta</span>
-      <span class="trust-item"><span class="tick" aria-hidden="true">&#10003;</span>Slovenski model: EMŠO, davčna, IBAN</span>
-    </div>
-  </section>
-
   <main id="main-content">
-    <section class="card" aria-labelledby="kakoTitle">
-      <h2 id="kakoTitle">Kako deluje</h2>
+    <section class="hero" aria-labelledby="heroTitle">
+      <span class="eyebrow">Zasnovano za slovenski jezik</span>
+      <h1 id="heroTitle">Anonimizacija dokumentov.<br>Brez oblaka.</h1>
+      <p>Zaznajte in odstranite osebne podatke iz slovenskih dokumentov PDF in besedila ali jih nadomestite s psevdonimi. Obdelava poteka na vašem računalniku.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#prenos">Obvestilo o izidu &darr;</a>
+        <a class="btn-secondary" href="#posnetki">Oglejte si delovanje</a>
+      </div>
+      <p class="hero-note">Aplikacija za Windows · v pripravi za Microsoft Store</p>
+      <div class="trust-strip" role="group" aria-label="Ključne prednosti">
+        <span class="trust-item"><span class="tick" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Lokalna obdelava</span>
+        <span class="trust-item"><span class="tick" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Slovenski jezikovni model</span>
+        <span class="trust-item"><span class="tick" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Odprta izvorna koda</span>
+      </div>
+    </section>
+
+    <figure class="product-preview">
+      <picture>
+        <source srcset="screenshots/2-analiza-entitete.webp" type="image/webp">
+        <img src="screenshots/2-analiza-entitete.png" width="1280" height="900" fetchpriority="high" decoding="async"
+             alt="Pregled zaznanih osebnih podatkov v aplikaciji Cirrus Redact pred obdelavo">
+      </picture>
+    </figure>
+
+    <section class="block" aria-labelledby="zakajTitle">
+      <div class="section-head">
+        <h2 id="zakajTitle">Zakaj Cirrus Redact</h2>
+        <p>Tri stvari, ki ločijo Cirrus Redact od oblačnih orodij za anonimizacijo.</p>
+      </div>
+      <div class="benefits">
+        <div class="benefit">
+          <span class="benefit-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <h3>Lokalna obdelava</h3>
+          <p>Jezikovni model in prepoznavanje besedila se izvajata na vašem računalniku. Vsebina dokumentov se za analizo ne pošilja v oblak.</p>
+        </div>
+        <div class="benefit">
+          <span class="benefit-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span>
+          <h3>Odprta izvorna koda</h3>
+          <p>Delovanje programske opreme lahko preverite v javno dostopni izvorni kodi pod licenco AGPL-3.0.</p>
+        </div>
+        <div class="benefit">
+          <span class="benefit-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></svg></span>
+          <h3>Nadzor nad rezultatom</h3>
+          <p>Pri dokumentih PDF lahko pred obdelavo pregledate zaznane podatke, prilagodite izbor in preverite rezultat.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="kako-deluje" aria-labelledby="kakoTitle">
+      <div class="section-head">
+        <h2 id="kakoTitle">Kako deluje</h2>
+        <p>Od dokumenta do obdelane datoteke v treh korakih.</p>
+      </div>
       <div class="steps">
-        <div class="step cloud-surface">
+        <div class="step">
           <span class="num" aria-hidden="true">1</span>
-          <h3>Dodajte vsebino</h3>
-          <p>Namestite iz Microsoft Store in zaženite Cirrus Redact. Izberite PDF datoteke ali prilepite besedilo. Prvi zagon naloži model (1–3 minute).</p>
+          <h3>Dodajte dokument</h3>
+          <p>Izberite do pet dokumentov PDF ali prilepite besedilo. Pri skeniranih dokumentih lahko aplikacija uporabi optično prepoznavanje besedila (OCR).</p>
         </div>
-        <div class="step cloud-surface">
+        <div class="step">
           <span class="num" aria-hidden="true">2</span>
-          <h3>Izberite način</h3>
-          <p>Izberite <strong>anonimizacijo</strong> (trajna odstranitev) ali <strong>psevdonimizacijo</strong> (zamenjava z oznakami). Občutljivost zaznavanja prilagodite v naprednih nastavitvah.</p>
+          <h3>Preglejte zaznane podatke</h3>
+          <p>Pri dokumentih PDF lahko pred obdelavo pregledate zaznane podatke in določite, katere želite odstraniti ali nadomestiti. Pri besedilu se izbrana obdelava izvede neposredno.</p>
         </div>
-        <div class="step cloud-surface">
+        <div class="step">
           <span class="num" aria-hidden="true">3</span>
-          <h3>Preverite in shranite</h3>
-          <p>Preglejte zaznane podatke (ali obdelano besedilo), potrdite in prenesite obdelan PDF (ali ZIP za več datotek).</p>
+          <h3>Preverite rezultat</h3>
+          <p>Preglejte obdelano vsebino in jo shranite. Pred posredovanjem dokument vedno preverite tudi ročno.</p>
         </div>
       </div>
 
-      <h3 style="margin:1.75rem 0 0.35rem; font-size:1.05rem;">Kako poteka obdelava pod pokrovom</h3>
-      <p>Aplikacija združuje več metod zaznavanja, da ujame čim več osebnih podatkov — odločitev o obdelavi
-         pa vedno ostane pri vas.</p>
-      <div class="steps">
-        <div class="step cloud-surface">
-          <h3>Hibridno zaznavanje</h3>
-          <p>Kombinacija slovenskega jezikovnega modela in pravil za slovenske identifikatorje
-             (EMŠO, davčna številka, IBAN, registrska tablica, telefon, naslov) zazna osebne podatke
-             v besedilu. <strong>Občutljivost zaznavanja</strong> lahko prilagodite sami pod »Napredne nastavitve«.</p>
+      <div class="tech-row">
+        <div class="tech-item">
+          <span class="ti-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M9 13a4.5 4.5 0 0 0 3-4"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M15 13a3 3 0 0 0-3 3"/></svg></span>
+          <div><h3>Slovenski jezikovni model</h3><p>Prepoznavanje osebnih podatkov s pomočjo konteksta.</p></div>
         </div>
-        <div class="step cloud-surface">
-          <h3>OCR za skenirane dokumente</h3>
-          <p>Če stran PDF-ja nima tekstovnega sloja (sken), se samodejno vklopi <strong>OCR
-             s slovenskim jezikom</strong>, da se podatki zaznajo tudi na slikah strani.</p>
+        <div class="tech-item">
+          <span class="ti-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg></span>
+          <div><h3>Pravila za identifikatorje</h3><p>Dodatno zaznavanje strukturiranih podatkov, kot so EMŠO, davčne številke in IBAN.</p></div>
         </div>
-        <div class="step cloud-surface">
-          <h3>Dva načina obdelave</h3>
-          <p><strong>Anonimizacija</strong> podatke fizično odstrani iz strukture PDF-ja.
-             <strong>Psevdonimizacija</strong> jih nadomesti z oznakami (npr. <code>[OSEBA_1]</code>)
-             in ustvari <strong>ključ za obnovitev</strong> (nešifriran JSON) — hranite ga ločeno od
-             dokumenta in zaščitite pred nepooblaščenim dostopom.</p>
+        <div class="tech-item">
+          <span class="ti-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h8"/><path d="M7 12h10"/><path d="M7 16h6"/></svg></span>
+          <div><h3>Optično prepoznavanje</h3><p>Pomoč pri obdelavi skeniranih dokumentov PDF s slovenskim jezikom.</p></div>
         </div>
-        <div class="step cloud-surface">
-          <h3>Ročni pregled odloča</h3>
-          <p>Pred obdelavo pregledate seznam zaznanih podatkov in odkljukate lažne pozitivne.
-             Model in OCR lahko kaj <strong>izpustita</strong> — zato po obdelavi vedno ročno preverite
-             celoten dokument, vključno z metapodatki in priponkami.</p>
+      </div>
+      <p style="text-align:center; margin:1.5rem auto 0; max-width:640px; font-size:0.9rem; color:var(--muted); line-height:1.6;">
+        Samodejno zaznavanje lahko posamezne podatke izpusti. Končna presoja ostaja pri uporabniku.
+      </p>
+    </section>
+
+    <section class="block" aria-labelledby="primerTitle">
+      <div class="section-head">
+        <h2 id="primerTitle">Dva načina zaščite podatkov</h2>
+        <p>Razlika med anonimizacijo in psevdonimizacijo na konkretnem primeru.</p>
+      </div>
+      <div class="panel">
+        <div class="compare-tabs" role="tablist" aria-label="Prikaz rezultata">
+          <button class="compare-tab" role="tab" aria-selected="false" aria-controls="cmpOut" data-state="original">Izvirnik</button>
+          <button class="compare-tab" role="tab" aria-selected="true" aria-controls="cmpOut" data-state="anon">Anonimizacija</button>
+          <button class="compare-tab" role="tab" aria-selected="false" aria-controls="cmpOut" data-state="pseudo">Psevdonimizacija</button>
         </div>
+        <p class="compare-output" id="cmpOut" role="tabpanel" aria-live="polite"></p>
+        <p class="compare-caption" id="cmpCap"></p>
+        <p style="margin:1rem 0 0; font-size:0.9rem; color:var(--muted); line-height:1.6;">
+          <strong>Pomembno:</strong> odstranitev zaznanih podatkov sama po sebi še ne zagotavlja anonimnosti dokumenta. Psevdonimizirani podatki praviloma ostajajo osebni podatki.
+        </p>
       </div>
     </section>
 
-    <section class="card" id="podatki" aria-labelledby="podatkiTitle">
-      <h2 id="podatkiTitle">Katere osebne podatke zazna Cirrus Redact?</h2>
-      <p>Kombinacija slovenskega jezikovnega modela, pravil za slovenske identifikatorje in OCR za skenirane dokumente.
-         Zaznane podatke pred obdelavo vedno ročno pregledaš — dodati je mogoče tudi lastne besede.</p>
-      <div class="pii-grid">
-        <div class="pii-item">Ime in priimek<span>osebe v dokumentu (tudi delna imena)</span></div>
-        <div class="pii-item">EMŠO<span>enotna matična številka občana</span></div>
-        <div class="pii-item">Davčna številka<span>slovenski davčni identifikator</span></div>
-        <div class="pii-item">IBAN / TRR<span>številka transakcijskega računa</span></div>
-        <div class="pii-item">Telefonska številka<span>mobilne in stacionarne številke</span></div>
-        <div class="pii-item">E-poštni naslov<span>naslovi v besedilu dokumentov</span></div>
-        <div class="pii-item">Naslov<span>ulica in hišna številka</span></div>
-        <div class="pii-item">Kraj in poštna številka<span>naselje in pošta</span></div>
-        <div class="pii-item">Datum rojstva<span>datumi v slovenskih zapisih</span></div>
-        <div class="pii-item">Registrska tablica<span>slovenske registracijske oznake</span></div>
-        <div class="pii-item">Organizacija<span>imena podjetij in ustanov</span></div>
-        <div class="pii-item">Lastne besede<span>ročno dodaš poljuben podatek (npr. interno šifro)</span></div>
+    <section class="block" aria-labelledby="kajTitle">
+      <div class="section-head">
+        <h2 id="kajTitle">Kaj lahko zazna?</h2>
+        <p>Cirrus Redact združuje slovenski jezikovni model in pravila za prepoznavanje strukturiranih podatkov. Uspešnost zaznavanja je odvisna od vsebine, kakovosti dokumenta in nastavitev.</p>
       </div>
-      <p style="margin-top:1rem;">Pri skeniranih PDF-jih (brez tekstovnega sloja) se vklopi <strong>OCR s slovenskim jezikom</strong>,
-         da se podatki zaznajo tudi na slikah strani.</p>
+      <div class="cat-grid">
+        <div class="cat-card">
+          <h3>Osebni podatki</h3>
+          <ul>
+            <li>Imena in priimki</li>
+            <li>Naslovi</li>
+            <li>E-poštni naslovi</li>
+            <li>Telefonske številke</li>
+            <li>Datumi rojstva</li>
+            <li>Kraji in poštne številke</li>
+          </ul>
+        </div>
+        <div class="cat-card">
+          <h3>Identifikacijski in finančni podatki</h3>
+          <ul>
+            <li>EMŠO</li>
+            <li>Davčne številke</li>
+            <li>IBAN oziroma TRR</li>
+          </ul>
+        </div>
+        <div class="cat-card">
+          <h3>Drugi podatki in izrazi</h3>
+          <ul>
+            <li>Registrske oznake vozil</li>
+            <li>Organizacije</li>
+            <li>Lastni izrazi (ročno dodani)</li>
+          </ul>
+        </div>
+      </div>
+      <p style="text-align:center; margin-top:1.25rem; font-size:0.9rem; color:var(--muted);">
+        Pri skeniranih dokumentih PDF se samodejno vklopi OCR s slovenskim jezikom.
+      </p>
     </section>
 
-    <section class="card" id="posnetki" aria-labelledby="posnetkiTitle">
-      <h2 id="posnetkiTitle">Posnetki delovanja</h2>
-      <p>Dejanski posnetki aplikacije med obdelavo testnih dokumentov (vsi podatki na posnetkih so izmišljeni).</p>
+    <section class="block" id="zasebnost" aria-labelledby="zasebTitle">
+      <div class="section-head">
+        <h2 id="zasebTitle">Vaši dokumenti ostanejo pod vašim nadzorom</h2>
+        <p>Cirrus Redact je zasnovan za lokalno obdelavo dokumentov, brez nalaganja vsebine v oblačno storitev za analizo.</p>
+      </div>
+      <div class="diagram" role="img" aria-label="Diagram: dokument se obdela z lokalnim modelom in OCR na vašem računalniku, rezultat ostane na napravi">
+        <div class="diagram-box">Dokument<small>PDF ali besedilo</small></div>
+        <span class="diagram-arrow" aria-hidden="true">&rarr;</span>
+        <div class="diagram-box diagram-node">Lokalna analiza<small>model + OCR na vaši napravi</small></div>
+        <span class="diagram-arrow" aria-hidden="true">&rarr;</span>
+        <div class="diagram-box">Obdelan dokument<small>ostane na napravi</small></div>
+      </div>
+      <p style="text-align:center; margin:1.25rem auto 0; max-width:680px; font-size:0.9rem; color:var(--muted); line-height:1.65;">
+        Za namestitev, posodobitve in morebitno preverjanje naročnine je lahko potrebna internetna povezava. Vsebina dokumentov se za analizo ne pošilja na zunanje strežnike.
+      </p>
+    </section>
+
+    <section class="block" aria-labelledby="komuTitle">
+      <div class="section-head">
+        <h2 id="komuTitle">Za delo z občutljivimi dokumenti</h2>
+        <p>Namenjeno poklicem, ki redno ravnajo z osebnimi podatki.</p>
+      </div>
+      <div class="use-grid">
+        <div class="use-item"><h3>Odvetništvo</h3><p>Priprava pogodb, vlog in drugih dokumentov za posredovanje.</p></div>
+        <div class="use-item"><h3>Računovodstvo</h3><p>Odstranjevanje osebnih in finančnih identifikatorjev iz dokumentacije.</p></div>
+        <div class="use-item"><h3>Kadrovske službe</h3><p>Priprava življenjepisov, pogodb in internih dokumentov za pregled.</p></div>
+        <div class="use-item"><h3>Javna uprava</h3><p>Pomoč pri pripravi dokumentov za objavo ali posredovanje.</p></div>
+        <div class="use-item"><h3>Raziskovanje</h3><p>Psevdonimizacija besedil za nadaljnjo analizo.</p></div>
+        <div class="use-item"><h3>Podjetja</h3><p>Priprava dokumentacije za zunanje izvajalce in poslovne partnerje.</p></div>
+      </div>
+    </section>
+
+    <section class="block" id="posnetki" aria-labelledby="posnetkiTitle">
+      <div class="section-head">
+        <h2 id="posnetkiTitle">Aplikacija v praksi</h2>
+        <p>Dejanski posnetki aplikacije med obdelavo testnih dokumentov (vsi podatki so izmišljeni).</p>
+      </div>
       <div class="gallery">
         <figure>
           <a href="screenshots/1-izbira-datotek.png" target="_blank" rel="noopener">
-            <picture>
-              <source srcset="screenshots/1-izbira-datotek.webp" type="image/webp">
-              <img src="screenshots/1-izbira-datotek.png" alt="Izbira dveh PDF datotek: povzetek velikosti, statusni znački in gumb Analiziraj PDF-je" loading="lazy">
-            </picture>
+            <picture><source srcset="screenshots/1-izbira-datotek.webp" type="image/webp">
+            <img src="screenshots/1-izbira-datotek.png" width="1280" height="900" loading="lazy" alt="Izbira dokumentov PDF z možnostjo paketne obdelave"></picture>
           </a>
-          <figcaption>1. Izbira ene ali več PDF datotek — povzetek velikosti in status vsake datoteke.</figcaption>
+          <figcaption>1. Izbira enega ali več dokumentov PDF.</figcaption>
         </figure>
         <figure>
           <a href="screenshots/2-analiza-entitete.png" target="_blank" rel="noopener">
-            <picture>
-              <source srcset="screenshots/2-analiza-entitete.webp" type="image/webp">
-              <img src="screenshots/2-analiza-entitete.png" alt="Seznam zaznanih osebnih podatkov po analizi: telefon, IBAN, naslov, e-pošta, EMŠO, datum rojstva, osebe — z možnostjo ročnega izbora" loading="lazy">
-            </picture>
+            <picture><source srcset="screenshots/2-analiza-entitete.webp" type="image/webp">
+            <img src="screenshots/2-analiza-entitete.png" width="1280" height="900" loading="lazy" alt="Seznam zaznanih osebnih podatkov z ročnim izborom pred obdelavo"></picture>
           </a>
-          <figcaption>2. Analiza: seznam zaznanih osebnih podatkov z ročnim izborom pred obdelavo.</figcaption>
+          <figcaption>2. Pregled zaznanih podatkov z ročnim izborom.</figcaption>
         </figure>
         <figure>
           <a href="screenshots/3-rezultat-predogled.png" target="_blank" rel="noopener">
-            <picture>
-              <source srcset="screenshots/3-rezultat-predogled.webp" type="image/webp">
-              <img src="screenshots/3-rezultat-predogled.png" alt="Rezultat obdelave: predogled anonimiziranega PDF-ja, gumb za prenos in opomba o ročnem pregledu" loading="lazy">
-            </picture>
+            <picture><source srcset="screenshots/3-rezultat-predogled.webp" type="image/webp">
+            <img src="screenshots/3-rezultat-predogled.png" width="1150" height="790" loading="lazy" alt="Predogled obdelanega PDF-ja in prenos rezultata"></picture>
           </a>
-          <figcaption>3. Rezultat: predogled obdelanega PDF-ja, prenos in opomba o ročnem pregledu.</figcaption>
+          <figcaption>3. Predogled obdelanega dokumenta in prenos.</figcaption>
         </figure>
         <figure>
           <a href="screenshots/4-besedilo-rezultat.png" target="_blank" rel="noopener">
-            <picture>
-              <source srcset="screenshots/4-besedilo-rezultat.webp" type="image/webp">
-              <img src="screenshots/4-besedilo-rezultat.png" alt="Zavihek Besedilo: anonimiziran izhod z oznakami in seznam zaznanih entitet" loading="lazy">
-            </picture>
+            <picture><source srcset="screenshots/4-besedilo-rezultat.webp" type="image/webp">
+            <img src="screenshots/4-besedilo-rezultat.png" width="1280" height="900" loading="lazy" alt="Obdelava besedila z anonimiziranim izhodom in seznamom entitet"></picture>
           </a>
-          <figcaption>4. Obdelava besedila: anonimiziran izhod in seznam zaznanih entitet.</figcaption>
+          <figcaption>4. Obdelava besedila z anonimiziranim izhodom.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="card" id="prenos" aria-labelledby="prenosTitle">
-          <h2 id="prenosTitle">Prenos in namestitev</h2>
-          <p>Aplikacija je na voljo <strong>v Microsoft Store</strong> kot izvorna Windows aplikacija. Deluje brez
-                   interneta; model in OCR sta vključena v namestitev. Začnete z <strong>brezplačnim preskusnim obdobjem</strong>,
-                   nato sledi mesečna naročnina — vse licenciranje upravlja Microsoft Store.</p>
-          <div class="warning">
-            <strong>Licenca:</strong> Cirrus Redact se distribuira pod licenco <strong>AGPL-3.0</strong> z dovoljeno
-            komercialno uporabo. Izvorna koda je dostopna v <a href="https://github.com/florijan12/cirrusredact">javnem repozitoriju</a>;
-            glejte <a href="THIRD_PARTY_NOTICES.md">obvestila tretjih oseb</a> in <a href="DEPENDENCY_LICENSES.md">dokumentacijo odvisnosti</a>.
+    <section class="block" id="cena" aria-labelledby="cenaTitle">
+      <div class="section-head">
+        <h2 id="cenaTitle">Cena in prenos</h2>
+        <p>Cirrus Redact za Windows — v pripravi za Microsoft Store.</p>
+      </div>
+      <div class="panel">
+        <div class="pricing-grid">
+          <div>
+            <div class="notice">
+              <strong>Aplikacija še ni objavljena v Microsoft Store.</strong>
+              Trenutno pripravljamo distribucijo. Prijavite se na obvestilo o izidu spodaj — ob objavi vas obvestimo s povezavo do trgovine in pogoji.
+            </div>
+            <div class="pricing-facts">
+              <div class="fact"><span>Platforma</span><strong>Windows 10/11 (x64)</strong></div>
+              <div class="fact"><span>Namestitev</span><strong>Microsoft Store (MSIX)</strong></div>
+              <div class="fact"><span>Plačevanje</span><strong>Microsoft Store</strong></div>
+              <div class="fact"><span>Izvorna koda</span><strong>AGPL-3.0</strong></div>
+            </div>
+            <p id="prenos" style="margin:0.5rem 0 0; font-size:0.85rem; color:var(--muted); line-height:1.6;">
+              Za namestitev, posodobitve in morebitno preverjanje naročnine je lahko potrebna internetna povezava.
+            </p>
           </div>
-          <div class="download-row">
-            <!-- Primarni prenos: Microsoft Store (MSIX). Store upravlja licenciranje + naročnino.
-                 Prijavite aktualni paket CirrusRedactApp (MSIX) v Partner Center; po objavi vnesite
-                 dejanski Store URL v spodnji gumb. Trenutna različica: 0.1.0.7. -->
-            <a class="btn-obsidian" href="https://www.microsoft.com/store/apps" target="_blank" rel="noopener">Namesti iz Microsoft Store &darr;</a>
-            <a class="btn-ghost" href="https://github.com/florijan12/cirrusredact/releases" target="_blank" rel="noopener">Zgodovina sprememb &nearr;</a>
-            <div class="download-meta">
-              Windows 10/11 (x64) · izvorna namestitev pogonske aplikacije (MSIX) · brez nameščanja Pythona<br>
-              Po namestitvi: zaženite <strong>Cirrus Redact</strong> iz menija Start.
-            </div>
-          </div>
-          <p style="margin:0.5rem 0 0; font-size:0.82rem; color:var(--muted);">
-            Predogledna/prenosna različica: <a href="/CirrusRedact.rar" download>CirrusRedact.rar</a>
-            (RAR5, ~1,31 GiB) — razpakirajte in zaženite <code>python.exe _internal\native_launcher.py</code>.
-          </p>
-        </section>
-
-    <section class="card" id="namestitev" aria-labelledby="namestitevTitle">
-          <h2 id="namestitevTitle">Namestitev (Windows)</h2>
-          <p>Aplikacija se namesti prek <strong>Microsoft Store</strong> kot izvorna Windows aplikacija (MSIX).</p>
-          <div class="req-strip" role="group" aria-label="Sistemske zahteve">
-            <span class="req-item">Windows 10/11 (x64)</span>
-            <span class="req-item">~2,5 GB prostega prostora na disku</span>
-            <span class="req-item">8 GB RAM priporočeno</span>
-            <span class="req-item">Internet potreben samo za namestitev</span>
-          </div>
-          <div class="steps">
-            <div class="step cloud-surface">
-              <span class="num" aria-hidden="true">1</span>
-              <h3>Odprite Microsoft Store</h3>
-              <p>Kliknite gumb <strong>Namesti iz Microsoft Store</strong> na tej strani (ali poiščite
-                 <strong>Cirrus Redact</strong> v Microsoft Store).</p>
-            </div>
-            <div class="step cloud-surface">
-              <span class="num" aria-hidden="true">2</span>
-              <h3>Namestite</h3>
-              <p>Kliknite <strong>Namesti</strong> ali <strong>Brezplačni preizkus</strong>. Store poskrbi za
-                           prenos, digitalni podpis in namestitev na vaš račun; po preskusnem obdobju se aktivira mesečna naročnina.</p>
-            </div>
-            <div class="step cloud-surface">
-              <span class="num" aria-hidden="true">3</span>
-              <h3>Zaženite iz menija Start</h3>
-              <p>Po namestitvi poiščite <strong>Cirrus Redact</strong> v meniju Start in ga zaženite.
-                 Odpre se izvorno okno aplikacije.</p>
-            </div>
-            <div class="step cloud-surface">
-              <span class="num" aria-hidden="true">4</span>
-              <h3>Prvi zagon</h3>
-              <p>Ob prvem zagonu se model nalaga 1–3 minute. Nato lahko izberete PDF-je ali besedilo in začnete.</p>
-            </div>
-            <div class="step cloud-surface">
-              <span class="num" aria-hidden="true">5</span>
-              <h3>Uporaba in posodobitve</h3>
-              <p>Vse obdelave potekajo lokalno — brez oblaka. Posodobitve dostavljata Microsoft Store in Microsoft.</p>
+          <div>
+            <div class="oss-block">
+              <h3>Odprtokodna in pregledna programska oprema</h3>
+              <p>Izvorna koda Cirrus Redact je javno dostopna pod licenco GNU AGPLv3. Pogoji morebitne plačljive distribucije prek Microsoft Store bodo objavljeni ob izidu.</p>
+              <div class="oss-links">
+                <a href="https://github.com/florijan12/cirrusredact" target="_blank" rel="noopener">Izvorna koda &nearr;</a>
+                <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">Licenca AGPLv3 &nearr;</a>
+                <a href="THIRD_PARTY_NOTICES.md">Obvestila tretjih oseb</a>
+              </div>
             </div>
           </div>
-          <ul class="install-notes">
-            <li><strong>Naročnina:</strong> naročnino in licenciranje upravlja <strong>Microsoft Store</strong>.
-                Po izteku naročnine aplikacijo preprosto obnovite prek Store.</li>
-            <li><strong>Po namestitvi internet ni potreben</strong> — model, OCR in vse obdelave potekajo lokalno na vaši napravi.</li>
-            <li><strong>Odstranitev:</strong> v Windowsu odprite Nastavitve → Aplikacije → Cirrus Redact → Odstrani.</li>
-          </ul>
-        </section>
-
-    <section class="card" id="novice" aria-labelledby="noviceTitle">
-      <h2 id="noviceTitle">Prijava na e-novice</h2>
-      <p>Ostavite e-pošto in obvestili vas bomo o novostih aplikacije.
-               Brez vsiljevanja: odjava z enim klikom v vsakem sporočilu.</p>
-
-      <!-- Obrazec pošilja na POST /api/subscribe (Worker + D1, glej worker.js v korenu projekta).
-           Strežnik sam validira e-pošto in soglasje. Ob prihodnji domeni dodaj double opt-in
-           (potrditveno e-pošto) in Turnstile za dodatno zaščito proti spamom. -->
-      <form id="signupForm" action="/api/subscribe" method="post" novalidate>
-        <div class="field">
-          <label for="email">E-pošta *</label>
-          <input type="email" id="email" name="email" required autocomplete="email" placeholder="ime@primer.si" aria-describedby="formStatus">
         </div>
-
-        <div class="field">
-          <label class="consent" for="consent">
-            <input type="checkbox" id="consent" name="consent" value="yes" required aria-describedby="formStatus">
-            <span>Strinjam se, da mi na ta naslov pošiljate obvestila o novostih aplikacije Cirrus Redact.
-                          Privolitev lahko kadar koli prekličem.
-                          Več v <a href="politika-zasebnosti.html">politiki zasebnosti</a>. *</span>
-          </label>
-        </div>
-
-        <!-- Honeypot proti spamom (nevidno polje za ljudi) -->
-        <div class="hp-field" aria-hidden="true">
-          <label for="website">Spletna stran</label>
-          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-        </div>
-
-        <button type="submit" class="btn-obsidian">Prijavi me na novice</button>
-        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-      </form>
+      </div>
     </section>
 
-    <section class="card faq" id="vprasanja" aria-labelledby="faqTitle">
-      <h2 id="faqTitle">Pogosta vprašanja</h2>
+    <section class="block" aria-labelledby="faqTitle">
+      <div class="section-head">
+        <h2 id="faqTitle">Pogosta vprašanja</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Ali aplikacija pošilja moje dokumente v oblak?</summary>
+          <p>Ne. Analiza, anonimizacija in psevdonimizacija se izvedejo lokalno na vaši napravi. Vsebina dokumentov se za analizo ne pošilja na zunanje strežnike.</p>
+        </details>
+        <details>
+          <summary>Ali lahko aplikacijo uporabljam brez internetne povezave?</summary>
+          <p>Obdelava dokumentov poteka lokalno in ne potrebuje interneta. Za namestitev, posodobitve in morebitno preverjanje naročnine je lahko internetna povezava potrebna.</p>
+        </details>
+        <details>
+          <summary>Katere vrste dokumentov podpira?</summary>
+          <p>Dokumente PDF in navadno besedilo. Pri dokumentih PDF lahko izberete do pet datotek hkrati (največ 10 MiB na datoteko in 50 MiB skupaj).</p>
+        </details>
+        <details>
+          <summary>Ali deluje tudi s skeniranimi dokumenti?</summary>
+          <p>Da. Če stran PDF-ja nima besedilne plasti, se samodejno vklopi OCR s slovenskim jezikom, da se podatki zaznajo tudi na slikah strani.</p>
+        </details>
+        <details>
+          <summary>Kakšna je razlika med anonimizacijo in psevdonimizacijo?</summary>
+          <p>Anonimizacija izbrane podatke odstrani, psevdonimizacija pa jih nadomesti z oznakami in ustvari ključ za obnovitev. Psevdonimizirani podatki praviloma ostajajo osebni podatki.</p>
+        </details>
+        <details>
+          <summary>Ali lahko aplikacija spregleda osebne podatke?</summary>
+          <p>Da. Samodejno zaznavanje ni nezmotljivo. Tudi če aplikacija ne zazna osebnih podatkov, to ne pomeni, da jih dokument ne vsebuje. Pred posredovanjem preverite besedilo, slike, komentarje, priponke in metapodatke.</p>
+        </details>
+        <details>
+          <summary>Kako varno shranim ključ za obnovitev?</summary>
+          <p>Ključ za obnovitev je nešifrirana datoteka JSON z izvirnimi podatki. Hranite ga ločeno od psevdonimiziranega dokumenta in ga ne posredujte nepooblaščenim osebam. Pri paketni obdelavi so ključi v ločeni mapi <code>kljuci/</code> znotraj ZIP-a — pred posredovanjem arhiva jih odstranite.</p>
+        </details>
+        <details>
+          <summary>Ali aplikacija zagotavlja skladnost z GDPR?</summary>
+          <p>Ne. Aplikacija je orodje za obdelavo dokumentov; odgovornost za zakonito obdelavo osebnih podatkov (pravna podlaga, informiranje posameznikov) ostaja na uporabniku. Aplikacija sama po sebi ne zagotavlja skladnosti z GDPR ali ZVOP-2.</p>
+        </details>
+        <details>
+          <summary>Kje je dostopna izvorna koda?</summary>
+          <p>V <a href="https://github.com/florijan12/cirrusredact" target="_blank" rel="noopener">javnem repozitoriju na GitHubu</a> pod licenco AGPL-3.0. Glejte tudi <a href="THIRD_PARTY_NOTICES.md">obvestila tretjih oseb</a>.</p>
+        </details>
+      </div>
+    </section>
 
-      <details>
-        <summary>Ali moji dokumenti zapustijo računalnik?</summary>
-        <p>Ne. Analiza, anonimizacija in psevdonimizacija se izvedejo lokalno na vaši napravi.
-           Aplikacija ne pošilja vsebine dokumentov na zunanje strežnike.</p>
-      </details>
-
-      <details>
-              <summary>Pod katerimi pogoji je aplikacija na voljo?</summary>
-              <p>Aplikacija je na voljo prek <strong>Microsoft Store</strong>, ki upravlja licenciranje (mesečna naročnina).
-                 Programska koda je pod <strong>AGPL-3.0</strong> z dovoljeno komercialno uporabo. Izvorna koda
-                 (<a href="https://github.com/florijan12/cirrusredact">javni repozitorij</a>) in <a href="THIRD_PARTY_NOTICES.md">obvestila tretjih oseb</a> so dostopna.</p>
-            </details>
-
-      <details>
-        <summary>Je aplikacija skladna z GDPR?</summary>
-        <p>Aplikacija je orodje za obdelavo dokumentov; odgovornost za zakonito obdelavo osebnih podatkov
-           (pravna podlaga, informiranje posameznikov) ostaja na uporabniku.
-           Aplikacija sama po sebi ne zagotavlja skladnosti z GDPR/ZVOP-2.</p>
-      </details>
-
-      <details>
-              <summary>Katere licence uporablja aplikacija?</summary>
-              <p>Cirrus Redact je pod <strong>AGPL-3.0</strong> z dovoljeno komercialno uporabo; kot del aplikacije so vključene
-                 tudi komponente z lastnimi licencami (npr. PyMuPDF pod AGPLv3). Glejte <a href="THIRD_PARTY_NOTICES.md">obvestila tretjih oseb</a>
-                 in <a href="DEPENDENCY_LICENSES.md">dokumentacijo odvisnosti</a>; slednja <strong>ni popoln SBOM</strong>.</p>
-            </details>
-
-      <details>
-        <summary>Ali je ključ za obnovitev šifriran?</summary>
-        <p>Ne. Ključ za obnovitev (pri psevdonimizaciji) je <strong>nešifrirana datoteka JSON</strong>,
-           ki vsebuje preslikavo med psevdonimi in izvirnimi vrednostmi. Hranite ga ločeno od
-           psevdonimiziranega dokumenta in ga ne posredujte nepooblaščenim osebam. Pri paketni
-           obdelavi so ključi shranjeni v ločeni mapi <code>kljuci/</code> znotraj ZIP-a.</p>
-      </details>
-
-      <details>
-        <summary>Model lahko kaj izpusti?</summary>
-        <p>Da — model in OCR lahko izpustita osebne podatke. Če aplikacija ne zazna ničesar, to še ne
-           pomeni, da dokument nima osebnih podatkov. Pred končno uporabo vedno ročno preverite
-           celoten dokument, vključno z metapodatki, priponkami in skritim tekstom.</p>
-      </details>
+    <section class="block" aria-labelledby="noviceTitle">
+      <div class="section-head">
+        <h2 id="noviceTitle">Obvestilo o izidu</h2>
+        <p>Prejmite občasna obvestila o novih funkcijah, izboljšavah in pomembnih posodobitvah Cirrus Redact.</p>
+      </div>
+      <div class="newsletter panel">
+        <form id="signupForm" action="/api/subscribe" method="post" novalidate>
+          <div class="field">
+            <label class="lbl" for="email">E-poštni naslov *</label>
+            <input type="email" id="email" name="email" required autocomplete="email" placeholder="ime@primer.si" aria-describedby="formStatus">
+          </div>
+          <div class="field">
+            <label class="consent" for="consent">
+              <input type="checkbox" id="consent" name="consent" value="yes" required aria-describedby="formStatus">
+              <span>Strinjam se, da mi na ta naslov pošiljate obvestila o novostih aplikacije Cirrus Redact. Privolitev lahko kadar koli prekličem. Več v <a href="politika-zasebnosti.html">politiki zasebnosti</a>. *</span>
+            </label>
+          </div>
+          <div class="hp-field" aria-hidden="true">
+            <label for="website">Spletna stran</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <button type="submit" class="btn-primary">Prijavi me na novice</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+        <p style="margin:0.75rem 0 0; font-size:0.82rem; color:var(--muted);">Prijava ni potrebna za uporabo aplikacije. Odjava je mogoča kadar koli.</p>
+      </div>
     </section>
   </main>
 
   <footer>
-    <div>© <span id="year">2025</span> Cirrus Redact · <a href="THIRD_PARTY_NOTICES.md">Licenčna obvestila</a> · <a href="https://github.com/florijan12/cirrusredact">Izvorna koda</a></div>
+    <div>© <span id="year">2026</span> Cirrus Redact · <a href="THIRD_PARTY_NOTICES.md">Licenčna obvestila</a> · <a href="https://github.com/florijan12/cirrusredact/releases" target="_blank" rel="noopener">Zgodovina sprememb</a></div>
     <div>
       <a href="politika-zasebnosti.html">Politika zasebnosti</a> ·
-      <a href="mailto:info@cirrusredact.com">Kontakt: info@cirrusredact.com</a>
+      <a href="https://github.com/florijan12/cirrusredact" target="_blank" rel="noopener">Izvorna koda</a> ·
+      <a href="mailto:info@cirrusredact.com">Kontakt</a>
     </div>
   </footer>
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Demo prijava obrazca: če pot /api/subscribe še ne obstaja, prikažemo obvestilo.
-  // Ko je zaledje pripravljeno, obrazec deluje brez sprememb (action="/api/subscribe").
+  // Interactive anonymization vs pseudonymization demo (predefined fictional data only)
+  (function () {
+    const states = {
+      original: {
+        out: 'Stranka Ana Novak je dosegljiva na naslovu ana.novak@example.si, tel. 031 234 567.',
+        cap: 'Izvirno besedilo vsebuje osebne podatke.'
+      },
+      anon: {
+        out: 'Stranka <mark>[izbrisano]</mark> je dosegljiva na naslovu <mark>[izbrisano]</mark>, tel. <mark>[izbrisano]</mark>.',
+        cap: 'Anonimizacija izbrane podatke trajno odstrani. Obnovitev ni mogoča.'
+      },
+      pseudo: {
+        out: 'Stranka <mark>[OSEBA_1]</mark> je dosegljiva na naslovu <mark>[EMAIL_1]</mark>, tel. <mark>[TELEFON_1]</mark>.',
+        cap: 'Psevdonimizacija podatke nadomesti z oznakami in ustvari ključ za obnovitev.'
+      }
+    };
+    const out = document.getElementById('cmpOut');
+    const cap = document.getElementById('cmpCap');
+    const tabs = document.querySelectorAll('.compare-tab');
+    function render(state) {
+      out.innerHTML = states[state].out;
+      cap.textContent = states[state].cap;
+      tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.state === state)));
+    }
+    tabs.forEach(t => t.addEventListener('click', () => render(t.dataset.state)));
+    render('anon');
+  })();
+
+  // Newsletter form: disabled submit during request + strict success check (worker returns {ok:true})
   document.getElementById('signupForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const form = e.target;
     const status = document.getElementById('formStatus');
+    const submitButton = form.querySelector('[type="submit"]');
+    if (submitButton.disabled) return;
+
     const email = form.email.value.trim();
     const consent = form.consent.checked;
 
     status.className = 'form-status';
+    form.email.removeAttribute('aria-invalid');
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       status.textContent = 'Vnesite veljaven e-poštni naslov.';
       status.classList.add('error');
+      form.email.setAttribute('aria-invalid', 'true');
+      form.email.focus();
       return;
     }
     if (!consent) {
@@ -684,11 +759,10 @@
       status.classList.add('error');
       return;
     }
-    if (form.website.value) {
-      // Honeypot izpolnjen — verjetno bot; tiho ignoriramo.
-      return;
-    }
+    if (form.website.value) return; // honeypot
 
+    submitButton.disabled = true;
+    form.setAttribute('aria-busy', 'true');
     status.textContent = 'Pošiljam …';
     try {
       const response = await fetch(form.action, {
@@ -696,9 +770,9 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, consent: true, website: form.website.value })
       });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        status.textContent = data.error || 'Napaka pri prijavi. Poskusite kasneje.';
+      const data = await response.json().catch(() => null);
+      if (!response.ok || !data || data.ok !== true) {
+        status.textContent = (data && data.error) || 'Napaka pri prijavi. Poskusite kasneje.';
         status.classList.add('error');
         return;
       }
@@ -708,6 +782,9 @@
     } catch (err) {
       status.textContent = 'Povezava s strežnikom ni uspela. Poskusite kasneje.';
       status.classList.add('error');
+    } finally {
+      submitButton.disabled = false;
+      form.removeAttribute('aria-busy');
     }
   });
 </script>
