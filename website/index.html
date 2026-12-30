@@ -101,9 +101,8 @@
     box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.06);
   }
 
-  .brand { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 700; font-size: 1rem; letter-spacing: -0.02em; white-space: nowrap; color: var(--ink); text-decoration: none; }
-  .brand-mark { width: 2rem; height: 2rem; flex: 0 0 auto; }
-  .brand-accent { color: var(--accent-sky-text); }
+  .brand { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 1rem; letter-spacing: -0.02em; white-space: nowrap; color: var(--ink); text-decoration: none; }
+  .brand-mark { flex: 0 0 auto; color: var(--accent-sky); }
 
   .nav-links { display: flex; gap: 0.15rem; flex-wrap: wrap; align-items: center; }
   .nav-links a { color: var(--muted); font-size: 0.9rem; font-weight: 600; padding: 0.45rem 0.8rem; border-radius: 10px; text-decoration: none; }
@@ -353,8 +352,8 @@
   <div class="nav-wrap">
     <nav aria-label="Glavna navigacija">
       <a class="brand" href="/" aria-label="Cirrus Redact – domov">
-        <img class="brand-mark" src="logo.svg" alt="" width="32" height="32">
-        <span>Cirrus <span class="brand-accent">Redact</span></span>
+        <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 6h10M7 10h7M7 14h10M7 18h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="18.7" cy="8" r="2.6" fill="currentColor"/></svg>
+        <span>Cirrus Redact</span>
       </a>
       <div class="nav-links">
         <a href="#kako-deluje">Kako deluje</a>
@@ -570,7 +569,7 @@
         <figure>
           <a href="screenshots/3-rezultat-predogled.png" target="_blank" rel="noopener">
             <picture><source srcset="screenshots/3-rezultat-predogled.webp" type="image/webp">
-            <img src="screenshots/3-rezultat-predogled.png" width="1150" height="790" loading="lazy" alt="Predogled obdelanega PDF-ja in prenos rezultata"></picture>
+            <img src="screenshots/3-rezultat-predogled.png" width="1280" height="900" loading="lazy" alt="Predogled obdelanega PDF-ja in prenos rezultata"></picture>
           </a>
           <figcaption>3. Predogled obdelanega dokumenta in prenos.</figcaption>
         </figure>
