@@ -245,6 +245,27 @@
       color: var(--muted);
     }
 
+    .dropzone-btn {
+      margin-top: 0.55rem;
+      border: 1px solid var(--obsidian);
+      background: var(--obsidian);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .dropzone-btn:hover { background: var(--obsidian-hover); transform: translateY(-1px); }
+    .dropzone-lock {
+      display: block;
+      margin-top: 0.45rem;
+      font-size: 0.74rem;
+      color: var(--accent-meadow);
+      font-weight: 600;
+    }
+
   textarea {
       width: 100%;
       min-height: 110px;
@@ -340,6 +361,59 @@
   .mode-btn.active {
     background: var(--obsidian);
     color: #ffffff;
+  }
+
+  /* Mode selection cards: explain anonymization vs pseudonymization */
+  .mode-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+  }
+  .mode-card {
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+    background: rgba(248, 250, 252, 0.85);
+    padding: 0.7rem 0.85rem;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+  }
+  .mode-card:hover { background: #f1f5f9; }
+  .mode-card.active {
+    border-color: var(--obsidian);
+    background: #fff;
+    box-shadow: 0 0 0 2px rgba(17, 24, 39, 0.08);
+  }
+  .mode-card .mc-title { font-weight: 700; font-size: 0.9rem; color: var(--ink); display: block; }
+  .mode-card .mc-icon { font-size: 1rem; margin-right: 0.3rem; }
+  .mode-card .mc-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.45; margin-top: 0.25rem; display: block; }
+  .mode-card .mc-example {
+    font-size: 0.75rem; color: var(--muted); margin-top: 0.35rem;
+    font-family: monospace; background: rgba(241, 245, 249, 0.7);
+    padding: 0.15rem 0.4rem; border-radius: 6px; display: inline-block;
+  }
+  .mode-card.unchecked { opacity: 0.62; }
+
+  /* Advanced settings collapse */
+  .advanced-settings {
+    margin-top: 0.8rem;
+  }
+  .advanced-settings > summary {
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+    user-select: none;
+    display: inline-block;
+  }
+  .advanced-settings > summary:hover { color: var(--ink); }
+  .advanced-settings[open] > summary { color: var(--ink); }
+  .advanced-hint {
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin: 0.45rem 0 0;
+    line-height: 1.5;
   }
 
   .btn-obsidian {
@@ -852,7 +926,30 @@
       white-space: nowrap;
     }
 
-    .about-version {
+    .trust-strip {
+    max-width: 980px;
+    margin: 0 auto 2rem;
+    padding: 0 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.85rem;
+  }
+  .trust-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    padding: 0.8rem 1rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .trust-item strong { color: var(--ink); display: block; }
+  .trust-icon { font-size: 1.15rem; margin-top: 0.1rem; }
+
+  .about-version {
         margin-top: 1rem;
         color: var(--muted);
         font-size: 0.8rem;
@@ -910,14 +1007,39 @@
 
   @media (max-height: 800px) {
     .hero { margin: 0.9rem auto 0.6rem; padding: 0 0.75rem; }
-    .hero h1 { font-size: 1.35rem; margin-bottom: 0.15rem; }
+    .hero h1 { font-size: 1.3rem; margin-bottom: 0.15rem; }
     .hero p { font-size: 0.82rem; line-height: 1.35; }
     .nav-wrap { margin-top: 0.5rem; }
     main { margin-bottom: 1rem; }
+    .workspace { padding: 0.95rem 1.1rem 1.1rem; }
+    .dropzone { padding: 0.7rem 1rem; }
+    .drop-icon { width: 26px; height: 26px; margin-bottom: 0.25rem; }
+    .mode-cards { margin-top: 0.6rem; gap: 0.5rem; }
+    .mode-card { padding: 0.5rem 0.7rem; }
+    .mode-card .mc-desc { font-size: 0.72rem; line-height: 1.35; }
     .about-intro { line-height: 1.35; font-size: 0.85rem; margin-bottom: 0.5rem; }
     .about-warning { margin: 0.5rem 0; padding: 0.55rem 0.7rem; font-size: 0.82rem; }
-    .about-document { margin-top: 0.8rem; padding: 1rem; max-height: 34vh; }
+    .about-document { margin-top: 0.8rem; padding: 1rem; max-height: 30vh; }
     .about-version, .about-contact { margin-top: 0.5rem; }
+    .trust-strip { gap: 0.5rem; margin: 0 auto 1rem; }
+    .trust-item { padding: 0.45rem 0.7rem; font-size: 0.75rem; }
+  }
+
+  @media (max-height: 700px) {
+    .hero { margin: 0.6rem auto 0.3rem; padding: 0 0.75rem; }
+    .hero h1 { font-size: 1.2rem; margin-bottom: 0.1rem; }
+    .hero p { display: none; }
+    .nav-wrap { margin-top: 0.4rem; }
+    .workspace { padding: 0.8rem 1rem 1rem; }
+    .dropzone { padding: 0.5rem 0.9rem; }
+    .dropzone-lock { margin-top: 0.25rem; }
+    .mode-cards { margin-top: 0.5rem; }
+    .mode-card { padding: 0.4rem 0.6rem; }
+    .mode-card .mc-desc { display: none; }
+    .mode-card .mc-example { display: none; }
+    .controls { margin-top: 0.5rem; }
+    .about-document { max-height: 26vh; margin-top: 0.6rem; }
+    .trust-strip { display: none; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -949,8 +1071,8 @@
   </div>
 
   <section class="hero">
-    <h1>Varnost osebnih podatkov brez kompromisov.</h1>
-    <p>Hibridni slovenski model za trajno anonimizacijo ali psevdonimizacijo osebnih podatkov — zasnovan za lokalno obdelavo in ročni pregled pred končno uporabo.</p>
+    <h1>Anonimizirajte dokumente. Ohranite zasebnost.</h1>
+    <p>Samodejno zaznajte in odstranite osebne podatke iz dokumentov PDF in besedila. Vse se obdeluje lokalno na vaši napravi.</p>
   </section>
 
   <main>
@@ -960,37 +1082,49 @@
       <div id="panel-pdf" class="panel active" role="tabpanel" aria-labelledby="tab-pdf">
         <div class="dropzone cloud-text-surface" id="dropzone" role="button" tabindex="0" aria-labelledby="dropzoneTitle" aria-describedby="fileName" onclick="document.getElementById('pdfInput').click()">
           <div class="drop-icon" aria-hidden="true">&#8593;</div>
-          <h2 id="dropzoneTitle">Povlecite eno ali več PDF datotek sem ali kliknite za izbor</h2>
-          <span id="fileName" aria-live="polite">Izberite eno ali več PDF datotek (.pdf)</span>
+          <h2 id="dropzoneTitle">Povlecite PDF-datoteke sem</h2>
+          <span id="fileName" aria-live="polite">Izberete lahko več datotek hkrati.</span>
+          <button type="button" class="dropzone-btn" onclick="event.stopPropagation(); document.getElementById('pdfInput').click();">Izberi datoteke</button>
+          <span class="dropzone-lock">&#128274; Dokumenti se obdelujejo samo na vaši napravi.</span>
           <input type="file" id="pdfInput" accept=".pdf,application/pdf" aria-label="Izberite eno ali več PDF datotek" multiple hidden>
         </div>
 
         <div class="file-summary" id="fileSummary" hidden></div>
         <div class="file-chips" id="fileChips" hidden></div>
 
+        <div class="mode-cards" role="radiogroup" aria-label="Način obdelave">
+          <button type="button" class="mode-card active" id="pdf-mode-redact" aria-pressed="true" role="radio" aria-checked="true" onclick="setPdfMode('redact')">
+            <span class="mc-title"><span class="mc-icon" aria-hidden="true">&#128683;</span> Anonimizacija</span>
+            <span class="mc-desc">Trajno odstrani izbrane osebne podatke.</span>
+            <span class="mc-example">Janez Novak &rarr; [izbrisano]</span>
+          </button>
+          <button type="button" class="mode-card" id="pdf-mode-pseudo" aria-pressed="false" role="radio" aria-checked="false" onclick="setPdfMode('pseudonymize')">
+            <span class="mc-title"><span class="mc-icon" aria-hidden="true">&#128273;</span> Psevdonimizacija</span>
+            <span class="mc-desc">Podatke zamenja z oznakami, obnovitev s ključem.</span>
+            <span class="mc-example">Janez Novak &rarr; [OSEBA_1]</span>
+          </button>
+        </div>
+
         <div class="controls">
-          <div class="controls-left">
-            <div class="threshold-pill">
-              <label for="pdfThreshold">Prag zaupanja</label>
-              <input type="range" id="pdfThreshold" min="0.30" max="0.90" step="0.05" value="0.60"
-                oninput="document.getElementById('pdfThreshVal').textContent = Number(this.value).toFixed(2)">
-              <strong id="pdfThreshVal">0.60</strong>
-            </div>
-
-            <div class="mode-switch">
-              <button type="button" class="mode-btn active" id="pdf-mode-redact" aria-pressed="true" onclick="setPdfMode('redact')">Trajna anonimizacija</button>
-              <button type="button" class="mode-btn" id="pdf-mode-pseudo" aria-pressed="false" onclick="setPdfMode('pseudonymize')">Psevdonimizacija [OSEBA_1]</button>
-            </div>
-          </div>
-
           <button type="button" class="btn-obsidian" id="analyzePdfBtn" onclick="analyzePdf()">
-            <span>Analiziraj PDF-je</span>
+            <span>Analiziraj dokumente</span>
             <span>&rarr;</span>
           </button>
           <button type="button" class="btn-ghost" id="resetPdfBtn" onclick="resetPdfWorkflow()" title="Počisti izbor, analizo in rezultate ter začni znova">
-            &#8635; Resetiraj
+            &#8635; Ponastavi
           </button>
         </div>
+
+        <details class="advanced-settings" id="pdfAdvanced">
+          <summary>Napredne nastavitve</summary>
+          <div class="threshold-pill">
+            <label for="pdfThreshold">Prag zaznavanja</label>
+            <input type="range" id="pdfThreshold" min="0.30" max="0.90" step="0.05" value="0.60"
+              oninput="document.getElementById('pdfThreshVal').textContent = Math.round(Number(this.value)*100) + ' %'">
+            <strong id="pdfThreshVal">60 %</strong>
+          </div>
+          <p class="advanced-hint">Nižji prag zazna več možnih osebnih podatkov, vendar lahko povzroči več napačnih zaznav. Višji prag je strožji, a lahko spregleda manj izrazite podatke.</p>
+        </details>
         <p class="kbd-hint">Namig: <kbd>Ctrl</kbd> + <kbd>Enter</kbd> za hiter zagon analize ali potrditev izbranih podatkov.</p>
         <p id="pdfStatus" class="status-message" role="status" aria-live="polite"></p>
 
@@ -1036,9 +1170,9 @@
         <div class="result-area" id="batchPdfResult" role="region" aria-label="Skupni ZIP rezultat"></div>
 
                 <details class="restore-block" id="pdfRestoreBlock" style="margin-top:0.9rem; padding-top:0.9rem; border-top:1px solid var(--hairline, rgba(15,23,42,.1));">
-                                  <summary class="restore-summary">Obnovitev PDF iz GDPR ključa</summary>
+                                  <summary class="restore-summary">Obnovitev dokumenta s ključem</summary>
                                   <p style="margin:0.5rem 0 0.5rem; font-size:0.82rem; color:var(--muted);">
-                                    Izberite psevdonimiziran PDF in GDPR ključ (.json) za vrnitev izvirnih vrednosti v dokument.
+                                    Izberite psevdonimiziran PDF in ključ za obnovitev (.json) za vrnitev izvirnih vrednosti v dokument.
                                   </p>
                                   <div style="display:flex; flex-wrap:wrap; gap:1rem 1.4rem; align-items:center;">
                                       <label class="pick">
@@ -1050,14 +1184,14 @@
                                         </span>
                                       </label>
                                       <label class="pick">
-                                        <input type="file" id="pdfRestoreKey" accept=".json,application/json" aria-label="GDPR ključ za obnovitev PDF-ja" hidden onchange="onRestoreFilePicked('pdfRestoreKey','pdfRestoreKeyName')">
-                                        <span class="pick-circle" role="button" tabindex="0" aria-label="Izberi GDPR ključ" onclick="document.getElementById('pdfRestoreKey').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('pdfRestoreKey').click();}">&#128273;</span>
+                                        <input type="file" id="pdfRestoreKey" accept=".json,application/json" aria-label="Ključ za obnovitev PDF-ja" hidden onchange="onRestoreFilePicked('pdfRestoreKey','pdfRestoreKeyName')">
+                                        <span class="pick-circle" role="button" tabindex="0" aria-label="Izberi ključ za obnovitev" onclick="document.getElementById('pdfRestoreKey').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('pdfRestoreKey').click();}">&#128273;</span>
                                         <span class="pick-info">
-                                          <span class="pick-title">GDPR ključ (.json)</span>
+                                          <span class="pick-title">Ključ za obnovitev (.json)</span>
                                           <span class="pick-file" id="pdfRestoreKeyName">Ni izbran ključ</span>
                                         </span>
                                       </label>
-                                      <button type="button" class="btn-ghost" id="restorePdfBtn" onclick="restorePdfWithKey()">Obnovi PDF</button>
+                                      <button type="button" class="btn-ghost" id="restorePdfBtn" onclick="restorePdfWithKey()">Obnovi dokument</button>
                                     </div>
                   <span id="pdfRestoreStatus" class="status-message" role="status" aria-live="polite" style="display:block; margin-top:0.4rem;"></span>
                   <div id="pdfRestoreDownload" style="margin-top:0.7rem;"></div>
@@ -1068,26 +1202,36 @@
       <div id="panel-text" class="panel" role="tabpanel" aria-labelledby="tab-text" aria-hidden="true">
         <textarea class="cloud-text-surface" id="textInput" aria-label="Slovensko besedilo za obdelavo" placeholder="Prilepite slovensko besedilo (npr. Tožnik Janez Novak (EMŠO: 0101990500123) je nakazal sredstva osebi Ana Zupančič. Janez Novak se strinja.)..."></textarea>
 
+        <div class="mode-cards" role="radiogroup" aria-label="Način obdelave">
+          <button type="button" class="mode-card active" id="txt-mode-redact" aria-pressed="true" role="radio" aria-checked="true" onclick="setTextMode('redact')">
+            <span class="mc-title"><span class="mc-icon" aria-hidden="true">&#128683;</span> Anonimizacija</span>
+            <span class="mc-desc">Trajno odstrani izbrane osebne podatke.</span>
+            <span class="mc-example">Janez Novak &rarr; [izbrisano]</span>
+          </button>
+          <button type="button" class="mode-card" id="txt-mode-pseudo" aria-pressed="false" role="radio" aria-checked="false" onclick="setTextMode('pseudonymize')">
+            <span class="mc-title"><span class="mc-icon" aria-hidden="true">&#128273;</span> Psevdonimizacija</span>
+            <span class="mc-desc">Podatke zamenja z oznakami, obnovitev s ključem.</span>
+            <span class="mc-example">Janez Novak &rarr; [OSEBA_1]</span>
+          </button>
+        </div>
+
         <div class="controls">
-          <div class="controls-left">
-            <div class="threshold-pill">
-              <label for="textThreshold">Prag zaupanja</label>
-              <input type="range" id="textThreshold" min="0.30" max="0.90" step="0.05" value="0.60"
-                oninput="document.getElementById('textThreshVal').textContent = Number(this.value).toFixed(2)">
-              <strong id="textThreshVal">0.60</strong>
-            </div>
-
-            <div class="mode-switch">
-              <button type="button" class="mode-btn active" id="txt-mode-redact" aria-pressed="true" onclick="setTextMode('redact')">Anonimizacija</button>
-              <button type="button" class="mode-btn" id="txt-mode-pseudo" aria-pressed="false" onclick="setTextMode('pseudonymize')">Psevdonimizacija [OSEBA_1]</button>
-            </div>
-          </div>
-
           <button type="button" class="btn-obsidian" id="redactTextBtn" onclick="redactText()">
             <span>Obdelaj besedilo</span>
             <span>&rarr;</span>
           </button>
         </div>
+
+        <details class="advanced-settings" id="textAdvanced">
+          <summary>Napredne nastavitve</summary>
+          <div class="threshold-pill">
+            <label for="textThreshold">Prag zaznavanja</label>
+            <input type="range" id="textThreshold" min="0.30" max="0.90" step="0.05" value="0.60"
+              oninput="document.getElementById('textThreshVal').textContent = Math.round(Number(this.value)*100) + ' %'">
+            <strong id="textThreshVal">60 %</strong>
+          </div>
+          <p class="advanced-hint">Nižji prag zazna več možnih osebnih podatkov, vendar lahko povzroči več napačnih zaznav.</p>
+        </details>
         <p id="textStatus" class="status-message" role="status" aria-live="polite"></p>
 
         <div class="result-area visible" id="textResult" role="region" aria-label="Rezultat obdelave besedila">
@@ -1103,16 +1247,16 @@
             <div class="output-surface cloud-text-surface" id="redactedOutput"></div>
             <div id="textKeyDownload" style="margin-top:0.85rem;"></div>
             <details class="restore-block" id="textRestoreBlock" style="margin-top:1rem; padding-top:1rem; border-top:1px solid var(--hairline, rgba(15,23,42,.1));">
-                          <summary class="restore-summary">Obnovitev iz GDPR ključa (besedilo)</summary>
+                          <summary class="restore-summary">Obnovitev s ključem (besedilo)</summary>
                           <p style="margin:0.5rem 0 0.5rem; font-size:0.82rem; color:var(--muted);">
-                            Naložite vnaprej prenesen <code>psevdonimi_kljuc_GDPR.json</code> in pretvorite psevdonimizirano
+                            Naložite vnaprej prenesen <code>psevdonimi_kljuc.json</code> in pretvorite psevdonimizirano
                             besedilo nazaj v izvirnik. Uporaba samo, kadar je to pravno utemeljeno.
                           </p>
               <label class="pick">
-                              <input type="file" id="textKeyFile" accept=".json,application/json" aria-label="GDPR ključ za obnovitev besedila" hidden onchange="onRestoreFilePicked('textKeyFile','textKeyFileName')">
-                              <span class="pick-circle" role="button" tabindex="0" aria-label="Izberi GDPR ključ" onclick="document.getElementById('textKeyFile').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('textKeyFile').click();}">&#128273;</span>
+                              <input type="file" id="textKeyFile" accept=".json,application/json" aria-label="Ključ za obnovitev besedila" hidden onchange="onRestoreFilePicked('textKeyFile','textKeyFileName')">
+                              <span class="pick-circle" role="button" tabindex="0" aria-label="Izberi ključ za obnovitev" onclick="document.getElementById('textKeyFile').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('textKeyFile').click();}">&#128273;</span>
                               <span class="pick-info">
-                                <span class="pick-title">GDPR ključ (.json)</span>
+                                <span class="pick-title">Ključ za obnovitev (.json)</span>
                                 <span class="pick-file" id="textKeyFileName">Ni izbran ključ</span>
                               </span>
                             </label>
@@ -1157,7 +1301,7 @@
               <h3>5. Varnost</h3>
               <ul>
                 <li>Osebnih podatkov ne zapisujte v dnevnike, analitiko ali nezaščitene sisteme.</li>
-                <li>GDPR ključ shranjujte ločeno in varno ter ga delite le po potrebi.</li>
+                <li>Ključ za obnovitev shranjujte ločeno in varno ter ga delite le po potrebi.</li>
                 <li>Lokalni strežnik naj bo omejen na localhost/127.0.0.1.</li>
               </ul>
             </section>
@@ -1184,6 +1328,12 @@
 
     </div>
   </main>
+
+  <section class="trust-strip" aria-label="Zaščita zasebnosti">
+    <div class="trust-item"><span class="trust-icon" aria-hidden="true">&#128737;</span><span><strong>Lokalna obdelava</strong><br>Dokumenti se obdelujejo na vaši napravi.</span></div>
+    <div class="trust-item"><span class="trust-icon" aria-hidden="true">&#128272;</span><span><strong>Brez prenosa dokumentov</strong><br>Vaše datoteke se ne pošiljajo na strežnik.</span></div>
+    <div class="trust-item"><span class="trust-icon" aria-hidden="true">&#10003;</span><span><strong>Ročni pregled</strong><br>Pred izvozom pregledate vse zaznane podatke.</span></div>
+  </section>
 
 <script>
   let selectedFiles = [];
@@ -1306,7 +1456,7 @@
   }
 
   function keyWarningHtml() {
-    return '<p class="key-warning"><strong>Pozor:</strong> GDPR ključ omogoča ponovno povezavo psevdonimov z izvirnimi podatki. Shranjujte ga ločeno in varno.</p>';
+    return '<p class="key-warning"><strong>Pozor:</strong> ključ za obnovitev omogoča ponovno povezavo psevdonimov z izvirnimi podatki. Shranjujte ga ločeno in varno.</p>';
   }
 
   function switchTab(tab) {
@@ -1323,6 +1473,10 @@
       panel.classList.toggle('active', isActive);
       panel.setAttribute('aria-hidden', String(!isActive));
     });
+    // Trust reassurance strip: only meaningful on the working tabs (docs/text),
+    // not on the About panel.
+    const trust = document.querySelector('.trust-strip');
+    if (trust) trust.style.display = (tab === 'pdf' || tab === 'text') ? '' : 'none';
   }
 
   function setPdfMode(mode) {
@@ -1333,6 +1487,9 @@
     pseudoButton.classList.toggle('active', mode === 'pseudonymize');
     redactButton.setAttribute('aria-pressed', String(mode === 'redact'));
     pseudoButton.setAttribute('aria-pressed', String(mode === 'pseudonymize'));
+    // dim the unselected card
+    redactButton.classList.toggle('unchecked', mode !== 'redact');
+    pseudoButton.classList.toggle('unchecked', mode !== 'pseudonymize');
     if (detectedEntities.length) renderEntityChecklist();
   }
 
@@ -1344,6 +1501,8 @@
     pseudoButton.classList.toggle('active', mode === 'pseudonymize');
     redactButton.setAttribute('aria-pressed', String(mode === 'redact'));
     pseudoButton.setAttribute('aria-pressed', String(mode === 'pseudonymize'));
+    redactButton.classList.toggle('unchecked', mode !== 'redact');
+    pseudoButton.classList.toggle('unchecked', mode !== 'pseudonymize');
   }
 
   const dropzone = document.getElementById('dropzone');
@@ -1457,7 +1616,7 @@
     }
     const result = state.result;
     const keyBtnHtml = result.keyUrl
-      ? `<a class="btn-ghost" style="text-decoration:none; padding:0.55rem 1.05rem;" href="${result.keyUrl}" download="${escapeHtml(result.keyName)}">Prenesi GDPR ključ (.json)</a>`
+      ? `<a class="btn-ghost" style="text-decoration:none; padding:0.55rem 1.05rem;" href="${result.keyUrl}" download="${escapeHtml(result.keyName)}">Prenesi ključ za obnovitev (.json)</a>`
       : '';
     const keyWarning = result.keyUrl ? keyWarningHtml() : '';
     resBox.innerHTML = `
@@ -1738,7 +1897,7 @@
         chosenItems.forEach(it => { keyObj[it.alias || it.entity_type] = it.text; });
         const keyBlob = new Blob([JSON.stringify(keyObj, null, 2)], { type: 'application/json' });
         result.keyUrl = URL.createObjectURL(keyBlob);
-        result.keyName = state.file.name.replace(/\.pdf$/i, '_kljuc_GDPR.json');
+        result.keyName = state.file.name.replace(/\.pdf$/i, '_kljuc.json');
       }
 
       state.result = result;
@@ -1856,7 +2015,7 @@
         Object.entries(data.mapping).forEach(([orig, alias]) => { inverted[alias] = orig; });
         const keyBlob = new Blob([JSON.stringify(inverted, null, 2)], { type: 'application/json' });
         textKeyUrl = URL.createObjectURL(keyBlob);
-        keyDiv.innerHTML = `${keyWarningHtml()}<a class="btn-ghost" style="text-decoration:none; display:inline-block;" href="${textKeyUrl}" download="psevdonimi_kljuc_GDPR.json">Prenesi GDPR ključ za obnovitev (.json)</a>`;
+        keyDiv.innerHTML = `${keyWarningHtml()}<a class="btn-ghost" style="text-decoration:none; display:inline-block;" href="${textKeyUrl}" download="psevdonimi_kljuc.json">Prenesi ključ za obnovitev (.json)</a>`;
       } else {
         keyDiv.innerHTML = '';
       }
@@ -1890,7 +2049,7 @@
     const status = document.getElementById('textRestoreStatus');
     const out = document.getElementById('textRestoreOutput');
     if (!input.files || !input.files[0]) {
-      setStatus('textRestoreStatus', 'Najprej izberite GDPR ključ (.json).', 'error');
+      setStatus('textRestoreStatus', 'Najprej izberite ključ za obnovitev (.json).', 'error');
       return;
     }
     const currentText = document.getElementById('redactedOutput').textContent;
@@ -1902,7 +2061,7 @@
     try {
       key = JSON.parse(await input.files[0].text());
     } catch (e) {
-      setStatus('textRestoreStatus', 'Datoteka ni veljaven JSON GDPR ključ.', 'error');
+      setStatus('textRestoreStatus', 'Datoteka ni veljaven JSON ključ za obnovitev.', 'error');
       return;
     }
     const btn = document.getElementById('restoreTextBtn');
@@ -1937,14 +2096,14 @@
       return;
     }
     if (!keyInput.files || !keyInput.files[0]) {
-      setStatus('pdfRestoreStatus', 'Najprej izberite GDPR ključ (.json).', 'error');
+      setStatus('pdfRestoreStatus', 'Najprej izberite ključ za obnovitev (.json).', 'error');
       return;
     }
     let key;
     try {
       key = JSON.parse(await keyInput.files[0].text());
     } catch (e) {
-      setStatus('pdfRestoreStatus', 'Datoteka ni veljaven JSON GDPR ključ.', 'error');
+      setStatus('pdfRestoreStatus', 'Datoteka ni veljaven JSON ključ za obnovitev.', 'error');
       return;
     }
     const btn = document.getElementById('restorePdfBtn');
