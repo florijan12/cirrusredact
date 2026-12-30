@@ -1,8 +1,8 @@
 import io
+import json
 import os
 import tempfile
 import re
-import json
 import zipfile
 import fitz  # PyMuPDF
 import pytesseract
@@ -252,6 +252,25 @@ def build_engine():
     anonymizer = AnonymizerEngine()
     return analyzer, anonymizer
 
+
+# tldextract (used by Presidio's EmailRecognizer.validate_result to verify TLDs of
+# email domains) caches the public-suffix list into its package dir
+# (Lib/site-packages/tldextract/.suffix_cache) by default. Inside the read-only MSIX
+# sandbox that write fails with PermissionError -> HTTP 500 on any email-bearing input.
+# Point the cache to a writable per-user temp dir so email detection works offline too.
+try:
+    import tldextract as _tld
+    _cache = os.path.join(tempfile.gettempdir(), "cirrusredact_tld_cache")
+    os.makedirs(_cache, exist_ok=True)
+    # Replace the module-global extractor with one that caches the public-suffix
+    # list into a writable dir, and fall back to the bundled snapshot if offline.
+    _tld.TLD_EXTRACTOR = _tld.TLDExtract(
+        cache_dir=_cache,
+        fallback_to_snapshot=True,
+        suffix_list_urls=None,
+    )
+except Exception:
+    pass  # tldextract not present -> email recognizer just won't verify TLDs
 
 analyzer, anonymizer = build_engine()
 
@@ -676,14 +695,23 @@ async def redact_pdf_custom(
         raise HTTPException(status_code=400, detail="Neveljaven seznam entitet.")
 
     pdf_bytes = await file.read()
+    if mode not in {"redact", "pseudonymize"}:
+        raise HTTPException(status_code=400, detail="Neveljaven način obdelave.")
     out_stream = apply_redactions_to_pdf(pdf_bytes, items, mode=mode, clean_metadata=clean_metadata)
     suffix = "_psevdonimizirano.pdf" if mode == "pseudonymize" else "_anonimizirano.pdf"
-    out_filename = file.filename.rsplit(".", 1)[0] + suffix
+    out_filename = safe_content_disposition(file.filename.rsplit(".", 1)[0] + suffix)
     return StreamingResponse(
         out_stream,
         media_type="application/pdf",
         headers={"Content-Disposition": f'attachment; filename="{out_filename}"'},
     )
+
+
+def safe_content_disposition(filename: str) -> str:
+    """Build a header-safe Content-Disposition value (strip path, quotes, CR/LF)."""
+    name = (filename or "document.pdf").replace("\\", "/").split("/")[-1]
+    name = name.replace('"', "").replace("\r", "").replace("\n", "").strip()
+    return name or "document.pdf"
 
 
 def safe_batch_filename(filename: str) -> str:
@@ -798,7 +826,7 @@ async def restore_pdf(
         raise HTTPException(status_code=400, detail="Neveljaven GDPR ključ (pričakujemo JSON objekt).")
     pdf_bytes = await file.read()
     out_stream = restore_pseudonymized_pdf(pdf_bytes, key)
-    out_filename = file.filename.rsplit(".", 1)[0] + "_obnovljeno.pdf"
+    out_filename = safe_content_disposition(file.filename.rsplit(".", 1)[0] + "_obnovljeno.pdf")
     return StreamingResponse(
         out_stream,
         media_type="application/pdf",
@@ -847,11 +875,24 @@ async def redact_pdf_custom_batch(
 
             if mode == "pseudonymize":
                 key_obj = build_pseudonym_key(items)
-                key_filename = unique_batch_name(base_name + "_kljuc_GDPR.json", used_names)
+                # Keep recovery keys in a separate sub-folder so they are easy to
+                # store apart from the pseudonymized documents (do not distribute
+                # together with the PDFs).
+                key_filename = unique_batch_name("kljuci/" + base_name + "_kljuc.json", used_names)
                 archive.writestr(
                     key_filename,
                     json.dumps(key_obj, ensure_ascii=False, indent=2).encode("utf-8"),
                 )
+
+        if mode == "pseudonymize":
+            archive.writestr(
+                "kljuci/PREBERI-PRED-UPORABO.txt",
+                (
+                    "Ključi za obnovitev niso šifrirani in vsebujejo izvirne osebne podatke.\n"
+                    "Hranite jih ločeno od psevdonimiziranih dokumentov in jih ne "
+                    "posredujte nepooblaščenim osebam.\n"
+                ).encode("utf-8"),
+            )
 
     zip_buffer.seek(0)
     return StreamingResponse(
