@@ -260,15 +260,21 @@ def build_engine():
 # Point the cache to a writable per-user temp dir so email detection works offline too.
 try:
     import tldextract as _tld
+    import tldextract.tldextract as _tld_sub
     _cache = os.path.join(tempfile.gettempdir(), "cirrusredact_tld_cache")
     os.makedirs(_cache, exist_ok=True)
-    # Replace the module-global extractor with one that caches the public-suffix
-    # list into a writable dir, and fall back to the bundled snapshot if offline.
-    _tld.TLD_EXTRACTOR = _tld.TLDExtract(
+    # IMPORTANT: tldextract.extract() reads the module-global TLD_EXTRACTOR from the
+    # *submodule* tldextract.tldextract — NOT from the package namespace. Reassigning
+    # tldextract.TLD_EXTRACTOR (as an earlier attempt did) creates a dead attribute and
+    # leaves the real extractor still caching into the read-only package dir. Reassign
+    # the submodule global instead so email detection works inside the read-only MSIX.
+    _extractor = _tld_sub.TLDExtract(
         cache_dir=_cache,
         fallback_to_snapshot=True,
         suffix_list_urls=None,
     )
+    _tld_sub.TLD_EXTRACTOR = _extractor
+    _tld.TLD_EXTRACTOR = _extractor
 except Exception:
     pass  # tldextract not present -> email recognizer just won't verify TLDs
 
