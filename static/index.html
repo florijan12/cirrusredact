@@ -818,6 +818,12 @@
     flex-wrap: wrap;
   }
   .about-brandmark { color: var(--accent-interactive); flex-shrink: 0; }
+  .about-header-lead {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
   .about-version-badge {
     display: inline-block;
     font-size: 0.72rem;
@@ -1226,8 +1232,8 @@
   </div>
 
   <section class="hero">
-    <h1>Anonimizirajte dokumente. Ohranite zasebnost.</h1>
-    <p>Samodejno zaznajte in odstranite osebne podatke iz dokumentov PDF in besedila. Vse se obdeluje lokalno na vaši napravi.</p>
+    <h1 id="heroTitle">Anonimizirajte dokumente. Ohranite zasebnost.</h1>
+    <p id="heroSubtitle">Samodejno zaznajte in odstranite osebne podatke iz dokumentov PDF in besedila. Vse se obdeluje lokalno na vaši napravi.</p>
   </section>
 
   <main>
@@ -1428,7 +1434,8 @@
         <section class="about-panel" aria-labelledby="aboutTitle">
           <div class="about-header-row">
             <svg class="about-brandmark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 6h10M7 10h7M7 14h10M7 18h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="18.7" cy="8" r="2.6" fill="currentColor"/></svg>
-            <h2 id="aboutTitle">O aplikaciji Cirrus Redact</h2>
+            <h2 id="aboutTitle" class="sr-only">O aplikaciji Cirrus Redact</h2>
+            <span class="about-header-lead">Cirrus Redact</span>
             <span class="about-version-badge">v0.1.0.6</span>
           </div>
           <p class="about-intro">Cirrus Redact je odprtokodna aplikacija za zaznavanje, anonimizacijo in psevdonimizacijo osebnih podatkov v dokumentih PDF in slovenskem besedilu. Obdelava poteka lokalno na vaši napravi, zato vsebine dokumentov za analizo ni treba pošiljati na zunanje strežnike.</p>
@@ -1713,6 +1720,20 @@
     // not on the About panel.
     const trust = document.querySelector('.trust-strip');
     if (trust) trust.style.display = (tab === 'pdf' || tab === 'text') ? '' : 'none';
+
+    // Dynamic hero copy: the About tab gets its own title/subtitle so the page
+    // doesn't repeat the marketing headline over the About content.
+    const heroTitle = document.getElementById('heroTitle');
+    const heroSub = document.getElementById('heroSubtitle');
+    if (heroTitle && heroSub) {
+      if (tab === 'about') {
+        heroTitle.textContent = 'O aplikaciji Cirrus Redact';
+        heroSub.textContent = 'Spoznajte, kako aplikacija obdeluje dokumente, varuje zasebnost in omogoča nadzor nad osebnimi podatki.';
+      } else {
+        heroTitle.textContent = 'Anonimizirajte dokumente. Ohranite zasebnost.';
+        heroSub.textContent = 'Samodejno zaznajte in odstranite osebne podatke iz dokumentov PDF in besedila. Vse se obdeluje lokalno na vaši napravi.';
+      }
+    }
   }
 
   function setPdfMode(mode) {
