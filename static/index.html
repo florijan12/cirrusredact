@@ -806,82 +806,206 @@
   .key-warning strong { color: #7c2d12; }
 
   .about-panel h2 {
-    margin: 0 0 0.5rem;
-    font-size: 1.35rem;
+    margin: 0;
+    font-size: 1.25rem;
     letter-spacing: -0.02em;
+  }
+
+  .about-header-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .about-brandmark { color: var(--accent-interactive); flex-shrink: 0; }
+  .about-version-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: rgba(241, 245, 249, 0.9);
+    border: 1px solid var(--hairline);
+    padding: 0.12rem 0.5rem;
+    border-radius: var(--r-badge);
+    margin-left: auto;
   }
 
   .about-intro {
     color: var(--muted);
-    line-height: 1.6;
+    line-height: 1.55;
+    margin: 0.5rem 0 0;
+    max-width: 72ch;
   }
 
-  .about-document {
-      max-width: 820px;
-      margin-top: 1.25rem;
-      padding: 1.5rem;
-      border: 1px solid var(--hairline);
-      border-radius: 20px;
-      max-height: 36vh;
-      overflow-y: auto;
-      background:
-        linear-gradient(180deg, rgba(240, 248, 255, 0.72) 0%, rgba(248, 250, 252, 0.94) 100%),
-        url('/static/sky-bg.png') center / cover no-repeat;
-    }
-
-  .about-section + .about-section {
-    margin-top: 1.25rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--hairline);
+  /* Three benefit cards */
+  .about-benefits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.7rem;
+    margin-top: 1rem;
   }
+  .benefit-card {
+    background: #f8fafc;
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    padding: 0.85rem 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .benefit-icon { color: var(--accent-interactive); margin-bottom: 0.15rem; }
+  .benefit-card strong { font-size: 0.86rem; color: var(--ink); }
+  .benefit-card > span:last-child { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
 
-  .about-document h3 {
-    margin: 0 0 0.45rem;
+  /* How it works flow */
+  .about-flow {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+    margin-top: 1rem;
+    padding: 0.85rem 0.95rem;
+    background: #f8fafc;
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+  }
+  .flow-step {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+  .flow-icon {
+    display: grid;
+    place-items: center;
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid var(--hairline);
+    color: var(--accent-interactive);
+  }
+  .flow-step strong { font-size: 0.78rem; color: var(--ink); }
+  .flow-step > span:last-child { font-size: 0.72rem; color: var(--muted); line-height: 1.35; }
+  .flow-arrow { color: #cbd5e1; font-size: 1rem; margin-top: 0.55rem; flex-shrink: 0; }
+
+  /* Accordion sections (no inner scroll — collapsed by default) */
+  .about-accordion {
+    margin-top: 1rem;
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .about-acc + .about-acc { border-top: 1px solid var(--hairline); }
+  .about-acc > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.7rem 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: #1e293b;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .about-acc > summary::-webkit-details-marker { display: none; }
+  .about-acc > summary::after {
+    content: "\203A";
+    margin-left: auto;
+    color: var(--muted);
+    transform: rotate(90deg);
+    transition: transform 0.18s;
     font-size: 1rem;
   }
-
-  .about-document p,
-  .about-document li {
-    color: var(--muted);
-    font-size: 0.9rem;
-    line-height: 1.7;
+  .about-acc[open] > summary::after { transform: rotate(-90deg); }
+  .about-acc > summary:hover { background: #f8fafc; }
+  .acc-icon {
+    display: inline-flex;
+    color: var(--accent-interactive);
+    flex-shrink: 0;
   }
-
-  .about-document p { margin: 0.4rem 0; }
-  .about-document ul { margin: 0.35rem 0 0; padding-left: 1.2rem; }
-  .about-document li + li { margin-top: 0.35rem; }
-  .about-document strong { color: var(--ink); }
-
-  .about-document .about-note {
-    margin-top: 1.25rem;
-    padding: 1rem 0 0;
-    border-top: 1px solid var(--hairline);
-    border-radius: 0;
-    background: transparent;
-    color: var(--muted);
+  .about-prose {
+    padding: 0 0.95rem 0.85rem;
+    max-width: 75ch;
   }
+  .about-prose p {
+    margin: 0 0 0.7rem;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #334155;
+  }
+  .about-prose ul {
+    margin: 0 0 0.7rem;
+    padding-left: 1.15rem;
+  }
+  .about-prose li {
+    font-size: 0.84rem;
+    line-height: 1.6;
+    color: #334155;
+    margin-bottom: 0.35rem;
+  }
+  .about-prose strong { color: var(--ink); }
+  .about-prose a { color: #1d4ed8; }
+  .about-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.3rem 0 0.7rem;
+    font-size: 0.82rem;
+  }
+  .about-table th, .about-table td {
+    text-align: left;
+    padding: 0.35rem 0.5rem;
+    border-bottom: 1px solid var(--hairline);
+    color: #334155;
+  }
+  .about-table th { color: var(--ink); font-weight: 600; }
+  .about-tech-model { font-size: 0.82rem; color: var(--muted); }
+  .license-links { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.3rem; }
 
-  .about-warning {
-    margin: 1rem 0;
-    padding: 0.85rem 1rem;
+  /* Amber warning — only for the real "verify before export" caution */
+  .about-export-warning {
+    margin-top: 1rem;
+    padding: 0.7rem 0.95rem;
     border: 1px solid #fed7aa;
     border-radius: 14px;
     background: var(--accent-citrus-bg);
     color: #9a3412;
-    font-size: 0.9rem;
-    line-height: 1.6;
-  }
-
-  .about-warning strong { color: #7c2d12; }
-
-  .about-note {
-    padding: 0.85rem 1rem;
-    border-radius: 14px;
-    background: var(--accent-sky-bg);
-    color: var(--accent-sky);
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     line-height: 1.5;
   }
+  .about-export-warning strong { display: block; color: #7c2d12; margin-bottom: 0.2rem; }
+
+  /* Structured footer */
+  .about-footer {
+    margin-top: 1.1rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--hairline);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .about-footer-brand {
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .about-footer-links {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+  }
+  .about-footer-links a { color: var(--accent-interactive); font-weight: 500; text-decoration: none; }
+  .about-footer-links a:hover { text-decoration: underline; }
 
   /* Circular file-picker buttons for the GDPR restore blocks (match .drop-icon) */
     .restore-summary {
@@ -986,6 +1110,18 @@
       color: var(--accent);
     }
 
+  @media (max-width: 900px) {
+    .about-benefits { grid-template-columns: 1fr 1fr; }
+    .about-flow { flex-wrap: wrap; }
+    .flow-arrow { display: none; }
+    .flow-step { flex: 1 1 40%; }
+  }
+  @media (max-width: 620px) {
+    .about-benefits { grid-template-columns: 1fr; }
+    .flow-step { flex: 1 1 100%; }
+    .about-footer { flex-direction: column; align-items: flex-start; }
+  }
+
   @media (max-width: 640px) {
     .nav-wrap { margin-top: 0.75rem; padding: 0 0.75rem; }
     nav { border-radius: 24px; padding: 0.65rem; gap: 0.65rem; flex-wrap: wrap; }
@@ -1023,8 +1159,6 @@
     .batch-file-row label { white-space: normal; }
     .pdf-frame { height: 420px; }
     .about-intro { font-size: 0.85rem; }
-    .about-warning { margin: 0.6rem 0; padding: 0.6rem 0.8rem; }
-    .about-document { margin-top: 0.9rem; }
   }
 
   @media (max-height: 800px) {
@@ -1040,7 +1174,6 @@
     .mode-card { padding: 0.5rem 0.7rem; }
     .mode-card .mc-desc { font-size: 0.72rem; line-height: 1.35; }
     .about-intro { line-height: 1.35; font-size: 0.85rem; margin-bottom: 0.5rem; }
-    .about-warning { margin: 0.5rem 0; padding: 0.55rem 0.7rem; font-size: 0.82rem; }
     .about-document { margin-top: 0.8rem; padding: 1rem; max-height: 30vh; }
     .about-version, .about-contact { margin-top: 0.5rem; }
     .trust-strip { gap: 0.5rem; margin: 0 auto 1rem; }
@@ -1293,58 +1426,139 @@
       <!-- ABOUT PANEL -->
       <div id="panel-about" class="panel" role="tabpanel" aria-labelledby="tab-about" aria-hidden="true">
         <section class="about-panel" aria-labelledby="aboutTitle">
-          <h2 id="aboutTitle">O aplikaciji Cirrus Redact</h2>
-          <p class="about-intro">Cirrus Redact je aplikacija za trajno anonimizacijo ali psevdonimizacijo osebnih podatkov v slovenskih PDF dokumentih in besedilu, ki vso obdelavo izvaja lokalno na vaši napravi.</p>
-          <p class="about-warning"><strong>Licenca:</strong> aplikacija Cirrus Redact se distribuira pod licenco <strong>AGPL-3.0</strong> z dovoljeno komercialno uporabo. Celotna programska oprema in izvorna koda (Corresponding Source) se ponujata skladno z zahtevami AGPL — glej <code>_internal/LICENSES</code> in <code>SOURCE_OFFER.txt</code> v paketu.</p>
-          <div class="about-document">
-            <section class="about-section">
-              <h3>1. Način obdelave</h3>
-              <p>V tej različici se dokumenti in besedilo obdelajo lokalno na vaši napravi. Vsebina dokumentov se ne pošilja na zunanji strežnik aplikacije.</p>
-            </section>
-            <section class="about-section">
-              <h3>2. Dva načina obdelave</h3>
-              <p>Trajna anonimizacija odstrani zaznane podatke, psevdonimizacija pa jih nadomesti z oznakami.</p>
-            </section>
-            <section class="about-section">
-              <h3>3. Odgovornost</h3>
-                            <p>Kot uporabnik (oseba ali organizacija) ste odgovorni za zakonito obdelavo, varno shranjevanje dokumentov in ključev ter končni pregled. Razvijalec ostaja odgovoren za varnost programske opreme, licence in točne informacije.</p>
-            </section>
-            <section class="about-section">
-              <h3>4. GDPR in ZVOP-2</h3>
-              <ul>
-                <li>Za obdelavo osebnih podatkov mora obstajati ustrezna pravna podlaga.</li>
-                <li>Uporabnik ali namestitev mora določiti upravljavca, morebitnega obdelovalca, namene, roke hrambe in pravice posameznikov.</li>
-                <li>DPIA je lahko potrebna, kadar je obdelava verjetno visoko tvegana.</li>
-                <li>Psevdonimizirani podatki še vedno ostanejo osebni podatki, dokler obstaja ključ za ponovno povezavo.</li>
-                <li>Pri prenosu v tretje države je potreben ustrezen pravni mehanizem.</li>
-              </ul>
-            </section>
-            <section class="about-section">
-              <h3>5. Varnost</h3>
-              <ul>
-                <li>Osebnih podatkov ne zapisujte v dnevnike, analitiko ali nezaščitene sisteme.</li>
-                <li>Ključ za obnovitev shranjujte ločeno in varno ter ga delite le po potrebi.</li>
-                <li>Lokalni strežnik naj bo omejen na localhost/127.0.0.1.</li>
-              </ul>
-            </section>
-            <section class="about-section">
-              <h3>6. Ročni pregled in anonimizacija</h3>
-              <ul>
-                <li>Model in OCR lahko izpustita osebne podatke; pred končno uporabo ročno preverite celoten dokument.</li>
-                <li>Možnost »Odstrani metapodatke PDF« samodejno izbriše avtorja, naslov, datume in XMP metapodatke; priponke, anotacije in skriti tekst še vedno preglejte ročno.</li>
-                <li>Če najdete izpuščene podatke, dodajte besedo na seznam in ponovno obdelajte dokument.</li>
-              </ul>
-            </section>
-            <section class="about-section">
-              <h3>7. Licence in odvisnosti</h3>
-              <ul>
-                <li><strong>PyMuPDF</strong> se uporablja pod licenco <strong>AGPLv3</strong>. Pri mrežni distribuciji lahko uporabniki zahtevajo ustrezno izvirno kodo pod AGPL. Za spremenjene različice veljajo AGPL obveznosti, v generiranih PDF-jih pa je treba ohraniti ustrezne metapodatke. Pred distribucijo preverite vse obveznosti.</li>
-                <li>Model <strong>martinkorelic/rudar-gliner2-sl-pii</strong> (edini model, vključen v paket) je na voljo pod licenco <strong>Apache-2.0</strong>.</li>
-              </ul>
-            </section>
+          <div class="about-header-row">
+            <svg class="about-brandmark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 6h10M7 10h7M7 14h10M7 18h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="18.7" cy="8" r="2.6" fill="currentColor"/></svg>
+            <h2 id="aboutTitle">O aplikaciji Cirrus Redact</h2>
+            <span class="about-version-badge">v0.1.0.6</span>
           </div>
-          <p class="about-version">Verzija 0.1.0.6</p>
-          <p class="about-contact">Kontakt: <a href="mailto:info@cirrusredact.com">info@cirrusredact.com</a> · Splet: <a href="https://cirrusredact.com">cirrusredact.com</a> · Izvorna koda (AGPL): <a href="https://github.com/florijan12/cirrusredact">github.com/florijan12/cirrusredact</a></p>
+          <p class="about-intro">Cirrus Redact je odprtokodna aplikacija za zaznavanje, anonimizacijo in psevdonimizacijo osebnih podatkov v dokumentih PDF in slovenskem besedilu. Obdelava poteka lokalno na vaši napravi, zato vsebine dokumentov za analizo ni treba pošiljati na zunanje strežnike.</p>
+
+          <div class="about-benefits">
+            <div class="benefit-card">
+              <span class="benefit-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <strong>Lokalna obdelava</strong>
+              <span>Dokumenti in besedilo se obdelujejo neposredno na vaši napravi, brez pošiljanja vsebine na zunanje strežnike.</span>
+            </div>
+            <div class="benefit-card">
+              <span class="benefit-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></svg></span>
+              <strong>Ročni pregled</strong>
+              <span>Pred izvozom lahko pregledate zaznane osebne podatke in po potrebi dopolnite seznam za odstranitev.</span>
+            </div>
+            <div class="benefit-card">
+              <span class="benefit-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span>
+              <strong>Odprta koda</strong>
+              <span>Izvorna koda aplikacije je javno dostopna in omogoča neodvisen pregled delovanja programske opreme.</span>
+            </div>
+          </div>
+
+          <div class="about-flow" aria-label="Kako deluje">
+            <div class="flow-step"><span class="flow-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M12 12v6"/><path d="m15 15-3-3-3 3"/></svg></span><strong>Izberite dokument</strong><span>Dodajte PDF ali vnesite besedilo.</span></div>
+            <div class="flow-arrow" aria-hidden="true">&rarr;</div>
+            <div class="flow-step"><span class="flow-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></svg></span><strong>Zaznajte podatke</strong><span>Model in pravila poiščejo možne osebne podatke.</span></div>
+            <div class="flow-arrow" aria-hidden="true">&rarr;</div>
+            <div class="flow-step"><span class="flow-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg></span><strong>Preglejte rezultate</strong><span>Odstranite napačne in dopolnite manjkajoče zaznave.</span></div>
+            <div class="flow-arrow" aria-hidden="true">&rarr;</div>
+            <div class="flow-step"><span class="flow-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></span><strong>Izvozite dokument</strong><span>Izvoz v skladu z izbranim načinom obdelave.</span></div>
+          </div>
+
+          <div class="about-accordion">
+            <details class="about-acc">
+              <summary><span class="acc-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span>Zasebnost in varnost</summary>
+              <div class="about-prose">
+                <p>Cirrus Redact obdeluje dokumente in besedilo na vaši napravi. Vsebina dokumentov se za analizo ne pošilja na zunanje strežnike. Lokalna storitev je dostopna samo prek povratnega omrežnega vmesnika naprave (<code>localhost</code>).</p>
+                <p>Za varno uporabo priporočamo:</p>
+                <ul>
+                  <li>Omejite dostop do izvornih in obdelanih dokumentov.</li>
+                  <li>Ključ za obnovitev hranite ločeno od psevdonimiziranega dokumenta in ga zaščitite pred nepooblaščenim dostopom.</li>
+                  <li>Ključ posredujte samo pooblaščenim osebam.</li>
+                  <li>Dokumentov z osebnimi podatki ne shranjujte na nezaščitenih ali javno dostopnih lokacijah.</li>
+                  <li>Pred deljenjem preverite vsebino in metapodatke dokumenta.</li>
+                </ul>
+              </div>
+            </details>
+            <details class="about-acc">
+              <summary><span class="acc-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></svg></span>Pregled pred izvozom</summary>
+              <div class="about-prose">
+                <p>Samodejno zaznavanje je pomoč pri prepoznavanju osebnih podatkov in ne nadomešča ročnega pregleda. Pred uporabo ali deljenjem obdelanega dokumenta:</p>
+                <ul>
+                  <li>Preglejte vse strani dokumenta.</li>
+                  <li>Preverite pravilnost zaznanih podatkov in dopolnite manjkajoče zaznave.</li>
+                  <li>Preverite slike, priponke, komentarje in skrito besedilo.</li>
+                  <li>Preglejte metapodatke dokumenta. Možnost »Odstrani metapodatke PDF« izbriše avtorja, naslov, datume in XMP metapodatke; priponk, anotacij in skritega besedila pa ne odstrani samodejno.</li>
+                  <li>Preverite, ali je posameznika še mogoče prepoznati iz preostale vsebine in konteksta.</li>
+                </ul>
+              </div>
+            </details>
+            <details class="about-acc">
+              <summary><span class="acc-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>Varstvo osebnih podatkov – GDPR in ZVOP-2</summary>
+              <div class="about-prose">
+                <p>Cirrus Redact je orodje za zmanjševanje izpostavljenosti osebnih podatkov. Uporaba aplikacije sama po sebi ne zagotavlja skladnosti s Splošno uredbo o varstvu podatkov (GDPR) ali Zakonom o varstvu osebnih podatkov (ZVOP-2).</p>
+                <p>Pri uporabi v organizaciji je treba med drugim:</p>
+                <ul>
+                  <li>zagotoviti ustrezno pravno podlago za obdelavo;</li>
+                  <li>organizacija mora glede na dejanske okoliščine obdelave opredeliti vloge upravljavca in morebitnih obdelovalcev ter določiti namen obdelave in roke hrambe;</li>
+                  <li>zagotoviti ustrezne tehnične in organizacijske varnostne ukrepe;</li>
+                  <li>po potrebi izvesti oceno učinka v zvezi z varstvom podatkov (DPIA).</li>
+                </ul>
+                <p><strong>Psevdonimizacija ni enaka anonimizaciji.</strong> Psevdonimizirani podatki praviloma ostajajo osebni podatki, kadar je posameznika mogoče ponovno identificirati z razumno verjetnimi sredstvi – tudi če ključ izbrišete, lahko preostala vsebina in kontekst še vedno omogočata identifikacijo.</p>
+                <p>Pri pravnih vprašanjih se posvetujte s pooblaščeno osebo za varstvo podatkov ali pravnim svetovalcem.</p>
+              </div>
+            </details>
+            <details class="about-acc">
+              <summary><span class="acc-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg></span>Omejitve in odgovorna uporaba</summary>
+              <div class="about-prose">
+                <p>Natančnost zaznavanja je odvisna od kakovosti dokumenta, jezika, oblike zapisa in konteksta. Aplikacija lahko posamezne osebne podatke spregleda, napačno označi podatke, ki niso osebni, ali nepravilno prepozna besedilo v skeniranih dokumentih.</p>
+                <p>Uporabnik mora pred nadaljnjo uporabo preveriti ustreznost obdelanega dokumenta. Uporabnik (oseba ali organizacija) je odgovoren za zakonito obdelavo, varno shranjevanje dokumentov in ključev ter končni pregled.</p>
+              </div>
+            </details>
+            <details class="about-acc">
+              <summary><span class="acc-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg></span>Tehnologija zaznavanja</summary>
+              <div class="about-prose">
+                <p>Cirrus Redact uporablja hibridni pristop, ki združuje jezikovni model za prepoznavanje osebnih podatkov v kontekstu in pravila za zaznavanje strukturiranih zapisov.</p>
+                <table class="about-table">
+                  <tr><th>Tehnologija</th><th>Namen</th></tr>
+                  <tr><td>Slovenski jezikovni model (GLiNER2)</td><td>Prepoznavanje osebnih podatkov v kontekstu</td></tr>
+                  <tr><td>Pravila zaznavanja</td><td>Prepoznavanje strukturiranih zapisov (npr. davčne številke, e-pošta)</td></tr>
+                  <tr><td>OCR (Tesseract)</td><td>Prepoznavanje besedila v skeniranih dokumentih</td></tr>
+                  <tr><td>PyMuPDF</td><td>Obdelava dokumentov PDF</td></tr>
+                  <tr><td>Lokalna obdelava</td><td>Izvajanje analize na uporabnikovi napravi</td></tr>
+                </table>
+                <p class="about-tech-model">Uporabljeni jezikovni model: <a href="https://huggingface.co/martinkorelic/rudar-gliner2-sl-pii" target="_blank" rel="noopener">martinkorelic/rudar-gliner2-sl-pii</a></p>
+              </div>
+            </details>
+            <details class="about-acc">
+              <summary><span class="acc-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span>Licence in programske komponente</summary>
+              <div class="about-prose">
+                <table class="about-table">
+                  <tr><th>Komponenta</th><th>Licenca</th></tr>
+                  <tr><td>Cirrus Redact</td><td>AGPL-3.0</td></tr>
+                  <tr><td>PyMuPDF</td><td>AGPL-3.0</td></tr>
+                  <tr><td>rudar-gliner2-sl-pii</td><td>Apache-2.0</td></tr>
+                  <tr><td>Druge komponente</td><td>Različne licence</td></tr>
+                </table>
+                <p>Cirrus Redact je odprtokodna programska oprema. Komercialna uporaba je dovoljena ob upoštevanju pogojev veljavnih licenc. Celotna programska oprema in izvorna koda (Corresponding Source) se ponujata skladno z zahtevami AGPL.</p>
+                <div class="license-links">
+                  <a class="btn-ghost" style="text-decoration:none;" href="https://github.com/florijan12/cirrusredact" target="_blank" rel="noopener">Izvorna koda ↗</a>
+                  <a class="btn-ghost" style="text-decoration:none;" href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">Pogoji licence ↗</a>
+                </div>
+                <p style="font-size:0.78rem; color:var(--muted); margin-top:0.6rem;">Lokalne kopije: <code>_internal/LICENSES</code> in <code>SOURCE_OFFER.txt</code> v namestitvenem paketu.</p>
+              </div>
+            </details>
+          </div>
+
+          <div class="about-export-warning" role="note">
+            <strong>&#9888; Pred izvozom vedno preglejte dokument.</strong>
+            Samodejno zaznavanje in optično prepoznavanje znakov (OCR) lahko spregledata osebne podatke. Preverite tudi slike, priponke, komentarje, skrito besedilo in metapodatke dokumenta.
+          </div>
+
+          <footer class="about-footer">
+            <div class="about-footer-brand">Cirrus Redact <span class="about-version-badge">v0.1.0.6</span></div>
+            <div class="about-footer-links">
+              <a href="mailto:info@cirrusredact.com">Kontakt</a>
+              <a href="https://cirrusredact.com" target="_blank" rel="noopener">Spletna stran ↗</a>
+              <a href="https://github.com/florijan12/cirrusredact" target="_blank" rel="noopener">Izvorna koda ↗</a>
+            </div>
+          </footer>
         </section>
       </div>
 
