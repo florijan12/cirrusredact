@@ -387,18 +387,18 @@
       <div class="steps">
         <div class="step cloud-surface">
           <span class="num" aria-hidden="true">1</span>
-          <h3>Prenesite in zaženite</h3>
-          <p>Namestite iz Microsoft Store in zaženite Cirrus Redact. Prvi zagon naloži model (1–3 minute).</p>
+          <h3>Dodajte vsebino</h3>
+          <p>Namestite iz Microsoft Store in zaženite Cirrus Redact. Izberite PDF datoteke ali prilepite besedilo. Prvi zagon naloži model (1–3 minute).</p>
         </div>
         <div class="step cloud-surface">
           <span class="num" aria-hidden="true">2</span>
-          <h3>Izberite PDF-je</h3>
-          <p>Povlecite eno ali več PDF datotek, nastavite prag zaupanja in analizirajte.</p>
+          <h3>Izberite način</h3>
+          <p>Izberite <strong>anonimizacijo</strong> (trajna odstranitev) ali <strong>psevdonimizacijo</strong> (zamenjava z oznakami). Občutljivost zaznavanja prilagodite v naprednih nastavitvah.</p>
         </div>
         <div class="step cloud-surface">
           <span class="num" aria-hidden="true">3</span>
-          <h3>Preglejte in prenesite</h3>
-          <p>Ročno preverite zaznane podatke, potrdite in prenesite obdelan PDF (ali ZIP za več datotek).</p>
+          <h3>Preverite in shranite</h3>
+          <p>Preglejte zaznane podatke (ali obdelano besedilo), potrdite in prenesite obdelan PDF (ali ZIP za več datotek).</p>
         </div>
       </div>
 
@@ -410,7 +410,7 @@
           <h3>Hibridno zaznavanje</h3>
           <p>Kombinacija slovenskega jezikovnega modela in pravil za slovenske identifikatorje
              (EMŠO, davčna številka, IBAN, registrska tablica, telefon, naslov) zazna osebne podatke
-             v besedilu. <strong>Občutljivost zaznavanja</strong> lahko prilagodite sami.</p>
+             v besedilu. <strong>Občutljivost zaznavanja</strong> lahko prilagodite sami pod »Napredne nastavitve«.</p>
         </div>
         <div class="step cloud-surface">
           <h3>OCR za skenirane dokumente</h3>
@@ -419,9 +419,10 @@
         </div>
         <div class="step cloud-surface">
           <h3>Dva načina obdelave</h3>
-          <p><strong>Trajna anonimizacija</strong> podatke fizično odstrani iz strukture PDF-ja.
+          <p><strong>Anonimizacija</strong> podatke fizično odstrani iz strukture PDF-ja.
              <strong>Psevdonimizacija</strong> jih nadomesti z oznakami (npr. <code>[OSEBA_1]</code>)
-             in ustvari GDPR ključ za morebitno obnovitev — shranite ga ločeno in varno.</p>
+             in ustvari <strong>ključ za obnovitev</strong> (nešifriran JSON) — hranite ga ločeno od
+             dokumenta in zaščitite pred nepooblaščenim dostopom.</p>
         </div>
         <div class="step cloud-surface">
           <h3>Ročni pregled odloča</h3>
@@ -509,9 +510,10 @@
           </div>
           <div class="download-row">
             <!-- Primarni prenos: Microsoft Store (MSIX). Store upravlja licenciranje + naročnino.
-                 Prijavite paket CirrusRedactApp_v3.msix v Partner Center; po objavi sem vnesite
-                 dejanski Store URL v spodnji gumb. Prehodni RAR je sekundarni/preview. -->
+                 Prijavite aktualni paket CirrusRedactApp (MSIX) v Partner Center; po objavi vnesite
+                 dejanski Store URL v spodnji gumb. Trenutna različica: 0.1.0.7. -->
             <a class="btn-obsidian" href="https://www.microsoft.com/store/apps" target="_blank" rel="noopener">Namesti iz Microsoft Store &darr;</a>
+            <a class="btn-ghost" href="https://github.com/florijan12/cirrusredact/releases" target="_blank" rel="noopener">Zgodovina sprememb &nearr;</a>
             <div class="download-meta">
               Windows 10/11 (x64) · izvorna namestitev pogonske aplikacije (MSIX) · brez nameščanja Pythona<br>
               Po namestitvi: zaženite <strong>Cirrus Redact</strong> iz menija Start.
@@ -635,8 +637,17 @@
             </details>
 
       <details>
+        <summary>Ali je ključ za obnovitev šifriran?</summary>
+        <p>Ne. Ključ za obnovitev (pri psevdonimizaciji) je <strong>nešifrirana datoteka JSON</strong>,
+           ki vsebuje preslikavo med psevdonimi in izvirnimi vrednostmi. Hranite ga ločeno od
+           psevdonimiziranega dokumenta in ga ne posredujte nepooblaščenim osebam. Pri paketni
+           obdelavi so ključi shranjeni v ločeni mapi <code>kljuci/</code> znotraj ZIP-a.</p>
+      </details>
+
+      <details>
         <summary>Model lahko kaj izpusti?</summary>
-        <p>Da — model in OCR lahko izpustita osebne podatke. Pred končno uporabo vedno ročno preverite
+        <p>Da — model in OCR lahko izpustita osebne podatke. Če aplikacija ne zazna ničesar, to še ne
+           pomeni, da dokument nima osebnih podatkov. Pred končno uporabo vedno ročno preverite
            celoten dokument, vključno z metapodatki, priponkami in skritim tekstom.</p>
       </details>
     </section>
