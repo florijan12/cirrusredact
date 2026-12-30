@@ -837,8 +837,9 @@
   }
 
   .about-intro {
-    color: var(--muted);
-    line-height: 1.55;
+    color: #475569;
+    font-size: 0.97rem;
+    line-height: 1.65;
     margin: 0.5rem 0 0;
     max-width: 72ch;
   }
@@ -847,32 +848,34 @@
   .about-benefits {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 0.7rem;
-    margin-top: 1rem;
+    gap: 0.875rem;
+    margin-top: 1.5rem;
   }
   .benefit-card {
     background: #f8fafc;
     border: 1px solid var(--hairline);
     border-radius: 16px;
-    padding: 0.85rem 0.95rem;
+    padding: 1.1rem;
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.4rem;
   }
-  .benefit-icon { color: var(--accent-interactive); margin-bottom: 0.15rem; }
-  .benefit-card strong { font-size: 0.86rem; color: var(--ink); }
-  .benefit-card > span:last-child { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+  .benefit-icon { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; margin-bottom: 0.4rem; color: #1d4ed8; background: #eff6ff; }
+  .benefit-card:nth-child(1) .benefit-icon { color: #047857; background: #ecfdf5; }
+  .benefit-card:nth-child(2) .benefit-icon { color: #1d4ed8; background: #eff6ff; }
+  .benefit-card:nth-child(3) .benefit-icon { color: #6d28d9; background: #f5f3ff; }
+  .benefit-card strong { font-size: 0.95rem; color: var(--ink); }
+  .benefit-card > span:last-child { font-size: 0.875rem; color: #475569; line-height: 1.55; }
 
   /* How it works flow */
   .about-flow {
     display: flex;
     align-items: flex-start;
-    gap: 0.4rem;
-    margin-top: 1rem;
-    padding: 0.85rem 0.95rem;
-    background: #f8fafc;
-    border: 1px solid var(--hairline);
-    border-radius: 16px;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding: 0.75rem 0;
+    background: transparent;
+    border: none;
   }
   .flow-step {
     flex: 1;
@@ -886,19 +889,28 @@
   .flow-icon {
     display: grid;
     place-items: center;
-    width: 34px; height: 34px;
-    border-radius: 10px;
-    background: #fff;
-    border: 1px solid var(--hairline);
-    color: var(--accent-interactive);
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    background: #eff6ff;
+    border: none;
+    color: #2563eb;
+    margin-bottom: 0.35rem;
   }
-  .flow-step strong { font-size: 0.78rem; color: var(--ink); }
-  .flow-step > span:last-child { font-size: 0.72rem; color: var(--muted); line-height: 1.35; }
-  .flow-arrow { color: #cbd5e1; font-size: 1rem; margin-top: 0.55rem; flex-shrink: 0; }
+  .flow-step strong { font-size: 0.875rem; color: var(--ink); }
+  .flow-step > span:last-child { font-size: 0.8125rem; color: #475569; line-height: 1.5; }
+  .flow-arrow { color: #94a3b8; font-size: 1rem; margin-top: 0.75rem; flex-shrink: 0; }
+
+  .about-subhead {
+    margin: 1.5rem 0 0.6rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
 
   /* Accordion sections (no inner scroll — collapsed by default) */
   .about-accordion {
-    margin-top: 1rem;
+    margin-top: 1.5rem;
     border: 1px solid var(--hairline);
     border-radius: 16px;
     overflow: hidden;
@@ -913,7 +925,8 @@
     align-items: center;
     gap: 0.55rem;
     font-weight: 600;
-    font-size: 0.88rem;
+    font-size: 0.9375rem;
+    min-height: 52px;
     color: #1e293b;
     user-select: none;
     transition: background 0.15s;
@@ -931,17 +944,20 @@
   .about-acc > summary:hover { background: #f8fafc; }
   .acc-icon {
     display: inline-flex;
-    color: var(--accent-interactive);
+    color: #64748b;
     flex-shrink: 0;
   }
+  .about-acc[open] .acc-icon { color: #2563eb; }
+  .about-acc[open] > summary { background: #f8fafc; color: #0f172a; }
+  .about-acc > summary:focus-visible { outline: 3px solid #2563eb; outline-offset: -3px; }
   .about-prose {
     padding: 0 0.95rem 0.85rem;
     max-width: 75ch;
   }
   .about-prose p {
     margin: 0 0 0.7rem;
-    font-size: 0.86rem;
-    line-height: 1.65;
+    font-size: 0.925rem;
+    line-height: 1.7;
     color: #334155;
   }
   .about-prose ul {
@@ -949,18 +965,19 @@
     padding-left: 1.15rem;
   }
   .about-prose li {
-    font-size: 0.84rem;
-    line-height: 1.6;
+    font-size: 0.925rem;
+    line-height: 1.7;
     color: #334155;
     margin-bottom: 0.35rem;
   }
   .about-prose strong { color: var(--ink); }
   .about-prose a { color: #1d4ed8; }
+  .about-prose, .about-prose a, .about-prose code, .about-table td { overflow-wrap: anywhere; }
   .about-table {
     width: 100%;
     border-collapse: collapse;
     margin: 0.3rem 0 0.7rem;
-    font-size: 0.82rem;
+    font-size: 0.875rem;
   }
   .about-table th, .about-table td {
     text-align: left;
@@ -974,7 +991,7 @@
 
   /* Amber warning — only for the real "verify before export" caution */
   .about-export-warning {
-    margin-top: 1rem;
+    margin-top: 1.5rem;
     padding: 0.7rem 0.95rem;
     border: 1px solid #fed7aa;
     border-radius: 14px;
@@ -987,8 +1004,8 @@
 
   /* Structured footer */
   .about-footer {
-    margin-top: 1.1rem;
-    padding-top: 0.85rem;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
     border-top: 1px solid var(--hairline);
     display: flex;
     align-items: center;
@@ -1008,7 +1025,7 @@
     display: flex;
     gap: 1rem;
     flex-wrap: wrap;
-    font-size: 0.8rem;
+    font-size: 0.875rem;
   }
   .about-footer-links a { color: var(--accent-interactive); font-weight: 500; text-decoration: none; }
   .about-footer-links a:hover { text-decoration: underline; }
@@ -1113,7 +1130,7 @@
       font-size: 0.8rem;
     }
     .about-contact a {
-      color: var(--accent);
+      color: var(--accent-interactive);
     }
 
   @media (max-width: 900px) {
@@ -1121,6 +1138,7 @@
     .about-flow { flex-wrap: wrap; }
     .flow-arrow { display: none; }
     .flow-step { flex: 1 1 40%; }
+    .benefit-card:last-child { grid-column: 1 / -1; }
   }
   @media (max-width: 620px) {
     .about-benefits { grid-template-columns: 1fr; }
@@ -1449,7 +1467,7 @@
             <div class="benefit-card">
               <span class="benefit-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></svg></span>
               <strong>Ročni pregled</strong>
-              <span>Pred izvozom lahko pregledate zaznane osebne podatke in po potrebi dopolnite seznam za odstranitev.</span>
+              <span>Pri obdelavi PDF-jev lahko preverite zaznane podatke in dodate tiste, ki jih aplikacija spregleda.</span>
             </div>
             <div class="benefit-card">
               <span class="benefit-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span>
@@ -1458,14 +1476,15 @@
             </div>
           </div>
 
+          <h3 class="about-subhead">Kako deluje</h3>
           <div class="about-flow" aria-label="Kako deluje">
-            <div class="flow-step"><span class="flow-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M12 12v6"/><path d="m15 15-3-3-3 3"/></svg></span><strong>Izberite dokument</strong><span>Dodajte PDF ali vnesite besedilo.</span></div>
+            <div class="flow-step"><span class="flow-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M12 12v6"/><path d="m15 15-3-3-3 3"/></svg></span><strong>Dodajte vsebino</strong><span>Izberite PDF ali prilepite besedilo.</span></div>
             <div class="flow-arrow" aria-hidden="true">&rarr;</div>
-            <div class="flow-step"><span class="flow-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></svg></span><strong>Zaznajte podatke</strong><span>Model in pravila poiščejo možne osebne podatke.</span></div>
+            <div class="flow-step"><span class="flow-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></svg></span><strong>Izberite način</strong><span>Odstranitev podatkov ali psevdonimizacija.</span></div>
             <div class="flow-arrow" aria-hidden="true">&rarr;</div>
-            <div class="flow-step"><span class="flow-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg></span><strong>Preglejte rezultate</strong><span>Odstranite napačne in dopolnite manjkajoče zaznave.</span></div>
+            <div class="flow-step"><span class="flow-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg></span><strong>Preverite rezultate</strong><span>Preglejte zaznane podatke oziroma obdelano vsebino.</span></div>
             <div class="flow-arrow" aria-hidden="true">&rarr;</div>
-            <div class="flow-step"><span class="flow-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></span><strong>Izvozite dokument</strong><span>Izvoz v skladu z izbranim načinom obdelave.</span></div>
+            <div class="flow-step"><span class="flow-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></span><strong>Shranite rezultat</strong><span>Prenesite dokument ali kopirajte besedilo.</span></div>
           </div>
 
           <div class="about-accordion">
@@ -1481,6 +1500,27 @@
                   <li>Dokumentov z osebnimi podatki ne shranjujte na nezaščitenih ali javno dostopnih lokacijah.</li>
                   <li>Pred deljenjem preverite vsebino in metapodatke dokumenta.</li>
                 </ul>
+              </div>
+            </details>
+            <details class="about-acc">
+              <summary><span class="acc-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg></span>Anonimizacija in psevdonimizacija</summary>
+              <div class="about-prose">
+                <p>Orodje ponuja dva načina zaščite podatkov. Razlika med njima je pomembna za razumevanje rezultata.</p>
+                <table class="about-table">
+                  <tr><th>Lastnost</th><th>Anonimizacija</th><th>Psevdonimizacija</th></tr>
+                  <tr><td>Namen</td><td>Odstranitev izbranih podatkov</td><td>Nadomestitev podatkov z oznakami</td></tr>
+                  <tr><td>Primer rezultata</td><td>[izbrisano]</td><td><code>[OSEBA_1]</code></td></tr>
+                  <tr><td>Ključ za obnovitev</td><td>Ne</td><td>Da (nešifriran JSON)</td></tr>
+                  <tr><td>Obnovitev prek aplikacije</td><td>Ne</td><td>Z ustreznim ključem</td></tr>
+                  <tr><td>Status osebnih podatkov</td><td>Odvisen od možnosti ponovne identifikacije</td><td>Praviloma ostajajo osebni podatki</td></tr>
+                </table>
+                <p><strong>Primer</strong> — izvirno besedilo:</p>
+                <p><em>Janez Novak je dne 15. marca vložil zahtevo za izdajo potrdila.</em></p>
+                <p>Po anonimizaciji:</p>
+                <p><em>[izbrisano] je dne 15. marca vložil zahtevo za izdajo potrdila.</em></p>
+                <p>Po psevdonimizaciji:</p>
+                <p><em><code>[OSEBA_1]</code> je dne 15. marca vložil zahtevo za izdajo potrdila.</em></p>
+                <p><strong>Pomembno:</strong> odstranitev imen in drugih neposrednih identifikatorjev sama po sebi še ne pomeni, da je dokument anonimiziran. Posameznika je mogoče prepoznati tudi iz kombinacije preostalih podatkov in konteksta.</p>
               </div>
             </details>
             <details class="about-acc">
@@ -1500,10 +1540,12 @@
               <summary><span class="acc-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>Varstvo osebnih podatkov – GDPR in ZVOP-2</summary>
               <div class="about-prose">
                 <p>Cirrus Redact je orodje za zmanjševanje izpostavljenosti osebnih podatkov. Uporaba aplikacije sama po sebi ne zagotavlja skladnosti s Splošno uredbo o varstvu podatkov (GDPR) ali Zakonom o varstvu osebnih podatkov (ZVOP-2).</p>
-                <p>Pri uporabi v organizaciji je treba med drugim:</p>
+                <p>Pri uporabi v organizaciji je treba glede na okoliščine obdelave med drugim:</p>
                 <ul>
                   <li>zagotoviti ustrezno pravno podlago za obdelavo;</li>
-                  <li>organizacija mora glede na dejanske okoliščine obdelave opredeliti vloge upravljavca in morebitnih obdelovalcev ter določiti namen obdelave in roke hrambe;</li>
+                  <li>opredeliti namen in obseg obdelave;</li>
+                  <li>določiti vloge upravljavca in morebitnih obdelovalcev;</li>
+                  <li>določiti ustrezne roke hrambe;</li>
                   <li>zagotoviti ustrezne tehnične in organizacijske varnostne ukrepe;</li>
                   <li>po potrebi izvesti oceno učinka v zvezi z varstvom podatkov (DPIA).</li>
                 </ul>
@@ -1515,6 +1557,7 @@
               <summary><span class="acc-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg></span>Omejitve in odgovorna uporaba</summary>
               <div class="about-prose">
                 <p>Natančnost zaznavanja je odvisna od kakovosti dokumenta, jezika, oblike zapisa in konteksta. Aplikacija lahko posamezne osebne podatke spregleda, napačno označi podatke, ki niso osebni, ali nepravilno prepozna besedilo v skeniranih dokumentih.</p>
+                <p>Če aplikacija ne zazna nobenega osebnega podatka, to še ne pomeni, da dokument osebnih podatkov ne vsebuje. Rezultat je odvisen od kakovosti besedila, dokumenta, nastavitev zaznavanja in uporabljenih tehnologij — zato je treba dokument vedno ročno pregledati.</p>
                 <p>Uporabnik mora pred nadaljnjo uporabo preveriti ustreznost obdelanega dokumenta. Uporabnik (oseba ali organizacija) je odgovoren za zakonito obdelavo, varno shranjevanje dokumentov in ključev ter končni pregled.</p>
               </div>
             </details>
@@ -1541,6 +1584,7 @@
                   <tr><td>Cirrus Redact</td><td>AGPL-3.0</td></tr>
                   <tr><td>PyMuPDF</td><td>AGPL-3.0</td></tr>
                   <tr><td>rudar-gliner2-sl-pii</td><td>Apache-2.0</td></tr>
+                  <tr><td>Tesseract OCR</td><td>Apache-2.0</td></tr>
                   <tr><td>Druge komponente</td><td>Različne licence</td></tr>
                 </table>
                 <p>Cirrus Redact je odprtokodna programska oprema. Komercialna uporaba je dovoljena ob upoštevanju pogojev veljavnih licenc. Celotna programska oprema in izvorna koda (Corresponding Source) se ponujata skladno z zahtevami AGPL.</p>
@@ -1564,6 +1608,7 @@
               <a href="mailto:info@cirrusredact.com">Kontakt</a>
               <a href="https://cirrusredact.com" target="_blank" rel="noopener">Spletna stran ↗</a>
               <a href="https://github.com/florijan12/cirrusredact" target="_blank" rel="noopener">Izvorna koda ↗</a>
+              <a href="https://github.com/florijan12/cirrusredact/releases" target="_blank" rel="noopener">Spremembe ↗</a>
             </div>
           </footer>
         </section>
@@ -1574,7 +1619,7 @@
 
   <section class="trust-strip" aria-label="Zaščita zasebnosti">
     <div class="trust-item"><span class="trust-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span><span><strong>Lokalna obdelava</strong><br>Dokumenti se obdelujejo na vaši napravi.</span></div>
-    <div class="trust-item"><span class="trust-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span><strong>Brez prenosa dokumentov</strong><br>Vaše datoteke se ne pošiljajo na strežnik.</span></div>
+    <div class="trust-item"><span class="trust-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span><strong>Brez zunanjega prenosa</strong><br>Vaše datoteke se ne pošiljajo na zunanje strežnike.</span></div>
     <div class="trust-item"><span class="trust-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Ročni pregled</strong><br>Pred izvozom pregledate vse zaznane podatke.</span></div>
   </section>
 
@@ -1699,7 +1744,7 @@
   }
 
   function keyWarningHtml() {
-    return '<p class="key-warning"><strong>Pozor:</strong> ključ za obnovitev omogoča ponovno povezavo psevdonimov z izvirnimi podatki. Shranjujte ga ločeno in varno.</p>';
+    return '<p class="key-warning"><strong>Ključ vsebuje izvirne osebne podatke in NI šifriran.</strong> Datoteka JSON je nešifrirana preslikava med psevdonimi in izvirnimi vrednostmi. Hranite jo ločeno od psevdonimiziranega dokumenta, zaščitite pred nepooblaščenim dostopom in dokumenta ter ključa ne pošiljajte skupaj.</p>';
   }
 
   function switchTab(tab) {
@@ -1744,6 +1789,9 @@
     pseudoButton.classList.toggle('active', mode === 'pseudonymize');
     redactButton.setAttribute('aria-pressed', String(mode === 'redact'));
     pseudoButton.setAttribute('aria-pressed', String(mode === 'pseudonymize'));
+    // role="radio" requires aria-checked to reflect selection for screen readers
+    redactButton.setAttribute('aria-checked', String(mode === 'redact'));
+    pseudoButton.setAttribute('aria-checked', String(mode === 'pseudonymize'));
     // dim the unselected card
     redactButton.classList.toggle('unchecked', mode !== 'redact');
     pseudoButton.classList.toggle('unchecked', mode !== 'pseudonymize');
@@ -1758,6 +1806,8 @@
     pseudoButton.classList.toggle('active', mode === 'pseudonymize');
     redactButton.setAttribute('aria-pressed', String(mode === 'redact'));
     pseudoButton.setAttribute('aria-pressed', String(mode === 'pseudonymize'));
+    redactButton.setAttribute('aria-checked', String(mode === 'redact'));
+    pseudoButton.setAttribute('aria-checked', String(mode === 'pseudonymize'));
     redactButton.classList.toggle('unchecked', mode !== 'redact');
     pseudoButton.classList.toggle('unchecked', mode !== 'pseudonymize');
   }
@@ -1826,8 +1876,6 @@
     if (review) review.classList.remove('visible');
     const grid = document.getElementById('entityGrid');
     if (grid) grid.innerHTML = '';
-    const textKey = document.getElementById('textKeyDownload');
-    if (textKey) textKey.innerHTML = '';
 
     resetResultArea('pdfResult', PDF_RESULT_EMPTY);
     resetResultArea('batchPdfResult', BATCH_RESULT_EMPTY);
@@ -1876,6 +1924,9 @@
       ? `<a class="btn-ghost" style="text-decoration:none; padding:0.55rem 1.05rem;" href="${result.keyUrl}" download="${escapeHtml(result.keyName)}">Prenesi ključ za obnovitev (.json)</a>`
       : '';
     const keyWarning = result.keyUrl ? keyWarningHtml() : '';
+    const zeroWarning = result.count === 0
+      ? `<p class="key-warning" role="note"><strong>Ni zaznanih podatkov.</strong> To še ne pomeni, da dokument ne vsebuje osebnih podatkov. Rezultat je odvisen od kakovosti besedila, nastavitev zaznavanja in uporabljenih tehnologij — pred deljenjem dokument vseeno ročno preglejte.</p>`
+      : '';
     resBox.innerHTML = `
       <div class="result-header">
         <span class="pill-tag pill-meadow">&#10003; ${escapeHtml(state.file.name)} — obdelanih ${result.count} elementov</span>
@@ -1886,6 +1937,7 @@
           </a>
         </div>
       </div>
+      ${zeroWarning}
       ${keyWarning}
       <iframe class="pdf-frame" src="${result.url}" title="Predogled: ${escapeHtml(state.file.name)}"></iframe>
       <div class="manual-review-note">
@@ -2111,6 +2163,9 @@
       dropzone.focus();
       return;
     }
+    // Capture the mode NOW so a mid-processing toggle can't rename the output or
+    // skip key generation (P0: mode-change race).
+    const processingMode = pdfMode;
     const chosenItems = detectedEntities.filter(i => i.checked);
     if (!chosenItems.length) {
       setStatus('pdfStatus', 'Izberite vsaj en podatek za obdelavo.', 'error');
@@ -2125,7 +2180,7 @@
       const formData = new FormData();
       formData.append('file', state.file);
       formData.append('items_json', JSON.stringify(chosenItems));
-      formData.append('mode', pdfMode);
+      formData.append('mode', processingMode);
       formData.append('clean_metadata', String(document.getElementById('cleanMetadata').checked));
 
       const response = await fetch('/redact/pdf/custom', {
@@ -2140,7 +2195,7 @@
         URL.revokeObjectURL(state.result.url);
         if (state.result.keyUrl) URL.revokeObjectURL(state.result.keyUrl);
       }
-      const suffix = pdfMode === 'pseudonymize' ? '_psevdonimizirano.pdf' : '_anonimizirano.pdf';
+      const suffix = processingMode === 'pseudonymize' ? '_psevdonimizirano.pdf' : '_anonimizirano.pdf';
       const result = {
         url: URL.createObjectURL(blob),
         keyUrl: null,
@@ -2149,9 +2204,19 @@
         count: chosenItems.length
       };
 
-      if (pdfMode === 'pseudonymize') {
+      if (processingMode === 'pseudonymize') {
+        // Build a collision-safe alias->text map. Two different source values must
+        // never share a key (P0: mapping loss).
         const keyObj = {};
-        chosenItems.forEach(it => { keyObj[it.alias || it.entity_type] = it.text; });
+        chosenItems.forEach(it => {
+          const alias = it.alias || it.entity_type;
+          if (keyObj[alias] && keyObj[alias] !== it.text) {
+            // conflicting mapping for the same alias: skip rather than overwrite
+            console.warn('key alias collision, kept first mapping:', alias);
+            return;
+          }
+          keyObj[alias] = it.text;
+        });
         const keyBlob = new Blob([JSON.stringify(keyObj, null, 2)], { type: 'application/json' });
         result.keyUrl = URL.createObjectURL(keyBlob);
         result.keyName = state.file.name.replace(/\.pdf$/i, '_kljuc.json');
@@ -2240,6 +2305,9 @@
 
     const btn = document.getElementById('redactTextBtn');
     const threshold = parseFloat(document.getElementById('textThreshold').value);
+    // Capture mode now — a mid-processing toggle must not change the result shape
+    // or whether the key is produced (P0: mode-change race).
+    const processingMode = textMode;
     const palette = ['pill-sky', 'pill-citrus', 'pill-meadow'];
 
     setBtnBusy(btn, 'Obdelava…');
@@ -2249,7 +2317,7 @@
       const response = await fetch('/redact/text', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text, score_threshold: threshold, mode: textMode })
+        body: JSON.stringify({ text, score_threshold: threshold, mode: processingMode })
       });
 
       await ensureResponseOk(response, 'Napaka strežnika');
@@ -2267,7 +2335,7 @@
         textKeyUrl = null;
       }
       const keyDiv = document.getElementById('textKeyDownload');
-      if (textMode === 'pseudonymize' && data.mapping && Object.keys(data.mapping).length) {
+      if (processingMode === 'pseudonymize' && data.mapping && Object.keys(data.mapping).length) {
         const inverted = {};
         Object.entries(data.mapping).forEach(([orig, alias]) => { inverted[alias] = orig; });
         const keyBlob = new Blob([JSON.stringify(inverted, null, 2)], { type: 'application/json' });
@@ -2377,7 +2445,16 @@
       if (pdfRestoreUrl) { URL.revokeObjectURL(pdfRestoreUrl); pdfRestoreUrl = null; }
       pdfRestoreUrl = URL.createObjectURL(blob);
       const name = (pdfInput.files[0].name || 'obnovljeno').replace(/\.pdf$/i, '') + '_obnovljeno.pdf';
-      dl.innerHTML = `<a class="btn-ghost" style="text-decoration:none; display:inline-block;" href="${pdfRestoreUrl}" download="${name}">Prenesi obnovljen PDF (.pdf)</a>`;
+      // Build the download link via DOM API — never interpolate a user-controlled
+      // filename into innerHTML (P0: DOM XSS).
+      const link = document.createElement('a');
+      link.className = 'btn-ghost';
+      link.href = pdfRestoreUrl;
+      link.download = name;
+      link.textContent = 'Prenesi obnovljen PDF (.pdf)';
+      link.style.textDecoration = 'none';
+      link.style.display = 'inline-block';
+      dl.replaceChildren(link);
       setStatus('pdfRestoreStatus', 'PDF je obnovljen.', 'success');
     } catch (err) {
       setStatus('pdfRestoreStatus', 'Napaka pri obnovitvi: ' + err.message, 'error');
