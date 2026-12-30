@@ -20,10 +20,19 @@
     --accent-sky: #0284c7;
     --accent-sky-bg: #e0f2fe;
     --accent-citrus: #ea580c;
-    --accent-citrus-bg: #ffedd5;
-    --accent-meadow: #059669;
-    --accent-meadow-bg: #d1fae5;
-  }
+        --accent-citrus-bg: #ffedd5;
+        --accent-meadow: #059669;
+        --accent-meadow-bg: #d1fae5;
+        --accent-interactive: #2563eb;
+        /* Radius system (§5): structured radii, not everything a full pill */
+        --r-card: 24px;
+        --r-nav: 20px;
+        --r-field: 12px;
+        --r-btn: 11px;
+        --r-upload: 16px;
+        --r-seg: 12px;
+        --r-badge: 999px;
+      }
 
   * {
     box-sizing: border-box;
@@ -47,8 +56,8 @@
   textarea:focus-visible,
   a:focus-visible,
   [role="button"]:focus-visible {
-    outline: 3px solid rgba(2, 132, 199, 0.45);
-    outline-offset: 3px;
+    outline: 3px solid rgba(37, 99, 235, 0.55);
+        outline-offset: 2px;
   }
 
   .status-message {
@@ -66,9 +75,9 @@
     min-height: 100vh;
     color: var(--ink);
     background:
-      linear-gradient(180deg, rgba(240, 248, 255, 0.58) 0%, rgba(248, 250, 252, 0.84) 55%, rgba(248, 250, 252, 0.96) 100%),
-      url('/static/sky-bg.png') center top / cover no-repeat fixed,
-      linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 36%, var(--sky-bottom) 100%);
+          linear-gradient(180deg, rgba(248, 250, 252, 0.80) 0%, rgba(248, 250, 252, 0.94) 50%, #f8fafc 100%),
+          url('/static/sky-bg.png') center top / cover no-repeat fixed,
+          linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 36%, var(--sky-bottom) 100%);
     -webkit-font-smoothing: antialiased;
   }
 
@@ -83,7 +92,7 @@
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border: 1px solid var(--hairline);
-    border-radius: 999px;
+    border-radius: var(--r-nav);
     padding: 0.55rem 0.75rem 0.55rem 1.35rem;
     display: flex;
     justify-content: space-between;
@@ -92,17 +101,25 @@
   }
 
   .brand {
-    font-weight: 700;
-    font-size: 0.98rem;
-    letter-spacing: -0.02em;
-  }
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .brand-mark {
+      color: var(--accent-interactive);
+      flex-shrink: 0;
+    }
 
   .nav-pills {
     display: flex;
     gap: 0.25rem;
     background: rgba(241, 245, 249, 0.85);
     padding: 0.25rem;
-    border-radius: 999px;
+    border-radius: 12px;
   }
 
   .nav-pill {
@@ -112,7 +129,7 @@
     font-size: 0.85rem;
     font-weight: 600;
     padding: 0.42rem 1.05rem;
-    border-radius: 999px;
+    border-radius: 9px;
     cursor: pointer;
     transition: all 0.15s ease;
   }
@@ -197,7 +214,7 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--hairline);
-      border-radius: 28px;
+      border-radius: var(--r-card);
       padding: 1.1rem 1.3rem 1.4rem;
       box-shadow: var(--shadow-soft);
     }
@@ -207,7 +224,7 @@
 
   .dropzone {
       border: 1.5px dashed #94a3b8;
-      border-radius: 18px;
+      border-radius: var(--r-upload);
       padding: 0.9rem 1.25rem;
       text-align: center;
       background: rgba(248, 250, 252, 0.78);
@@ -253,7 +270,7 @@
       font-size: 0.82rem;
       font-weight: 600;
       padding: 0.5rem 1.1rem;
-      border-radius: 999px;
+      border-radius: var(--r-btn);
       cursor: pointer;
       transition: background 0.15s ease, transform 0.12s ease;
     }
@@ -271,7 +288,7 @@
       min-height: 110px;
       padding: 0.9rem 1.1rem;
     border: 1px solid var(--hairline);
-    border-radius: 20px;
+    border-radius: var(--r-field);
     background: rgba(248, 250, 252, 0.85);
     font-size: 0.96rem;
     line-height: 1.6;
@@ -321,7 +338,7 @@
     background: rgba(248, 250, 252, 0.9);
     border: 1px solid var(--hairline);
     padding: 0.45rem 0.75rem;
-    border-radius: 999px;
+    border-radius: var(--r-field);
     font-size: 0.8rem;
     color: var(--muted);
   }
@@ -420,7 +437,7 @@
     background: var(--obsidian);
     color: #ffffff;
     border: none;
-    border-radius: 999px;
+    border-radius: var(--r-btn);
     padding: 0.62rem 1.1rem;
     font-size: 0.86rem;
     font-weight: 600;
@@ -447,7 +464,7 @@
     background: var(--surface-solid);
     color: var(--ink);
     border: 1px solid var(--hairline);
-    border-radius: 999px;
+    border-radius: var(--r-btn);
     padding: 0.38rem 0.75rem;
     font-size: 0.78rem;
     font-weight: 600;
@@ -607,7 +624,7 @@
     min-width: 220px;
     padding: 0.6rem 1rem;
     border: 1px solid var(--hairline);
-    border-radius: 999px;
+    border-radius: var(--r-field);
     font-size: 0.88rem;
     background: var(--surface-solid);
     outline: none;
@@ -732,14 +749,14 @@
     }
 
   .dropzone.cloud-text-surface,
-  textarea.cloud-text-surface,
-  .output-surface.cloud-text-surface {
-    background:
-      linear-gradient(180deg, rgba(240, 248, 255, 0.72) 0%, rgba(248, 250, 252, 0.94) 100%),
-      url('/static/sky-bg.png') center / cover no-repeat;
-    border: 1px solid var(--hairline);
-    border-radius: 20px;
-  }
+    textarea.cloud-text-surface,
+    .output-surface.cloud-text-surface {
+      background:
+        linear-gradient(180deg, rgba(248, 250, 252, 0.88) 0%, rgba(248, 250, 252, 0.97) 100%),
+        url('/static/sky-bg.png') center / cover no-repeat;
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-upload);
+    }
 
   .dropzone.cloud-text-surface:hover,
   .dropzone.cloud-text-surface.dragover,
@@ -947,7 +964,12 @@
     line-height: 1.4;
   }
   .trust-item strong { color: var(--ink); display: block; }
-  .trust-icon { font-size: 1.15rem; margin-top: 0.1rem; }
+    .trust-icon {
+      display: inline-flex;
+      flex-shrink: 0;
+      color: var(--accent-meadow);
+      margin-top: 0.1rem;
+    }
 
   .about-version {
         margin-top: 1rem;
@@ -1055,7 +1077,7 @@
 
   <div class="nav-wrap">
     <nav aria-label="Glavna navigacija">
-      <div class="brand">Cirrus Redact</div>
+      <div class="brand"><svg class="brand-mark" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 6h10M7 10h7M7 14h10M7 18h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="18.7" cy="8" r="2.6" fill="currentColor"/></svg>Cirrus Redact</div>
 
       <div class="nav-pills" role="tablist" aria-label="Način obdelave">
         <button type="button" class="nav-pill active" id="tab-pdf" role="tab" aria-selected="true" aria-controls="panel-pdf" onclick="switchTab('pdf')">PDF dokument</button>
@@ -1081,11 +1103,11 @@
       <!-- PDF PANEL -->
       <div id="panel-pdf" class="panel active" role="tabpanel" aria-labelledby="tab-pdf">
         <div class="dropzone cloud-text-surface" id="dropzone" role="button" tabindex="0" aria-labelledby="dropzoneTitle" aria-describedby="fileName" onclick="document.getElementById('pdfInput').click()">
-          <div class="drop-icon" aria-hidden="true">&#8593;</div>
-          <h2 id="dropzoneTitle">Povlecite PDF-datoteke sem</h2>
-          <span id="fileName" aria-live="polite">Izberete lahko več datotek hkrati.</span>
-          <button type="button" class="dropzone-btn" onclick="event.stopPropagation(); document.getElementById('pdfInput').click();">Izberi datoteke</button>
-          <span class="dropzone-lock">&#128274; Dokumenti se obdelujejo samo na vaši napravi.</span>
+          <div class="drop-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M5 20h14"/></svg></div>
+                    <h2 id="dropzoneTitle">Povlecite PDF-datoteke sem</h2>
+                    <span id="fileName" aria-live="polite">Izberete lahko več datotek hkrati.</span>
+                    <button type="button" class="dropzone-btn" onclick="event.stopPropagation(); document.getElementById('pdfInput').click();">Izberi datoteke</button>
+                    <span class="dropzone-lock"><svg style="vertical-align:-1px; margin-right:2px;" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Dokumenti se obdelujejo samo na vaši napravi.</span>
           <input type="file" id="pdfInput" accept=".pdf,application/pdf" aria-label="Izberite eno ali več PDF datotek" multiple hidden>
         </div>
 
@@ -1094,12 +1116,12 @@
 
         <div class="mode-cards" role="radiogroup" aria-label="Način obdelave">
           <button type="button" class="mode-card active" id="pdf-mode-redact" aria-pressed="true" role="radio" aria-checked="true" onclick="setPdfMode('redact')">
-            <span class="mc-title"><span class="mc-icon" aria-hidden="true">&#128683;</span> Anonimizacija</span>
+            <span class="mc-title"><span class="mc-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg></span> Anonimizacija</span>
             <span class="mc-desc">Trajno odstrani izbrane osebne podatke.</span>
             <span class="mc-example">Janez Novak &rarr; [izbrisano]</span>
           </button>
           <button type="button" class="mode-card" id="pdf-mode-pseudo" aria-pressed="false" role="radio" aria-checked="false" onclick="setPdfMode('pseudonymize')">
-            <span class="mc-title"><span class="mc-icon" aria-hidden="true">&#128273;</span> Psevdonimizacija</span>
+            <span class="mc-title"><span class="mc-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></span> Psevdonimizacija</span>
             <span class="mc-desc">Podatke zamenja z oznakami, obnovitev s ključem.</span>
             <span class="mc-example">Janez Novak &rarr; [OSEBA_1]</span>
           </button>
@@ -1111,7 +1133,7 @@
             <span>&rarr;</span>
           </button>
           <button type="button" class="btn-ghost" id="resetPdfBtn" onclick="resetPdfWorkflow()" title="Počisti izbor, analizo in rezultate ter začni znova">
-            &#8635; Ponastavi
+            <svg style="vertical-align:-2px; margin-right:3px;" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Ponastavi
           </button>
         </div>
 
@@ -1177,7 +1199,7 @@
                                   <div style="display:flex; flex-wrap:wrap; gap:1rem 1.4rem; align-items:center;">
                                       <label class="pick">
                                         <input type="file" id="pdfRestoreFile" accept=".pdf,application/pdf" aria-label="Psevdonimiziran PDF za obnovitev" hidden onchange="onRestoreFilePicked('pdfRestoreFile','pdfRestoreFileName')">
-                                        <span class="pick-circle" role="button" tabindex="0" aria-label="Izberi psevdonimiziran PDF" onclick="document.getElementById('pdfRestoreFile').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('pdfRestoreFile').click();}">&#8593;</span>
+                                        <span class="pick-circle" role="button" tabindex="0" aria-label="Izberi psevdonimiziran PDF" onclick="document.getElementById('pdfRestoreFile').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('pdfRestoreFile').click();}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/></svg></span>
                                         <span class="pick-info">
                                           <span class="pick-title">Psevdonimiziran PDF</span>
                                           <span class="pick-file" id="pdfRestoreFileName">Ni izbrana datoteka (.pdf)</span>
@@ -1185,7 +1207,7 @@
                                       </label>
                                       <label class="pick">
                                         <input type="file" id="pdfRestoreKey" accept=".json,application/json" aria-label="Ključ za obnovitev PDF-ja" hidden onchange="onRestoreFilePicked('pdfRestoreKey','pdfRestoreKeyName')">
-                                        <span class="pick-circle" role="button" tabindex="0" aria-label="Izberi ključ za obnovitev" onclick="document.getElementById('pdfRestoreKey').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('pdfRestoreKey').click();}">&#128273;</span>
+                                        <span class="pick-circle" role="button" tabindex="0" aria-label="Izberi ključ za obnovitev" onclick="document.getElementById('pdfRestoreKey').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('pdfRestoreKey').click();}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></span>
                                         <span class="pick-info">
                                           <span class="pick-title">Ključ za obnovitev (.json)</span>
                                           <span class="pick-file" id="pdfRestoreKeyName">Ni izbran ključ</span>
@@ -1204,12 +1226,12 @@
 
         <div class="mode-cards" role="radiogroup" aria-label="Način obdelave">
           <button type="button" class="mode-card active" id="txt-mode-redact" aria-pressed="true" role="radio" aria-checked="true" onclick="setTextMode('redact')">
-            <span class="mc-title"><span class="mc-icon" aria-hidden="true">&#128683;</span> Anonimizacija</span>
+            <span class="mc-title"><span class="mc-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg></span> Anonimizacija</span>
             <span class="mc-desc">Trajno odstrani izbrane osebne podatke.</span>
             <span class="mc-example">Janez Novak &rarr; [izbrisano]</span>
           </button>
           <button type="button" class="mode-card" id="txt-mode-pseudo" aria-pressed="false" role="radio" aria-checked="false" onclick="setTextMode('pseudonymize')">
-            <span class="mc-title"><span class="mc-icon" aria-hidden="true">&#128273;</span> Psevdonimizacija</span>
+            <span class="mc-title"><span class="mc-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></span> Psevdonimizacija</span>
             <span class="mc-desc">Podatke zamenja z oznakami, obnovitev s ključem.</span>
             <span class="mc-example">Janez Novak &rarr; [OSEBA_1]</span>
           </button>
@@ -1254,7 +1276,7 @@
                           </p>
               <label class="pick">
                               <input type="file" id="textKeyFile" accept=".json,application/json" aria-label="Ključ za obnovitev besedila" hidden onchange="onRestoreFilePicked('textKeyFile','textKeyFileName')">
-                              <span class="pick-circle" role="button" tabindex="0" aria-label="Izberi ključ za obnovitev" onclick="document.getElementById('textKeyFile').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('textKeyFile').click();}">&#128273;</span>
+                              <span class="pick-circle" role="button" tabindex="0" aria-label="Izberi ključ za obnovitev" onclick="document.getElementById('textKeyFile').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('textKeyFile').click();}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></span>
                               <span class="pick-info">
                                 <span class="pick-title">Ključ za obnovitev (.json)</span>
                                 <span class="pick-file" id="textKeyFileName">Ni izbran ključ</span>
@@ -1330,9 +1352,9 @@
   </main>
 
   <section class="trust-strip" aria-label="Zaščita zasebnosti">
-    <div class="trust-item"><span class="trust-icon" aria-hidden="true">&#128737;</span><span><strong>Lokalna obdelava</strong><br>Dokumenti se obdelujejo na vaši napravi.</span></div>
-    <div class="trust-item"><span class="trust-icon" aria-hidden="true">&#128272;</span><span><strong>Brez prenosa dokumentov</strong><br>Vaše datoteke se ne pošiljajo na strežnik.</span></div>
-    <div class="trust-item"><span class="trust-icon" aria-hidden="true">&#10003;</span><span><strong>Ročni pregled</strong><br>Pred izvozom pregledate vse zaznane podatke.</span></div>
+    <div class="trust-item"><span class="trust-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span><span><strong>Lokalna obdelava</strong><br>Dokumenti se obdelujejo na vaši napravi.</span></div>
+    <div class="trust-item"><span class="trust-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span><strong>Brez prenosa dokumentov</strong><br>Vaše datoteke se ne pošiljajo na strežnik.</span></div>
+    <div class="trust-item"><span class="trust-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Ročni pregled</strong><br>Pred izvozom pregledate vse zaznane podatke.</span></div>
   </section>
 
 <script>
