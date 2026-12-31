@@ -1,13 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-labelledby="t">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4.67 3.07 17.86 17.86" role="img" aria-labelledby="t">
   <title id="t">Cirrus Redact</title>
-  <!-- Brand mark, regularised for small sizes: the nav glyph's dot overlaps the
-       top bar, which merges into a blob at 16-32px. Same four bars, same
-       lengths, same colour; the dot is nudged clear. -->
-  <g fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round">
-    <path d="M7 5.5h9.5"/>
-    <path d="M7 10h7"/>
-    <path d="M7 14.5h9.5"/>
-    <path d="M7 19h4"/>
+  <!-- Glyph taken verbatim from the site nav (.brand-mark in website/index.html
+       and static/index.html): same path data, same stroke-width, same circle.
+       Only the viewBox is cropped so the ink is centred in the square - the
+       nav renders it inline beside text, a favicon needs it centred. -->
+  <g fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round">
+    <path d="M7 6h10M7 10h7M7 14h10M7 18h4"/>
   </g>
-  <circle cx="20" cy="5.5" r="1.9" fill="#0284c7"/>
+  <circle cx="18.7" cy="8" r="2.6" fill="#0284c7"/>
 </svg>

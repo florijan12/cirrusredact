@@ -435,6 +435,24 @@
   }
   @media (max-width: 768px) { body { background-attachment: scroll; } }
 
+  .articles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.1rem; max-width: 900px; margin: 0 auto; }
+  .article-card {
+    background: #fff; border: 1px solid var(--hairline); border-radius: var(--inner-radius);
+    padding: 1.5rem; display: flex; flex-direction: column;
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+  }
+  .article-card:hover { box-shadow: var(--shadow-soft); transform: translateY(-2px); }
+  .article-kicker {
+    margin: 0 0 0.6rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--accent-sky-text);
+  }
+  .article-card h3 { margin: 0 0 0.5rem; font-size: 1.02rem; letter-spacing: -0.01em; line-height: 1.35; }
+  .article-card h3 a { color: var(--ink); text-decoration: none; }
+  .article-card h3 a:hover { color: var(--accent-sky-text); }
+  .article-card p { margin: 0 0 1rem; color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
+  .article-more { margin-top: auto; font-size: 0.88rem; font-weight: 600; color: var(--accent-sky-text); text-decoration: none; }
+  .article-more:hover { text-decoration: underline; }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
   }
@@ -481,6 +499,7 @@
         <a href="#zasebnost">Zasebnost</a>
         <a href="#cena">Cena</a>
         <a href="#vprasanja">Pogosta vprašanja</a>
+        <a href="#clanki">Članki</a>
         <a class="nav-cta" href="#prenos">Prenos &darr;</a>
       </div>
     </nav>
@@ -785,6 +804,27 @@
       </div>
     </section>
 
+    <section class="block" id="clanki" aria-labelledby="clankiTitle">
+      <div class="section-head">
+        <h2 id="clankiTitle">Članki</h2>
+        <p>Kaj velja vedeti o anonimizaciji osebnih podatkov in o delu z dokumenti PDF.</p>
+      </div>
+      <div class="articles">
+        <article class="article-card">
+          <p class="article-kicker">GDPR</p>
+          <h3><a href="anonimizacija-dokumentov-gdpr">Anonimizacija dokumentov po GDPR</a></h3>
+          <p>Kaj GDPR šteje za anonimizacijo, kdaj je potrebna in zakaj psevdonimizacija ni isto. Postopek v petih korakih in najpogostejše napake.</p>
+          <a class="article-more" href="anonimizacija-dokumentov-gdpr">Preberite &rarr;</a>
+        </article>
+        <article class="article-card">
+          <p class="article-kicker">Praktično</p>
+          <h3><a href="kako-anonimizirati-pdf">Kako anonimizirati PDF dokument</a></h3>
+          <p>Sedem korakov od preverjanja vrste dokumenta do čiščenja metapodatkov. Skenirani dokumenti, OCR in zakaj prekrivanje besedila ni dovolj.</p>
+          <a class="article-more" href="kako-anonimizirati-pdf">Preberite &rarr;</a>
+        </article>
+      </div>
+    </section>
+
     <section class="block" aria-labelledby="noviceTitle">
       <div class="section-head">
         <h2 id="noviceTitle">Obvestilo o izidu</h2>
@@ -818,8 +858,7 @@
     <div>© <span id="year">2026</span> Cirrus Redact · <a href="THIRD_PARTY_NOTICES.md">Licenčna obvestila</a> · <a href="https://github.com/florijan12/cirrusredact/releases" target="_blank" rel="noopener">Zgodovina sprememb</a></div>
     <div>
       <a href="politika-zasebnosti">Politika zasebnosti</a> ·
-      <a href="anonimizacija-dokumentov-gdpr">Anonimizacija po GDPR</a> ·
-      <a href="kako-anonimizirati-pdf">Kako anonimizirati PDF</a> ·
+      <a href="clanki">Članki</a> ·
       <a href="https://github.com/florijan12/cirrusredact" target="_blank" rel="noopener">Izvorna koda</a> ·
       <a href="mailto:info@cirrusredact.com">Kontakt</a>
     </div>
