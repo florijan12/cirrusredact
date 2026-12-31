@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kako anonimizirati PDF dokument: korak za korakom</title>
+<meta name="description" content="Kako anonimizirati PDF dokument v praksi: priprava, zaznavanje osebnih podatkov, pregled rezultata in čiščenje metapodatkov. Skenirani dokumenti in OCR.">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="canonical" href="https://cirrusredact.com/kako-anonimizirati-pdf">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="sl_SI">
+<meta property="og:site_name" content="Cirrus Redact">
+<meta property="og:title" content="Kako anonimizirati PDF dokument: korak za korakom">
+<meta property="og:description" content="Priprava, zaznavanje osebnih podatkov, pregled rezultata in čiščenje metapodatkov.">
+<meta property="og:url" content="https://cirrusredact.com/kako-anonimizirati-pdf">
+<meta property="og:image" content="https://cirrusredact.com/og-kako-anonimizirati-pdf.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kako anonimizirati PDF dokument: korak za korakom">
+<meta property="article:published_time" content="2026-12-30">
+<meta property="article:modified_time" content="2026-12-31">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kako anonimizirati PDF dokument: korak za korakom">
+<meta name="twitter:description" content="Kako anonimizirati PDF dokument v praksi: priprava, zaznavanje osebnih podatkov, pregled rezultata in čiščenje metapodatkov. Skenirani dokumenti in OCR.">
+<meta name="twitter:image" content="https://cirrusredact.com/og-kako-anonimizirati-pdf.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Kako anonimizirati PDF dokument: korak za korakom",
+  "inLanguage": "sl",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-31",
+  "author": { "@type": "Person", "name": "Florijan Lambergar" },
+  "publisher": { "@type": "Organization", "name": "Cirrus Redact" },
+  "mainEntityOfPage": "https://cirrusredact.com/kako-anonimizirati-pdf"
+}
+</script>
+<style>
+  :root { --ink:#0f172a; --muted:#475569; --hairline:rgba(15,23,42,.09); --obsidian:#111827; --sky:#0284c7; }
+  * { box-sizing:border-box; font-family:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif; }
+  body { margin:0; color:var(--ink); background:linear-gradient(180deg,#cbe5fa 0%,#eaf4fd 36%,#f8fafc 100%); min-height:100vh; }
+  main { max-width:780px; margin:0 auto; padding:2rem 1.25rem 4rem; }
+  .back { display:inline-block; margin-bottom:1rem; font-size:.85rem; color:var(--muted); text-decoration:none; }
+  .back:hover { color:var(--ink); }
+  .doc { background:rgba(255,255,255,.92); border:1px solid var(--hairline); border-radius:20px; padding:2.2rem 2rem; }
+  h1 { font-size:1.6rem; margin:0 0 .5rem; letter-spacing:-.02em; line-height:1.25; }
+  .lead { font-size:1rem; color:var(--muted); line-height:1.65; margin:0 0 1.5rem; }
+  h2 { font-size:1.1rem; margin:2rem 0 .5rem; letter-spacing:-.01em; }
+  h3 { font-size:.95rem; margin:1.3rem 0 .3rem; }
+  p, li { color:var(--muted); font-size:.93rem; line-height:1.75; }
+  ul, ol { padding-left:1.2rem; }
+  li { margin:.35rem 0; }
+  a { color:var(--sky); }
+  .meta { font-size:.8rem; color:var(--muted); margin:0 0 1.5rem; padding-bottom:1rem; border-bottom:1px solid var(--hairline); }
+  .step { display:flex; gap:.9rem; margin:1.1rem 0; }
+  .step .n { flex:0 0 1.7rem; height:1.7rem; border-radius:50%; background:var(--obsidian); color:#fff; font-size:.8rem; font-weight:600; display:flex; align-items:center; justify-content:center; }
+  .step .body h3 { margin:0 0 .2rem; }
+  .step .body p { margin:0; }
+  .note { background:#f1f5f9; border-left:3px solid var(--sky); border-radius:8px; padding:.9rem 1rem; margin:1.2rem 0; }
+  .note p { margin:0; font-size:.88rem; }
+  .cta { display:inline-block; margin-top:1.5rem; background:var(--obsidian); color:#fff; text-decoration:none; padding:.7rem 1.3rem; border-radius:11px; font-weight:600; font-size:.9rem; }
+  .cta:hover { background:#1f2937; }
+  footer { margin-top:2rem; font-size:.82rem; color:var(--muted); }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Domov",
+      "item": "https://cirrusredact.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Kako anonimizirati PDF",
+      "item": "https://cirrusredact.com/kako-anonimizirati-pdf"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+  <nav class="crumbs" aria-label="Drobna navigacija" style="font-size:.85rem;color:#64748b;margin-bottom:1rem;"><a href="/" style="color:inherit;text-decoration:none;">Domov</a> <span aria-hidden="true">/</span> <span aria-current="page">Kako anonimizirati PDF</span></nav>
+
+  <article class="doc">
+    <h1>Kako anonimizirati PDF dokument: korak za korakom</h1>
+    <p class="meta">Zadnja posodobitev: 30. 12. 2026 · Splošne informacije, ne pravno mnenje.</p>
+
+    <p class="lead">Anonimizacija dokumenta PDF ni en sam klik. Sestavljena je iz priprave, zaznavanja,
+       ročnega pregleda in čiščenja metapodatkov. Če izpustite zadnji korak, lahko dokument ostane
+       sledljiv kljub odstranjenemu besedilu.</p>
+
+    <h2>Preden začnete</h2>
+    <p>Določite, kaj mora dokument po obdelavi še vsebovati. Če anonimizirate za javno objavo odločbe,
+       mora ostati berljiv izrek; če pripravljate gradivo za analizo, je pogosto dovolj ohraniti
+       strukturo in kategorije. Od tega je odvisno, kaj boste nadomestili in kaj odstranili.</p>
+
+    <h2>Postopek</h2>
+
+    <div class="step">
+      <div class="n">1</div>
+      <div class="body">
+        <h3>Preverite, ali je dokument besedilen ali skeniran</h3>
+        <p>Odprite PDF in poskusite označiti besedilo. Če se označi, je dokument besedilen in ga je
+           mogoče neposredno analizirati. Če se ne označi, je dokument skeniran in potrebuje optično
+           prepoznavanje besedila (OCR), preden je vsebina sploh dostopna za obdelavo.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="n">2</div>
+      <div class="body">
+        <h3>Popišite osebne podatke, ki jih je treba odstraniti</h3>
+        <p>Poleg imen in priimkov so to naslovi, e-poštni naslovi, telefonske številke, datumi rojstva,
+           kraji in poštne številke, EMŠO, davčne številke, IBAN oziroma TRR, registrske oznake vozil
+           in nazivi organizacij, ki posredno kažejo na osebo.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="n">3</div>
+      <div class="body">
+        <h3>Zaženite zaznavanje</h3>
+        <p>Orodje naj dokument pregleda s slovenskim jezikovnim modelom, ki upošteva sklanjatve, in s
+           pravili za strukturirane identifikatorje. Sklanjanje je pri slovenščini ključno: iskanje
+           niza »Novak« brez tega zgreši oblike »Novaka«, »Novaku« in »Novakov«.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="n">4</div>
+      <div class="body">
+        <h3>Preglejte zaznane podatke</h3>
+        <p>Pred obdelavo preverite seznam zadetkov. Odstranite oznake, ki so napačno pozitivne (npr.
+           ime kraja, ki ni osebni podatek), in ročno dodajte podatke, ki jih model ni zaznal.
+           Samodejno zaznavanje lahko posamezne podatke izpusti.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="n">5</div>
+      <div class="body">
+        <h3>Izberite način nadomestitve</h3>
+        <p><strong>Anonimizacija</strong> podatek trajno odstrani ali nadomesti s splošnim opisom
+           (npr. [ime]). <strong>Psevdonimizacija</strong> ga nadomesti s konsistentnim nadomestkom,
+           ki ga je mogoče povezati z izvirnikom prek ključa — tak dokument ostaja osebni podatek.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="n">6</div>
+      <div class="body">
+        <h3>Počistite metapodatke</h3>
+        <p>Lastnosti dokumenta PDF pogosto vsebujejo ime avtorja, naziv organizacije, naslov računalnika
+           in pot do datoteke. Ti podatki ostanejo, tudi ko je besedilo že obdelano. Preverite jih v
+           pregledovalniku PDF ali z orodjem za pregled metapodatkov.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="n">7</div>
+      <div class="body">
+        <h3>Preverite rezultat</h3>
+        <p>Znova odprite obdelani dokument in poiščite preostale podatke. Bodite pozorni na posredne
+           kazalce: edinstvene kombinacije datuma, kraja in funkcije lahko razkrijejo osebo, tudi ko
+           imena ni več. Preverite tudi slike, žige in glave dokumentov.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <p><strong>Ne glede na orodje:</strong> samodejno zaznavanje lahko posamezne podatke izpusti.
+         Končna presoja ostaja pri uporabniku — pred posredovanjem dokument vedno preverite tudi ročno.</p>
+    </div>
+
+    <h2>Posebni primeri</h2>
+
+    <h3>Skenirani dokumenti</h3>
+    <p>Pri skeniranih dokumentih mora OCR najprej pretvoriti sliko v besedilo. Kakovost prepoznavanja
+       je odvisna od ločljivosti skena, poševnosti in kakovosti tiska. Pri slabših skenih je treba
+       rezultat preveriti še posebej skrbno.</p>
+
+    <h3>Dokumenti z več stranmi</h3>
+    <p>Preglejte vsako stran posebej. Glave, noge in priloge pogosto vsebujejo podatke, ki jih
+       obdelava glavnega besedila ne zajame.</p>
+
+    <h3>Vizualno prekrivanje ni odstranitev</h3>
+    <p>Če besedilo v PDF samo prekrijete s črnim pravokotnikom, podatek pogosto ostane v datoteki in
+       ga je mogoče izluščiti. Pravilna anonimizacija podatek odstrani iz vsebine dokumenta, ne le
+       skrije na pogled.</p>
+
+    <div class="note">
+      <p><strong>Pomembno:</strong> psevdonimizirani dokument praviloma ostaja osebni podatek, ker je
+         povezava z osebo še vedno mogoča prek ključa.
+         <a href="anonimizacija-dokumentov-gdpr">Razlika med anonimizacijo in psevdonimizacijo &rarr;</a></p>
+    </div>
+
+    <h2>Povzetek</h2>
+    <p>Uspešna anonimizacija PDF dokumenta zahteva sedem korakov: preverjanje vrste dokumenta, seznam
+       podatkov, zaznavanje, ročni pregled, izbiro načina nadomestitve, čiščenje metapodatkov in
+       končno preverjanje. Nobenega od njih ni mogoče varno izpustiti.</p>
+
+    <a class="cta" href="/">Oglejte si Cirrus Redact &rarr;</a>
+
+    <footer>
+      <p>Cirrus Redact je orodje za lokalno anonimizacijo in psevdonimizacijo slovenskih dokumentov PDF
+         in besedila. Obdelava poteka na vašem računalniku.</p>
+      <p><a href="/">Domov</a> · <a href="anonimizacija-dokumentov-gdpr">Anonimizacija po GDPR</a> · <a href="politika-zasebnosti">Politika zasebnosti</a></p>
+    </footer>
+  </article>
+</main>
+</body>
+</html>

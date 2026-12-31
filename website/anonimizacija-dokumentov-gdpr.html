@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anonimizacija dokumentov po GDPR: kaj zahteva zakon</title>
+<meta name="description" content="Kaj GDPR šteje za anonimizacijo, kdaj je potrebna in kako jo izvesti v praksi. Razlika med anonimizacijo in psevdonimizacijo ter pogoste napake.">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="canonical" href="https://cirrusredact.com/anonimizacija-dokumentov-gdpr">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="sl_SI">
+<meta property="og:site_name" content="Cirrus Redact">
+<meta property="og:title" content="Anonimizacija dokumentov po GDPR: kaj zahteva zakon">
+<meta property="og:description" content="Kaj GDPR šteje za anonimizacijo, kdaj je potrebna in kako jo izvesti v praksi.">
+<meta property="og:url" content="https://cirrusredact.com/anonimizacija-dokumentov-gdpr">
+<meta property="og:image" content="https://cirrusredact.com/og-anonimizacija-dokumentov-gdpr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Anonimizacija dokumentov po GDPR: kaj zahteva zakon">
+<meta property="article:published_time" content="2026-12-30">
+<meta property="article:modified_time" content="2026-12-31">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Anonimizacija dokumentov po GDPR: kaj zahteva zakon">
+<meta name="twitter:description" content="Kaj GDPR šteje za anonimizacijo, kdaj je potrebna in kako jo izvesti v praksi. Razlika med anonimizacijo in psevdonimizacijo ter pogoste napake.">
+<meta name="twitter:image" content="https://cirrusredact.com/og-anonimizacija-dokumentov-gdpr.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Anonimizacija dokumentov po GDPR: kaj zahteva zakon in kako jo izvesti",
+  "inLanguage": "sl",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-31",
+  "author": { "@type": "Person", "name": "Florijan Lambergar" },
+  "publisher": { "@type": "Organization", "name": "Cirrus Redact" },
+  "mainEntityOfPage": "https://cirrusredact.com/anonimizacija-dokumentov-gdpr"
+}
+</script>
+<style>
+  :root { --ink:#0f172a; --muted:#475569; --hairline:rgba(15,23,42,.09); --obsidian:#111827; --sky:#0284c7; }
+  * { box-sizing:border-box; font-family:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif; }
+  body { margin:0; color:var(--ink); background:linear-gradient(180deg,#cbe5fa 0%,#eaf4fd 36%,#f8fafc 100%); min-height:100vh; }
+  main { max-width:780px; margin:0 auto; padding:2rem 1.25rem 4rem; }
+  .back { display:inline-block; margin-bottom:1rem; font-size:.85rem; color:var(--muted); text-decoration:none; }
+  .back:hover { color:var(--ink); }
+  .doc { background:rgba(255,255,255,.92); border:1px solid var(--hairline); border-radius:20px; padding:2.2rem 2rem; }
+  h1 { font-size:1.6rem; margin:0 0 .5rem; letter-spacing:-.02em; line-height:1.25; }
+  .lead { font-size:1rem; color:var(--muted); line-height:1.65; margin:0 0 1.5rem; }
+  h2 { font-size:1.1rem; margin:2rem 0 .5rem; letter-spacing:-.01em; }
+  h3 { font-size:.95rem; margin:1.3rem 0 .3rem; }
+  p, li { color:var(--muted); font-size:.93rem; line-height:1.75; }
+  ul, ol { padding-left:1.2rem; }
+  li { margin:.3rem 0; }
+  a { color:var(--sky); }
+  .meta { font-size:.8rem; color:var(--muted); margin:0 0 1.5rem; padding-bottom:1rem; border-bottom:1px solid var(--hairline); }
+  table { width:100%; border-collapse:collapse; margin:1rem 0; font-size:.88rem; }
+  th, td { text-align:left; padding:.6rem .7rem; border-bottom:1px solid var(--hairline); vertical-align:top; }
+  th { color:var(--ink); font-weight:600; font-size:.82rem; }
+  td { color:var(--muted); }
+  .note { background:#f1f5f9; border-left:3px solid var(--sky); border-radius:8px; padding:.9rem 1rem; margin:1.2rem 0; }
+  .note p { margin:0; font-size:.88rem; }
+  .cta { display:inline-block; margin-top:1.5rem; background:var(--obsidian); color:#fff; text-decoration:none; padding:.7rem 1.3rem; border-radius:11px; font-weight:600; font-size:.9rem; }
+  .cta:hover { background:#1f2937; }
+  footer { margin-top:2rem; font-size:.82rem; color:var(--muted); }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Domov",
+      "item": "https://cirrusredact.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Anonimizacija po GDPR",
+      "item": "https://cirrusredact.com/anonimizacija-dokumentov-gdpr"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+  <nav class="crumbs" aria-label="Drobna navigacija" style="font-size:.85rem;color:#64748b;margin-bottom:1rem;"><a href="/" style="color:inherit;text-decoration:none;">Domov</a> <span aria-hidden="true">/</span> <span aria-current="page">Anonimizacija po GDPR</span></nav>
+
+  <article class="doc">
+    <h1>Anonimizacija dokumentov po GDPR: kaj zahteva zakon in kako jo izvesti</h1>
+    <p class="meta">Zadnja posodobitev: 30. 12. 2026 · Splošne informacije, ne pravno mnenje.</p>
+
+    <p class="lead">Anonimizacija je postopek, po katerem dokumenta ni več mogoče povezati z določeno osebo.
+       Če je izvedena pravilno, podatki prenehajo biti osebni podatki in zanje GDPR ne velja več.
+       Če je izvedena površno, dokument ostaja osebni podatek — le da tega nihče več ne preveri.</p>
+
+    <h2>Kaj GDPR šteje za anonimizacijo</h2>
+    <p>Uvodna izjava 26 GDPR določa, da se načela varstva podatkov ne uporabljajo za informacije,
+       ki se ne nanašajo na določenega ali določljivega posameznika, niti za podatke, ki so bili
+       anonimizirani tako, da posameznik ni več določljiv. Ključna beseda je <strong>nepovratnost</strong>:
+       anonimizacija mora biti izvedena tako, da ponovna identifikacija ni razumno mogoča.</p>
+    <p>Zato je treba upoštevati vse razumne možnosti, ki bi jih lahko uporabil kdorkoli z dostopom do
+       dokumenta — ne le tisti, ki ga je pripravil. Dokument, ki je »anonimen« samo zato, ker je ime
+       pobrisano, medtem ko v istem besedilu ostanejo EMŠO, naslov in datum rojstva, ni anonimiziran.</p>
+
+    <h2>Anonimizacija in psevdonimizacija nista isto</h2>
+    <p>Ta razlika je v praksi najpogostejša napaka. Psevdonimizacija je v 4. členu GDPR opredeljena
+       kot obdelava, pri kateri osebnih podatkov brez dodatnih informacij ni več mogoče pripisati
+       posamezniku — vendar le, če so te dodatne informacije shranjene ločeno in zavarovane.</p>
+
+    <table>
+      <thead>
+        <tr><th>Lastnost</th><th>Anonimizacija</th><th>Psevdonimizacija</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Povezava z osebo</td><td>Trajno odstranjena</td><td>Ohranjena prek ključa</td></tr>
+        <tr><td>Pravni status</td><td>Ni osebni podatek</td><td>Ostaja osebni podatek</td></tr>
+        <tr><td>GDPR</td><td>Se ne uporablja</td><td>Se uporablja</td></tr>
+        <tr><td>Vračanje v izvirnik</td><td>Ni mogoče</td><td>Mogoče s ključem</td></tr>
+        <tr><td>Uporabno za</td><td>Javno objavo, arhiviranje, raziskave</td><td>Notranjo obdelavo, testiranje</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <p><strong>Pomembno:</strong> če hranite ključ za obnovitev, dokument ni anonimiziran, temveč
+         psevdonimiziran. Za javno objavo mora biti ključ uničen ali shranjen ločeno in zavarovano.</p>
+    </div>
+
+    <h2>Kdaj je anonimizacija potrebna</h2>
+    <ul>
+      <li><strong>Objava dokumentov</strong> — dostop do informacij javnega značaja zahteva odstranitev
+          zaščitenih osebnih podatkov pred objavo.</li>
+      <li><strong>Arhiviranje in raziskave</strong> — gradivo, ki se hrani dlje od prvotnega namena.</li>
+      <li><strong>Posredovanje tretjim osebam</strong> — zunanji izvajalci, revizorji, dobavitelji storitev.</li>
+      <li><strong>Uporaba orodij AI</strong> — pred pošiljanjem besedila v spletno orodje, ki se uči na vnosih.</li>
+      <li><strong>Javna objava sodnih ali upravnih odločb</strong> — imena, naslovi in identifikatorji
+          se odstranijo, vsebina odločbe pa ostane berljiva.</li>
+    </ul>
+
+    <h2>Postopek v petih korakih</h2>
+    <ol>
+      <li><strong>Določite namen.</strong> Anonimizacija za javno objavo in za interno testiranje imata
+          različna merila. Zapišite, kaj mora dokument po obdelavi še vsebovati.</li>
+      <li><strong>Popišite nevarne podatke.</strong> Imena, naslovi, e-pošta, telefoni, datumi rojstva,
+          EMŠO, davčne številke, IBAN, registrske oznake in prosto besedilo, ki posredno razkriva osebo.</li>
+      <li><strong>Zaznajte in odstranite.</strong> Ročno preverjanje je pri daljših dokumentih nezanesljivo;
+          uporabite orodje z jezikovnim modelom in pravili za strukturirane identifikatorje.</li>
+      <li><strong>Preverite rezultat.</strong> Preglejte, ali je kaj ostalo — zlasti posredni kazalci,
+          kot so edinstvene kombinacije datuma, kraja in funkcije.</li>
+      <li><strong>Počistite metapodatke.</strong> Lastnosti dokumenta PDF pogosto vsebujejo ime avtorja,
+          naslov računalnika in pot do datoteke, tudi ko je besedilo že obdelano.</li>
+    </ol>
+
+    <h2>Kje se najpogosteje zgodi napaka</h2>
+    <ul>
+      <li><strong>Sklanjanje imen.</strong> Slovenski skloni pomenijo, da preprosto iskanje niza
+          »Novak« zgreši oblike, kot so »Novaka«, »Novaku« ali »Novakov«.</li>
+      <li><strong>Posredna identifikacija.</strong> »Vodja oddelka v Bohinju, rojen leta 1974« lahko
+          zadošča za identifikacijo, tudi brez imena.</li>
+      <li><strong>Metapodatki.</strong> Obdelano besedilo z neobdelanimi lastnostmi dokumenta.</li>
+      <li><strong>Skenirani dokumenti.</strong> Brez optičnega prepoznavanja besedila je vsebina
+          praktično nevidna za vsako orodje, ki dela z besedilom.</li>
+      <li><strong>Preostanek v slikah.</strong> Žigi, podpisi in glave dokumentov pogosto vsebujejo
+          podatke, ki jih besedilna obdelava ne doseže.</li>
+    </ul>
+
+    <h2>Oblačno ali lokalno orodje</h2>
+    <p>Pri oblačnem orodju dokument zapusti vaš nadzor, preden je obdelan. To pomeni, da tretja stran
+       vidi celotno vsebino — vključno s podatki, ki jih nameravate odstraniti — in da je treba urediti
+       razmerje z obdelovalcem ter preveriti, kje se podatki hranijo in kako dolgo.</p>
+    <p>Lokalno orodje obdela dokument na vašem računalniku, zato vsebina ne zapusti naprave.
+       To poenostavi oceno učinkov obdelave na varstvo podatkov, ne odpravi pa odgovornosti za
+       pravilnost rezultata.</p>
+
+    <div class="note">
+      <p><strong>Ne glede na orodje:</strong> samodejno zaznavanje lahko posamezne podatke izpusti.
+         Končna presoja ostaja pri uporabniku — pred posredovanjem dokument vedno preverite tudi ročno.</p>
+    </div>
+
+    <h2>Povzetek</h2>
+    <p>Anonimizacija je pravno učinkovita le, če je nepovratna. Psevdonimizacija tega ne doseže.
+       Uspeh je odvisen od treh stvari: celovitega seznama podatkov, ki jih je treba odstraniti,
+       preverjanja rezultata in čiščenja metapodatkov.</p>
+    <p><a href="kako-anonimizirati-pdf">Praktičen postopek v sedmih korakih: kako anonimizirati PDF &rarr;</a></p>
+
+    <a class="cta" href="/">Oglejte si Cirrus Redact &rarr;</a>
+
+    <footer>
+      <p>Cirrus Redact je orodje za lokalno anonimizacijo in psevdonimizacijo slovenskih dokumentov PDF
+         in besedila. Obdelava poteka na vašem računalniku.</p>
+      <p><a href="/">Domov</a> · <a href="/politika-zasebnosti">Politika zasebnosti</a></p>
+    </footer>
+  </article>
+</main>
+</body>
+</html>

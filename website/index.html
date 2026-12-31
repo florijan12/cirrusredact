@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anonimizacija PDF brez oblaka | Cirrus Redact</title>
-<meta name="description" content="Anonimizirajte in psevdonimizirajte slovenske dokumente PDF in besedilo lokalno na svojem računalniku. Zaznavanje EMŠO, davčnih številk, imen in drugih osebnih podatkov.">
+<meta name="description" content="Anonimizirajte slovenske dokumente PDF brez oblaka. Zaznavanje EMŠO, davčnih številk, imen in naslovov; anonimizacija ali psevdonimizacija lokalno.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Cirrus Redact">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
@@ -20,6 +20,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Cirrus Redact – lokalna anonimizacija dokumentov PDF">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Anonimizacija dokumentov. Brez oblaka. | Cirrus Redact">
+<meta name="twitter:description" content="Zaznajte in odstranite osebne podatke iz slovenskih dokumentov PDF in besedila ali jih nadomestite s psevdonimi. Obdelava poteka lokalno.">
 <meta name="twitter:image" content="https://cirrusredact.com/og-image.png">
 <script type="application/ld+json">
 {
@@ -39,6 +41,87 @@
     "Anonimizacija in psevdonimizacija",
     "Paketna obdelava več dokumentov PDF",
     "OCR za skenirane dokumente"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "sl",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Ali aplikacija pošilja moje dokumente v oblak?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ne. Analiza, anonimizacija in psevdonimizacija se izvedejo lokalno na vaši napravi. Vsebina dokumentov se za analizo ne pošilja na zunanje strežnike."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ali lahko aplikacijo uporabljam brez internetne povezave?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Obdelava dokumentov poteka lokalno in ne potrebuje interneta. Za namestitev, posodobitve in morebitno preverjanje naročnine je lahko internetna povezava potrebna."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Katere vrste dokumentov podpira?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dokumente PDF in navadno besedilo. Pri dokumentih PDF lahko izberete do pet datotek hkrati (največ 10 MiB na datoteko in 50 MiB skupaj)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ali deluje tudi s skeniranimi dokumenti?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Da. Če stran PDF-ja nima besedilne plasti, se samodejno vklopi OCR s slovenskim jezikom, da se podatki zaznajo tudi na slikah strani."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kakšna je razlika med anonimizacijo in psevdonimizacijo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Anonimizacija izbrane podatke odstrani, psevdonimizacija pa jih nadomesti z oznakami in ustvari ključ za obnovitev. Psevdonimizirani podatki praviloma ostajajo osebni podatki."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ali lahko aplikacija spregleda osebne podatke?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Da. Samodejno zaznavanje ni nezmotljivo. Tudi če aplikacija ne zazna osebnih podatkov, to ne pomeni, da jih dokument ne vsebuje. Pred posredovanjem preverite besedilo, slike, komentarje, priponke in metapodatke."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kako varno shranim ključ za obnovitev?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ključ za obnovitev je nešifrirana datoteka JSON z izvirnimi podatki. Hranite ga ločeno od psevdonimiziranega dokumenta in ga ne posredujte nepooblaščenim osebam. Pri paketni obdelavi so ključi v ločeni mapi kljuci/ znotraj ZIP-a — pred posredovanjem arhiva jih odstranite."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ali aplikacija zagotavlja skladnost z GDPR?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ne. Aplikacija je orodje za obdelavo dokumentov; odgovornost za zakonito obdelavo osebnih podatkov (pravna podlaga, informiranje posameznikov) ostaja na uporabniku. Aplikacija sama po sebi ne zagotavlja skladnosti z GDPR ali ZVOP-2."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kje je dostopna izvorna koda?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "V javnem repozitoriju na GitHubu pod licenco AGPL-3.0. Glejte tudi obvestila tretjih oseb ."
+      }
+    }
   ]
 }
 </script>
@@ -352,6 +435,32 @@
     *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
   }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Cirrus Redact",
+  "url": "https://cirrusredact.com/",
+  "logo": "https://cirrusredact.com/logo-512.png",
+  "email": "info@cirrusredact.com",
+  "sameAs": [
+    "https://github.com/florijan12/cirrusredact"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Cirrus Redact",
+  "url": "https://cirrusredact.com/",
+  "inLanguage": "sl",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Cirrus Redact"
+  }
+}
+</script>
 </head>
 <body>
 
@@ -478,7 +587,7 @@
         <p class="compare-output" id="cmpOut" role="tabpanel" aria-live="polite"></p>
         <p class="compare-caption" id="cmpCap"></p>
         <p style="margin:1rem 0 0; font-size:0.9rem; color:var(--muted); line-height:1.6;">
-          <strong>Pomembno:</strong> odstranitev zaznanih podatkov sama po sebi še ne zagotavlja anonimnosti dokumenta. Psevdonimizirani podatki praviloma ostajajo osebni podatki.
+          <strong>Pomembno:</strong> odstranitev zaznanih podatkov sama po sebi še ne zagotavlja anonimnosti dokumenta. Psevdonimizirani podatki praviloma ostajajo osebni podatki. <a href="anonimizacija-dokumentov-gdpr" style="color:var(--accent-sky);">Več o razliki med anonimizacijo in psevdonimizacijo po GDPR &rarr;</a>
         </p>
       </div>
     </section>
@@ -686,7 +795,7 @@
           <div class="field">
             <label class="consent" for="consent">
               <input type="checkbox" id="consent" name="consent" value="yes" required aria-describedby="formStatus">
-              <span>Strinjam se, da mi na ta naslov pošiljate obvestila o novostih aplikacije Cirrus Redact. Privolitev lahko kadar koli prekličem. Več v <a href="politika-zasebnosti.html">politiki zasebnosti</a>. *</span>
+              <span>Strinjam se, da mi na ta naslov pošiljate obvestila o novostih aplikacije Cirrus Redact. Privolitev lahko kadar koli prekličem. Več v <a href="politika-zasebnosti">politiki zasebnosti</a>. *</span>
             </label>
           </div>
           <div class="hp-field" aria-hidden="true">
@@ -704,7 +813,9 @@
   <footer>
     <div>© <span id="year">2026</span> Cirrus Redact · <a href="THIRD_PARTY_NOTICES.md">Licenčna obvestila</a> · <a href="https://github.com/florijan12/cirrusredact/releases" target="_blank" rel="noopener">Zgodovina sprememb</a></div>
     <div>
-      <a href="politika-zasebnosti.html">Politika zasebnosti</a> ·
+      <a href="politika-zasebnosti">Politika zasebnosti</a> ·
+      <a href="anonimizacija-dokumentov-gdpr">Anonimizacija po GDPR</a> ·
+      <a href="kako-anonimizirati-pdf">Kako anonimizirati PDF</a> ·
       <a href="https://github.com/florijan12/cirrusredact" target="_blank" rel="noopener">Izvorna koda</a> ·
       <a href="mailto:info@cirrusredact.com">Kontakt</a>
     </div>
