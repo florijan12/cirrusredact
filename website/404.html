@@ -13,8 +13,8 @@
 <style>
   :root { --ink:#0f172a; --muted:#475569; --hairline:rgba(15,23,42,.09); --obsidian:#111827; --sky:#0284c7; }
   * { box-sizing:border-box; font-family:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif; }
-  body { margin:0; color:var(--ink); background:linear-gradient(180deg,#cbe5fa 0%,#eaf4fd 36%,#f8fafc 100%); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:1.5rem; }
-  .doc { background:rgba(255,255,255,.92); border:1px solid var(--hairline); border-radius:20px; padding:2.5rem 2rem; max-width:520px; width:100%; text-align:center; }
+  body { margin:0; color:var(--ink); background:linear-gradient(180deg,#cbe5fa 0%,#eaf4fd 36%,#f8fafc 100%); min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1.5rem; }
+  .doc { margin-top: auto; margin-bottom: auto; background:rgba(255,255,255,.92); border:1px solid var(--hairline); border-radius:20px; padding:2.5rem 2rem; max-width:520px; width:100%; text-align:center; }
   .code { font-size:3rem; font-weight:700; letter-spacing:-.03em; color:var(--sky); margin:0; line-height:1; }
   h1 { font-size:1.25rem; margin:.9rem 0 .5rem; letter-spacing:-.02em; }
   p { color:var(--muted); font-size:.92rem; line-height:1.7; margin:0 0 1.4rem; }
@@ -23,9 +23,48 @@
   .links a:hover { text-decoration:underline; }
   .cta { display:inline-block; margin-top:1.5rem; background:var(--obsidian); color:#fff; text-decoration:none; padding:.7rem 1.3rem; border-radius:11px; font-weight:600; font-size:.9rem; }
   .cta:hover { background:#1f2937; }
+
+  .site-nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    flex-wrap: wrap; width: 100%; max-width: 520px; margin: 0 auto; padding: 0.9rem 0 0;
+  }
+  .site-nav .brand {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-weight: 700; font-size: 1rem; letter-spacing: -0.02em;
+    color: var(--ink); text-decoration: none; white-space: nowrap;
+  }
+  .site-nav .brand svg { color: var(--sky, #0284c7); flex: 0 0 auto; }
+  .site-nav .navmenu { display: flex; gap: 0.15rem; flex-wrap: wrap; align-items: center; }
+  .site-nav .navmenu a {
+    color: #475569; font-size: 0.9rem; font-weight: 600;
+    padding: 0.45rem 0.8rem; border-radius: 10px; text-decoration: none;
+  }
+  .site-nav .navmenu a:hover { background: rgba(241,245,249,0.9); color: var(--ink); }
+  .site-nav .navmenu a.nav-cta {
+    background: var(--obsidian, #111827); color: #fff; padding: 0.5rem 1.1rem;
+  }
+  .site-nav .navmenu a.nav-cta:hover { background: var(--obsidian-hover, #1f2937); }
+  @media (max-width: 860px) {
+    .site-nav { flex-direction: column; align-items: center; gap: 0.35rem; }
+    .site-nav .navmenu { width: 100%; justify-content: center; }
+  }
+
 </style>
 </head>
 <body>
+<nav class="site-nav" aria-label="Glavna navigacija">
+  <a class="brand" href="/" aria-label="Cirrus Redact – domov">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 6h10M7 10h7M7 14h10M7 18h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="18.7" cy="8" r="2.6" fill="currentColor"/></svg>
+    <span>Cirrus Redact</span>
+  </a>
+  <div class="navmenu">
+    <a href="/#kako-deluje">Kako deluje</a>
+    <a href="/clanki">Članki</a>
+    <a href="/#vprasanja">Pogosta vprašanja</a>
+    <a class="nav-cta" href="/#cena">Prenos &darr;</a>
+  </div>
+</nav>
+
 <main class="doc">
   <p class="code">404</p>
   <h1>Te strani ni mogoče najti</h1>

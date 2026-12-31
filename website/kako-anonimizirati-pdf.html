@@ -67,6 +67,32 @@
   .cta { display:inline-block; margin-top:1.5rem; background:var(--obsidian); color:#fff; text-decoration:none; padding:.7rem 1.3rem; border-radius:11px; font-weight:600; font-size:.9rem; }
   .cta:hover { background:#1f2937; }
   footer { margin-top:2rem; font-size:.82rem; color:var(--muted); }
+
+  .site-nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    flex-wrap: wrap; max-width: 780px; margin: 0 auto; padding: 0.9rem 1.25rem 0;
+  }
+  .site-nav .brand {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-weight: 700; font-size: 1rem; letter-spacing: -0.02em;
+    color: var(--ink); text-decoration: none; white-space: nowrap;
+  }
+  .site-nav .brand svg { color: var(--sky, #0284c7); flex: 0 0 auto; }
+  .site-nav .navmenu { display: flex; gap: 0.15rem; flex-wrap: wrap; align-items: center; }
+  .site-nav .navmenu a {
+    color: #475569; font-size: 0.9rem; font-weight: 600;
+    padding: 0.45rem 0.8rem; border-radius: 10px; text-decoration: none;
+  }
+  .site-nav .navmenu a:hover { background: rgba(241,245,249,0.9); color: var(--ink); }
+  .site-nav .navmenu a.nav-cta {
+    background: var(--obsidian, #111827); color: #fff; padding: 0.5rem 1.1rem;
+  }
+  .site-nav .navmenu a.nav-cta:hover { background: var(--obsidian-hover, #1f2937); }
+  @media (max-width: 860px) {
+    .site-nav { flex-direction: column; align-items: center; gap: 0.35rem; }
+    .site-nav .navmenu { width: 100%; justify-content: center; }
+  }
+
 </style>
 <script type="application/ld+json">
 {
@@ -90,6 +116,19 @@
 </script>
 </head>
 <body>
+<nav class="site-nav" aria-label="Glavna navigacija">
+  <a class="brand" href="/" aria-label="Cirrus Redact – domov">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 6h10M7 10h7M7 14h10M7 18h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="18.7" cy="8" r="2.6" fill="currentColor"/></svg>
+    <span>Cirrus Redact</span>
+  </a>
+  <div class="navmenu">
+    <a href="/#kako-deluje">Kako deluje</a>
+    <a href="/clanki">Članki</a>
+    <a href="/#vprasanja">Pogosta vprašanja</a>
+    <a class="nav-cta" href="/#cena">Prenos &darr;</a>
+  </div>
+</nav>
+
 <main>
   <nav class="crumbs" aria-label="Drobna navigacija" style="font-size:.85rem;color:#64748b;margin-bottom:1rem;"><a href="/" style="color:inherit;text-decoration:none;">Domov</a> <span aria-hidden="true">/</span> <span aria-current="page">Kako anonimizirati PDF</span></nav>
 
